@@ -1,36 +1,76 @@
-This is a [Next.js](https://nextjs.org) project bootstrapped with [`create-next-app`](https://nextjs.org/docs/app/api-reference/cli/create-next-app).
+# GreenBasket — Smart Grocery Marketplace & Delivery System
+
+**Live Site:** _To be added after deployment_
+
+GreenBasket is an online grocery ordering and delivery platform that connects
+customers with local grocery stores. Customers browse products from multiple
+stores, search and filter, manage a cart, apply coupons, check out with Cash
+on Delivery or secure card payment, and track their orders. Store Managers
+run their own store — products, inventory and incoming orders — while
+Administrators oversee managers, stores, coupons and every transaction.
+A Gemini-powered AI assistant helps customers build shopping lists and find
+products from the live catalogue.
+
+## Key Features
+
+- **Public storefront** — animated hero slider, featured products, special
+  offers, categories, stores, how-it-works, testimonials and newsletter
+- **Shop** — live search, category filter, price range, sorting and
+  pagination, all backed by the API
+- **Product details** — full information, store details, ratings and reviews,
+  related products (login required, redirects back after login)
+- **Authentication** — Better Auth email/password + Google sign-in, role-based
+  registration (Store Manager / Normal User) with password validation
+- **Customer dashboard** — order statistics, DB-backed single-store cart with
+  quantity controls, checkout with delivery form, coupon codes, Cash on
+  Delivery + Stripe payment, order tracking and cancellation, wishlist,
+  profile management
+- **Store Manager dashboard** — sales/inventory analytics with charts, own
+  store management, product add/edit/delete with image upload, order status
+  management (Pending → Delivered)
+- **Admin dashboard** — platform statistics with charts, store manager
+  activate/deactivate, transaction monitoring with payment-status filter,
+  store directory, coupon management
+- **AI Grocery Assistant** — Gemini chatbot for shopping lists, meal-based
+  suggestions, alternatives and catalogue-aware product recommendations
+- Loading skeletons, custom 404/error pages, empty states, toast feedback
+  and a fully responsive design for mobile, tablet and desktop
+
+## Tech Stack
+
+- Next.js (App Router) + TypeScript
+- Tailwind CSS
+- Better Auth (client, auth served on the client URL via rewrite)
+- TanStack Query for server state
+- React Hook Form + Zod for forms and validation
+- Motion (Framer Motion) for animation
+- Recharts for dashboard analytics
+- Lucide React icons, Sonner toasts
+
+## NPM Packages
+
+`next`, `react`, `react-dom`, `typescript`, `tailwindcss`, `better-auth`,
+`@tanstack/react-query`, `react-hook-form`, `@hookform/resolvers`, `zod`,
+`motion`, `recharts`, `lucide-react`, `sonner`
 
 ## Getting Started
 
-First, run the development server:
-
 ```bash
+npm install
+cp .env.example .env.local   # set NEXT_PUBLIC_API_URL and NEXT_PUBLIC_APP_URL
 npm run dev
-# or
-yarn dev
-# or
-pnpm dev
-# or
-bun dev
 ```
 
-Open [http://localhost:3000](http://localhost:3000) with your browser to see the result.
+Open [http://localhost:3000](http://localhost:3000). The Express API server
+(GreenBasket-server-side) must be running for products, auth and orders.
 
-You can start editing the page by modifying `app/page.tsx`. The page auto-updates as you edit the file.
+## Environment Variables
 
-This project uses [`next/font`](https://nextjs.org/docs/app/building-your-application/optimizing/fonts) to automatically optimize and load [Geist](https://vercel.com/font), a new font family for Vercel.
+| Variable | Purpose |
+| --- | --- |
+| `NEXT_PUBLIC_API_URL` | Express server base URL |
+| `NEXT_PUBLIC_APP_URL` | This client's own URL (Better Auth base URL) |
 
-## Learn More
+## Demo Credentials
 
-To learn more about Next.js, take a look at the following resources:
-
-- [Next.js Documentation](https://nextjs.org/docs) - learn about Next.js features and API.
-- [Learn Next.js](https://nextjs.org/learn) - an interactive Next.js tutorial.
-
-You can check out [the Next.js GitHub repository](https://github.com/vercel/next.js) - your feedback and contributions are welcome!
-
-## Deploy on Vercel
-
-The easiest way to deploy your Next.js app is to use the [Vercel Platform](https://vercel.com/new?utm_medium=default-template&filter=next.js&utm_source=create-next-app&utm_campaign=create-next-app-readme) from the creators of Next.js.
-
-Check out our [Next.js deployment documentation](https://nextjs.org/docs/app/building-your-application/deploying) for more details.
+_Added at submission time (Admin and Store Manager evaluation accounts)._
