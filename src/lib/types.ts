@@ -153,8 +153,8 @@ export interface Transaction {
 export interface Coupon {
   _id: string;
   code: string;
-  type: "percent" | "flat";
-  value: number;
+  discountType: "percent" | "flat";
+  discountValue: number;
   minOrder?: number;
   maxDiscount?: number;
   expiresAt?: string;

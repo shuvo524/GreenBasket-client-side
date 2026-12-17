@@ -30,7 +30,12 @@ export function useWishlist() {
     queryFn: () => apiGet<WishlistItem[]>("/api/wishlist"),
     enabled,
   });
-  const ids = new Set((query.data || []).map((i) => i.productId));
+  // Server returns full Product[] for wishlist; tolerate WishlistItem too.
+  const ids = new Set(
+    (query.data || []).map(
+      (i) => (i as unknown as Product)._id ?? i.productId,
+    ),
+  );
   return { ...query, ids, enabled };
 }
 
