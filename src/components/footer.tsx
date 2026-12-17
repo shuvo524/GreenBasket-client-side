@@ -44,6 +44,7 @@ export default function Footer() {
             <li><Link href="/dashboard/customer/my-cart" className="hover:text-white">My cart</Link></li>
             <li><Link href="/dashboard/customer/my-orders" className="hover:text-white">My orders</Link></li>
             <li><Link href="/dashboard/customer/wishlist" className="hover:text-white">Wishlist</Link></li>
+            <li><Link href="/privacy-policy" className="hover:text-white">Privacy Policy</Link></li>
           </ul>
         </div>
 
