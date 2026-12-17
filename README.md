@@ -1,6 +1,8 @@
 # GreenBasket — Smart Grocery Marketplace & Delivery System
 
-**Live Site:** _To be added after deployment_
+**Live Site:** https://greenbasket-bd.vercel.app
+
+**Server API:** https://greenbasket-server-ivory.vercel.app
 
 GreenBasket is an online grocery ordering and delivery platform that connects
 customers with local grocery stores. Customers browse products from multiple
@@ -73,4 +75,8 @@ Open [http://localhost:3000](http://localhost:3000). The Express API server
 
 ## Demo Credentials
 
-_Added at submission time (Admin and Store Manager evaluation accounts)._
+| Role | Email | Password |
+| --- | --- | --- |
+| Admin | admin@greenbasket.com | Admin@123 |
+| Store Manager | manager@greenbasket.com | Manager@123 |
+| Customer | customer@greenbasket.com | Customer@123 |
