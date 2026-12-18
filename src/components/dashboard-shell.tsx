@@ -10,7 +10,7 @@ import { signOut } from "@/lib/auth-client";
 import { dashboardPath, type Role } from "@/lib/types";
 import { useCurrentUser } from "@/hooks/use-shop";
 import { LoadingBlock } from "./ui";
-import AiAssistant from "./ai-assistant";
+import AiAssistant from "./ai-lazy";
 import SafeImage from "./safe-image";
 
 export interface NavItem {

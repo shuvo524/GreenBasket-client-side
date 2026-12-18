@@ -1,6 +1,6 @@
 import Navbar from "@/components/navbar";
 import Footer from "@/components/footer";
-import AiAssistant from "@/components/ai-assistant";
+import AiAssistant from "@/components/ai-lazy";
 import { PageTransition, ScrollProgress } from "@/components/route-effects";
 
 export default function PublicLayout({ children }: { children: React.ReactNode }) {

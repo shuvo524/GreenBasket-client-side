@@ -476,3 +476,12 @@ tbody tr:hover {
 }
 /* Skip rendering off-screen home sections until they approach. */
 main > section:not(:first-of-type) { content-visibility: auto; contain-intrinsic-size: auto 640px; }
+
+/* ---- Performance round 2: mobile stutter ---- */
+@media (max-width: 767.98px) {
+  /* Big soft shadows + 3D tilt repaint constantly while scrolling on phones. */
+  .tilt-card { transform: none !important; box-shadow: 0 8px 20px -12px rgb(7 48 35 / 0.55) !important; }
+  .card-luxe, .glow-lime { box-shadow: 0 8px 20px -12px rgb(7 48 35 / 0.5) !important; }
+  .animate-marquee { animation-duration: 60s !important; }
+  * { -webkit-tap-highlight-color: transparent; }
+}

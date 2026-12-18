@@ -12,8 +12,8 @@ function sized(src: string, width?: number): string {
   if (!src.includes("images.unsplash.com")) return src;
   try {
     const u = new URL(src);
-    u.searchParams.set("w", String(Math.min(width ? width * 2 : 900, 1200)));
-    u.searchParams.set("q", "70");
+    u.searchParams.set("w", String(Math.min(width ? width * 2 : 700, 900)));
+    u.searchParams.set("q", "65");
     u.searchParams.set("auto", "format");
     u.searchParams.set("fit", "crop");
     return u.toString();
