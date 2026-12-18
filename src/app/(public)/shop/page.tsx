@@ -213,7 +213,7 @@ function ShopContent() {
         className="relative mb-8 overflow-hidden rounded-[2rem] px-5 py-10 sm:mb-10 sm:rounded-[2.5rem] sm:px-10 shadow-[0_44px_90px_-40px_rgba(10,53,39,0.65),0_24px_60px_-30px_rgba(201,162,39,0.55)] ring-1 ring-[#E3B341]/60 sm:px-10 lg:px-14 lg:py-16"
       >
         <Image
-          src="https://images.unsplash.com/photo-1542838132-92c53300491e?q=80&w=2000&auto=format&fit=crop"
+          src="https://images.unsplash.com/photo-1542838132-92c53300491e?q=70&w=1200&auto=format&fit=crop"
           alt=""
           fill
           priority

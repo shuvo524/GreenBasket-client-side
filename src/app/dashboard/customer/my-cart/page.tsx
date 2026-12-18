@@ -218,7 +218,7 @@ export default function MyCartPage() {
               </p>
               <div className="mt-2 h-2 overflow-hidden rounded-full bg-[#0d4a34]">
                 <div
-                  className="animate-shimmer h-full rounded-full bg-[linear-gradient(90deg,#0b3d2e,#65a30d,#e3b341,#a3e635)] bg-[length:200%_100%] transition-all duration-700"
+                  className="animate-shimmer h-full rounded-full bg-[linear-gradient(90deg,#0b3d2e,#65a30d,#e3b341,#a3e635)] bg-[length:200%_100%] transition-[transform,background-color,border-color,box-shadow,width] duration-700"
                   style={{ width: `${progress}%` }}
                 />
               </div>

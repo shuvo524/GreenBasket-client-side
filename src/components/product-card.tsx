@@ -2,7 +2,7 @@
 
 import Link from "next/link";
 import { useRouter } from "next/navigation";
-import { useEffect, useRef, useState } from "react";
+import { memo, useEffect, useRef, useState } from "react";
 import { useQueryClient } from "@tanstack/react-query";
 import { motion } from "motion/react";
 import { Check, Eye, Heart, Loader2, ShoppingBasket, Sparkles, Star, Store } from "lucide-react";
@@ -13,7 +13,7 @@ import { effectivePrice, type Product } from "@/lib/types";
 import { addToCartWithConfirm, useCurrentUser, useWishlist } from "@/hooks/use-shop";
 import SafeImage from "./safe-image";
 
-export default function ProductCard({ product, index = 0 }: { product: Product; index?: number }) {
+function ProductCard({ product, index = 0 }: { product: Product; index?: number }) {
   const router = useRouter();
   const qc = useQueryClient();
   const { user } = useCurrentUser();
@@ -197,7 +197,7 @@ export default function ProductCard({ product, index = 0 }: { product: Product; 
             onClick={handleAdd}
             disabled={out || busy}
             aria-live="polite"
-            className={`glow-lime relative mt-4 flex min-h-12 w-full items-center justify-center gap-2 overflow-hidden rounded-full ${added ? "bg-gradient-to-r! from-[#65A30D]! to-[#A3E635]! text-[#04170F]!" : ""} bg-[linear-gradient(100deg,#0e4231,#14503a_35%,#2f7d5a_65%,#65a30d)] bg-[length:180%_auto] bg-left px-4 py-3 text-sm font-black tracking-[0.06em] text-[#FAF6EE] uppercase ring-1 ring-[#A3E635]/50 shadow-[0_16px_34px_-14px_rgba(20,80,58,0.6),inset_0_1px_0_rgba(255,255,255,0.25)] outline-none transition-all duration-500 hover:-translate-y-0.5 hover:scale-[1.01] focus-visible:ring-4 focus-visible:ring-[#e3b341]/70 before:pointer-events-none before:absolute before:inset-0 before:-translate-x-[110%] before:bg-gradient-to-r before:from-transparent before:via-[#14503a]/40 before:to-transparent before:transition-transform before:duration-600 hover:bg-right hover:before:translate-x-[110%] active:scale-[0.98] disabled:cursor-not-allowed disabled:bg-none disabled:bg-[#0d4a34] disabled:text-[#b9d99a] disabled:shadow-none disabled:ring-0`}
+            className={`glow-lime relative mt-4 flex min-h-12 w-full items-center justify-center gap-2 overflow-hidden rounded-full ${added ? "bg-gradient-to-r! from-[#65A30D]! to-[#A3E635]! text-[#04170F]!" : ""} bg-[linear-gradient(100deg,#0e4231,#14503a_35%,#2f7d5a_65%,#65a30d)] bg-[length:180%_auto] bg-left px-4 py-3 text-sm font-black tracking-[0.06em] text-[#FAF6EE] uppercase ring-1 ring-[#A3E635]/50 shadow-[0_16px_34px_-14px_rgba(20,80,58,0.6),inset_0_1px_0_rgba(255,255,255,0.25)] outline-none transition-[transform,background-color,border-color,box-shadow,width] duration-500 hover:-translate-y-0.5 hover:scale-[1.01] focus-visible:ring-4 focus-visible:ring-[#e3b341]/70 before:pointer-events-none before:absolute before:inset-0 before:-translate-x-[110%] before:bg-gradient-to-r before:from-transparent before:via-[#14503a]/40 before:to-transparent before:transition-transform before:duration-600 hover:bg-right hover:before:translate-x-[110%] active:scale-[0.98] disabled:cursor-not-allowed disabled:bg-none disabled:bg-[#0d4a34] disabled:text-[#b9d99a] disabled:shadow-none disabled:ring-0`}
           >
             {busy ? (
               <Loader2 className="h-4 w-4 animate-spin" />
@@ -213,3 +213,5 @@ export default function ProductCard({ product, index = 0 }: { product: Product; 
     </motion.article>
   );
 }
+
+export default memo(ProductCard);

@@ -145,7 +145,7 @@ export default function Navbar() {
 
   return (
     <header
-      className={`sticky z-40 px-3 transition-all duration-500 sm:px-6 ${
+      className={`sticky z-40 px-3 transition-[transform,background-color,border-color,box-shadow,width] duration-500 sm:px-6 ${
         scrolled ? "top-2 pt-2 sm:top-2.5 sm:pt-2.5" : "top-3 pt-3 sm:top-4 sm:pt-4"
       }`}
     >
@@ -154,7 +154,7 @@ export default function Navbar() {
         initial={{ y: -18 }}
         animate={{ y: 0 }}
         transition={{ duration: 0.5, ease: "easeOut" }}
-        className={`relative mx-auto overflow-visible rounded-[1.9rem] border backdrop-blur-xl transition-all duration-500 lg:rounded-full ${
+        className={`relative mx-auto overflow-visible rounded-[1.9rem] border backdrop-blur-xl transition-[transform,background-color,border-color,box-shadow,width] duration-500 lg:rounded-full ${
           scrolled ? "max-w-6xl" : "max-w-7xl"
         } ${
           scrolled
@@ -168,7 +168,7 @@ export default function Navbar() {
           aria-hidden
         />
         <div
-          className={`flex items-center justify-between gap-3 px-3 transition-all duration-500 sm:px-4 ${
+          className={`flex items-center justify-between gap-3 px-3 transition-[transform,background-color,border-color,box-shadow,width] duration-500 sm:px-4 ${
             scrolled ? "py-1.5" : "py-2.5"
           }`}
         >

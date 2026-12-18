@@ -43,30 +43,31 @@
   --color-lime-soft: #d9f99d;
   --color-emerald-glow: #10b981;
 
-  --shadow-luxe: 0 28px 60px -28px rgb(7 48 35 / 0.38);
-  --shadow-card: 0 18px 45px -24px rgb(7 48 35 / 0.32);
-  --shadow-gold: 0 18px 42px -18px rgb(224 170 18 / 0.6);
+  --shadow-luxe: 0 16px 34px -20px rgb(7 48 35 / 0.38);
+  --shadow-card: 0 10px 24px -16px rgb(7 48 35 / 0.32);
+  --shadow-gold: 0 10px 24px -14px rgb(224 170 18 / 0.6);
 
   --animate-marquee: marquee 34s linear infinite;
   --animate-spin-slow: rotate-360 18s linear infinite;
   --animate-float-y: float-y 5s ease-in-out infinite;
-  --animate-ken-burns: ken-burns 9s ease-in-out infinite alternate;
-  --animate-blob: blob 14s ease-in-out infinite;
+  --animate-ken-burns: none;
+  --animate-blob: none;
   --animate-shimmer: shimmer 1.5s linear infinite;
   --animate-bounce-soft: bounce-soft 2s ease-in-out infinite;
-  --animate-gradient-pan: gradient-pan 6s ease infinite;
-  --animate-aurora: aurora 16s ease-in-out infinite alternate;
-  --animate-shine-sweep: shine-sweep 2.6s ease-in-out infinite;
-  --animate-badge-pulse: badge-pulse 1.8s ease-in-out infinite;
-  --animate-pulse-ring: pulse-ring 2.2s cubic-bezier(0.2, 0.6, 0.4, 1) infinite;
+  --animate-gradient-pan: none;
+  --animate-aurora: none;
+  --animate-shine-sweep: none;
+  --animate-badge-pulse: none;
+  --animate-pulse-ring: none;
   --animate-float-slow: float-y 7s ease-in-out infinite;
-  --animate-float-drift: float-drift 9s ease-in-out infinite;
-  --animate-float-sway: float-sway 6s ease-in-out infinite;
-  --animate-border-pan: border-pan 5s linear infinite;
-  --animate-ai-glow: ai-glow 2.8s ease-in-out infinite;
+  --animate-float-drift: none;
+  --animate-float-sway: none;
+  --animate-border-pan: none;
+  --animate-ai-glow: none;
   --animate-modal-in: modal-in 0.32s cubic-bezier(0.2, 0.9, 0.25, 1.15) both;
   --animate-pop-in: pop-in 0.35s cubic-bezier(0.2, 0.9, 0.3, 1.4) both;
 
+  @keyframes hero-progress { from { width: 0%; } to { width: 100%; } }
   @keyframes marquee {
     to {
       transform: translateX(-50%);
@@ -140,7 +141,6 @@
 /* Film-grain overlay — drop on an absolutely positioned, inset-0 element. */
 @utility grain-overlay {
   background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='160' height='160'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.9' numOctaves='2' stitchTiles='stitch'/%3E%3CfeColorMatrix type='saturate' values='0'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)' opacity='0.55'/%3E%3C/svg%3E");
-  mix-blend-mode: overlay;
 }
 
 /* Sage green-yellow mesh: soft sage base lit by emerald + yellow-gold glows. */
@@ -202,9 +202,9 @@
   box-shadow: var(--shadow-card);
 }
 
-@utility glass-dark { background: rgb(7 48 35 / 0.55); backdrop-filter: blur(18px); border: 1px solid rgb(255 255 255 / 0.28); box-shadow: 0 24px 60px -24px rgb(5 36 25 / 0.55), inset 0 1px 0 rgb(242 194 48 / 0.25); }
-@utility glass-light { background: rgb(10 61 44 / 0.82); backdrop-filter: blur(18px); border: 1px solid rgb(224 170 18 / 0.45); box-shadow: 0 24px 55px -28px rgb(5 36 25 / 0.65), inset 0 1px 0 rgb(242 194 48 / 0.25); }
-@utility text-gradient-gold { background: linear-gradient(100deg,#f7d154,#e0aa12 35%,#84cc16 70%,#f2c230); background-size: 200% auto; -webkit-background-clip: text; background-clip: text; color: transparent; animation: gradient-pan 6s ease infinite; }
+@utility glass-dark { background: rgb(7 48 35 / 0.88); border: 1px solid rgb(255 255 255 / 0.28); box-shadow: 0 24px 60px -24px rgb(5 36 25 / 0.55), inset 0 1px 0 rgb(242 194 48 / 0.25); }
+@utility glass-light { background: rgb(10 61 44 / 0.94); border: 1px solid rgb(224 170 18 / 0.45); box-shadow: 0 24px 55px -28px rgb(5 36 25 / 0.65), inset 0 1px 0 rgb(242 194 48 / 0.25); }
+@utility text-gradient-gold { background: linear-gradient(100deg,#f7d154,#e0aa12 35%,#84cc16 70%,#f2c230); background-size: 200% auto; -webkit-background-clip: text; background-clip: text; color: transparent; }
 @utility gradient-border { position: relative; background: linear-gradient(160deg,#14503a,#0d4a34) padding-box, linear-gradient(135deg,#a3e635,#e0aa12,#0d4a34) border-box; border: 1.5px solid transparent; }
 @utility glow-lime { box-shadow: 0 20px 50px -18px rgb(163 230 53 / 0.5), 0 12px 34px -16px rgb(13 74 52 / 0.45); }
 @utility tilt-card { transition: transform .45s cubic-bezier(.2,.8,.2,1), box-shadow .45s; transform-style: preserve-3d; }
@@ -218,7 +218,6 @@
     radial-gradient(50% 65% at 82% 15%, rgb(242 194 48 / 0.36), transparent 65%),
     radial-gradient(65% 80% at 55% 95%, rgb(30 122 82 / 0.55), transparent 68%);
   background-size: 180% 180%, 170% 170%, 190% 190%;
-  animation: aurora 16s ease-in-out infinite alternate;
 }
 @utility aurora-ivory {
   background-color: #0a3d2c;
@@ -228,7 +227,6 @@
     radial-gradient(60% 75% at 55% 100%, rgb(30 122 82 / 0.55), transparent 68%),
     linear-gradient(150deg, #0d4a34 0%, #0a3d2c 50%, #14532d 100%);
   background-size: 180% 180%, 170% 170%, 190% 190%;
-  animation: aurora 18s ease-in-out infinite alternate;
 }
 /* Diagonal glare that sweeps on hover — parent needs `group` + overflow-hidden. */
 @utility shine-sweep {
@@ -305,7 +303,6 @@
     linear-gradient(160deg, #14503a, #0d4a34) padding-box,
     linear-gradient(110deg, #a3e635, #e0aa12, #146644, #f2c230, #a3e635) border-box;
   background-size: 100% 100%, 220% 100%;
-  animation: border-pan 5s linear infinite;
 }
 @utility gradient-border-dark-animated {
   border: 1.5px solid transparent;
@@ -313,7 +310,6 @@
     linear-gradient(160deg, #0d4a34, #073023) padding-box,
     linear-gradient(110deg, #a3e635, #e0aa12, #10b981, #f2c230, #a3e635) border-box;
   background-size: 100% 100%, 220% 100%;
-  animation: border-pan 5s linear infinite;
 }
 /* Stronger skeleton shimmer: brighter lime core, faster sweep. */
 @utility skeleton-shimmer {
@@ -464,3 +460,19 @@ tbody tr:hover {
     transition: none !important;
   }
 }
+
+/* ---- Performance pass (V6 look kept, lag removed) ----
+   backdrop-filter over scrolling content forces a full repaint every frame,
+   especially on mobile GPUs. Surfaces are already near-opaque green, so
+   dropping the blur is visually identical and dramatically smoother. */
+*, *::before, *::after { backdrop-filter: none !important; -webkit-backdrop-filter: none !important; }
+/* Huge blur-3xl glow blobs are repainted on scroll; a radial gradient
+   already looks soft, so cap the actual filter radius. */
+.blur-3xl { filter: blur(28px) !important; }
+@media (max-width: 1023.98px) {
+  .blur-3xl { filter: blur(18px) !important; }
+  .grain-overlay { display: none; }
+  .animate-float-y, .animate-float-slow, .animate-bounce-soft, .animate-spin-slow { animation: none !important; }
+}
+/* Skip rendering off-screen home sections until they approach. */
+main > section:not(:first-of-type) { content-visibility: auto; contain-intrinsic-size: auto 640px; }

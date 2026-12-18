@@ -126,7 +126,7 @@ function RegisterForm() {
   return (
     <section className="relative isolate overflow-hidden px-3.5 py-8 min-[420px]:px-4 sm:px-6 sm:py-12 lg:py-20">
       <Image
-        src="https://images.unsplash.com/photo-1488459716781-31db52582fe9?q=80&w=2000&auto=format&fit=crop"
+        src="https://images.unsplash.com/photo-1488459716781-31db52582fe9?q=70&w=1200&auto=format&fit=crop"
         alt="Colourful fresh vegetables at a market"
         fill
         priority

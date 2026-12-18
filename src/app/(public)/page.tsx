@@ -84,7 +84,7 @@ function Magnetic({
       style={{ x, y }}
       className={`inline-block ${className}`}
       onMouseMove={(e) => {
-        if (reduced || !ref.current) return;
+        if (reduced || !ref.current || !window.matchMedia('(hover: hover) and (min-width: 1024px)').matches) return;
         const r = ref.current.getBoundingClientRect();
         mx.set(Math.max(-14, Math.min(14, (e.clientX - (r.left + r.width / 2)) * 0.28)));
         my.set(Math.max(-10, Math.min(10, (e.clientY - (r.top + r.height / 2)) * 0.32)));
@@ -131,7 +131,7 @@ function Tilt({
       style={{ rotateX: rx, rotateY: ry, transformPerspective: 900 }}
       className={`relative ${className}`}
       onMouseMove={(e) => {
-        if (reduced || !ref.current) return;
+        if (reduced || !ref.current || !window.matchMedia('(hover: hover) and (min-width: 1024px)').matches) return;
         const r = ref.current.getBoundingClientRect();
         const px = (e.clientX - r.left) / r.width;
         const py = (e.clientY - r.top) / r.height;
@@ -173,7 +173,7 @@ function ParallaxImage({
     target: ref,
     offset: ["start end", "end start"],
   });
-  const y = useTransform(scrollYProgress, [0, 1], reduced ? [0, 0] : [-16, 16]);
+  const y = useTransform(scrollYProgress, [0, 1], reduced ? [0, 0] : [-6, 6]);
   return (
     <div ref={ref} className="absolute inset-0 overflow-hidden" aria-hidden={false}>
       <motion.div style={{ y }} className="absolute inset-x-0 -inset-y-6">
@@ -442,7 +442,7 @@ const SLIDES = [
     description:
       "Vegetables, fruits, dairy and daily essentials picked from trusted local stores — ordered in minutes, delivered the same day.",
     image:
-      "https://images.unsplash.com/photo-1542838132-92c53300491e?q=80&w=2400&auto=format&fit=crop",
+      "https://images.unsplash.com/photo-1542838132-92c53300491e?q=70&w=1400&auto=format&fit=crop",
     alt: "Fresh vegetables arranged at a grocery market",
   },
   {
@@ -453,7 +453,7 @@ const SLIDES = [
     description:
       "Weekly special offers, clear prices on every item and free delivery on orders of ৳1,000 or more. No hidden charges, ever.",
     image:
-      "https://images.unsplash.com/photo-1540420773420-3366772f4999?q=80&w=2400&auto=format&fit=crop",
+      "https://images.unsplash.com/photo-1540420773420-3366772f4999?q=70&w=1400&auto=format&fit=crop",
     alt: "A colourful bowl of fresh salad and vegetables",
   },
   {
@@ -464,7 +464,7 @@ const SLIDES = [
     description:
       "GreenBasket brings your nearby grocery stores online, so the shop you trust is now just a few taps away.",
     image:
-      "https://images.unsplash.com/photo-1488459716781-31db52582fe9?q=80&w=2400&auto=format&fit=crop",
+      "https://images.unsplash.com/photo-1488459716781-31db52582fe9?q=70&w=1400&auto=format&fit=crop",
     alt: "Crates of fresh produce at a local market stall",
   },
 ];
@@ -520,7 +520,6 @@ function WordReveal({
 
 function Hero() {
   const [index, setIndex] = useState(0);
-  const [progress, setProgress] = useState(0);
   const [paused, setPaused] = useState(false);
   const reduced = useReducedMotion();
   const sectionRef = useRef<HTMLElement>(null);
@@ -530,9 +529,9 @@ function Hero() {
     target: sectionRef,
     offset: ["start start", "end start"],
   });
-  const bgScrollY = useTransform(scrollYProgress, [0, 1], reduced ? [0, 0] : [0, 130]);
-  const bgScale = useTransform(scrollYProgress, [0, 1], reduced ? [1, 1] : [1, 1.12]);
-  const contentY = useTransform(scrollYProgress, [0, 1], reduced ? [0, 0] : [0, -70]);
+  const bgScrollY = useTransform(scrollYProgress, [0, 1], reduced ? [0, 0] : [0, 36]);
+  const bgScale = useTransform(scrollYProgress, [0, 1], reduced ? [1, 1] : [1, 1.03]);
+  const contentY = useTransform(scrollYProgress, [0, 1], reduced ? [0, 0] : [0, -18]);
   const contentOpacity = useTransform(scrollYProgress, [0, 0.85], [1, 0.25]);
   const scrollBar = useSpring(scrollYProgress, { stiffness: 120, damping: 26, mass: 0.4 });
 
@@ -541,42 +540,30 @@ function Hero() {
   const my = useMotionValue(0);
   const sx = useSpring(mx, { stiffness: 55, damping: 18, mass: 0.7 });
   const sy = useSpring(my, { stiffness: 55, damping: 18, mass: 0.7 });
-  const bgMouseX = useTransform(sx, (v) => v * -20);
-  const orb1X = useTransform(sx, (v) => v * 52);
-  const orb1Y = useTransform(sy, (v) => v * 38);
-  const orb2X = useTransform(sx, (v) => v * -40);
-  const orb2Y = useTransform(sy, (v) => v * -30);
-  const card1X = useTransform(sx, (v) => v * 26);
-  const card1Y = useTransform(sy, (v) => v * 20);
-  const card2X = useTransform(sx, (v) => v * -34);
-  const card2Y = useTransform(sy, (v) => v * -24);
-  const card3X = useTransform(sx, (v) => v * 42);
-  const card3Y = useTransform(sy, (v) => v * 30);
-  const cardsRotateY = useTransform(sx, (v) => v * 9);
-  const cardsRotateX = useTransform(sy, (v) => v * -7);
+  const bgMouseX = useTransform(sx, (v) => v * -6);
+  const orb1X = useTransform(sx, (v) => v * 16);
+  const orb1Y = useTransform(sy, (v) => v * 12);
+  const orb2X = useTransform(sx, (v) => v * -12);
+  const orb2Y = useTransform(sy, (v) => v * -10);
+  const card1X = useTransform(sx, (v) => v * 10);
+  const card1Y = useTransform(sy, (v) => v * 8);
+  const card2X = useTransform(sx, (v) => v * -12);
+  const card2Y = useTransform(sy, (v) => v * -9);
+  const card3X = useTransform(sx, (v) => v * 14);
+  const card3Y = useTransform(sy, (v) => v * 10);
+  const cardsRotateY = useTransform(sx, (v) => v * 3);
+  const cardsRotateX = useTransform(sy, (v) => v * -2);
 
   // Ticking progress keeps the bar, dots and auto-advance perfectly in sync,
   // and freezes cleanly while the visitor hovers / focuses the hero.
   useEffect(() => {
     if (paused || reduced) return;
-    const tick = setInterval(() => {
-      setProgress((p) => {
-        const next = p + 50 / SLIDE_MS;
-        if (next >= 1) {
-          setIndex((i) => (i + 1) % SLIDES.length);
-          return 0;
-        }
-        return next;
-      });
-    }, 50);
+    const tick = setInterval(() => setIndex((i) => (i + 1) % SLIDES.length), SLIDE_MS);
     return () => clearInterval(tick);
   }, [paused, reduced]);
 
   const slide = SLIDES[index];
-  const goTo = (i: number) => {
-    setIndex(i);
-    setProgress(0);
-  };
+  const goTo = (i: number) => setIndex(i);
   const go = (dir: number) => goTo((index + dir + SLIDES.length) % SLIDES.length);
 
   return (
@@ -585,7 +572,7 @@ function Hero() {
       className="relative isolate overflow-hidden bg-leaf-950 text-cream"
       onMouseEnter={() => setPaused(true)}
       onMouseMove={(e) => {
-        if (reduced) return;
+        if (reduced || !window.matchMedia('(hover: hover) and (min-width: 1024px)').matches) return;
         const r = e.currentTarget.getBoundingClientRect();
         mx.set((e.clientX - r.left) / r.width - 0.5);
         my.set((e.clientY - r.top) / r.height - 0.5);
@@ -605,10 +592,10 @@ function Hero() {
           style={{ y: bgScrollY, x: bgMouseX, scale: bgScale }}
           className="absolute -inset-x-8 -top-20 -bottom-20 will-change-transform"
         >
-        {SLIDES.map((s, i) => (
+        {SLIDES.map((s, i) => (i === index || i === (index + 1) % SLIDES.length) && (
           <div
             key={s.image}
-            className={`absolute inset-0 transition-opacity duration-[1400ms] ease-out ${
+            className={`absolute inset-0 transition-opacity duration-700 ease-out ${
               i === index ? "opacity-100" : "opacity-0"
             }`}
           >
@@ -654,11 +641,7 @@ function Hero() {
             key={i}
             className="absolute hidden text-gold-light/50 sm:block"
             style={{ left: leaf.left, top: leaf.top }}
-            animate={
-              reduced
-                ? undefined
-                : { y: [0, -18, 0], x: [0, 10, 0], rotate: [0, 24, -10, 0] }
-            }
+            animate={undefined}
             transition={{ duration: leaf.dur, delay: leaf.delay, repeat: Infinity, ease: "easeInOut" }}
           >
             <Leaf className={leaf.size} />
@@ -894,7 +877,7 @@ function Hero() {
               <span className="text-cream/50"> / {String(SLIDES.length).padStart(2, "0")}</span>
             </span>
             <div className="flex items-center gap-2">
-              {SLIDES.map((s, i) => (
+              {SLIDES.map((s, i) => (i === index || i === (index + 1) % SLIDES.length) && (
                 <button
                   key={s.titleLead}
                   onClick={() => goTo(i)}
@@ -903,14 +886,14 @@ function Hero() {
                   className="group flex min-h-11 min-w-11 items-center justify-center"
                 >
                   <span
-                    className={`relative block h-1.5 overflow-hidden rounded-full transition-all duration-500 ${
+                    className={`relative block h-1.5 overflow-hidden rounded-full transition-[transform,background-color,border-color,box-shadow,width] duration-500 ${
                       i === index ? "w-16 bg-[#0d4a34]/25" : "w-7 bg-[#0d4a34]/25 group-hover:bg-[#0d4a34]/50"
                     }`}
                   >
                     {i === index && (
                       <span
                         className="absolute inset-y-0 left-0 rounded-full bg-gradient-to-r from-lime-pop to-gold"
-                        style={{ width: `${Math.min(progress * 100, 100)}%` }}
+                        key={index} style={{ animation: paused || reduced ? "none" : `hero-progress ${SLIDE_MS}ms linear forwards`, width: paused || reduced ? "100%" : undefined }}
                       />
                     )}
                   </span>
@@ -1425,7 +1408,7 @@ function WhyChoose() {
               <h3 className="font-display relative mt-5 text-xl leading-snug font-semibold text-cream">
                 {item.title}
               </h3>
-              <span className="relative mt-3 block h-1 w-10 rounded-full bg-gradient-to-r from-lime-pop to-gold transition-all duration-500 group-hover:w-20" aria-hidden />
+              <span className="relative mt-3 block h-1 w-10 rounded-full bg-gradient-to-r from-lime-pop to-gold transition-[transform,background-color,border-color,box-shadow,width] duration-500 group-hover:w-20" aria-hidden />
               <p className="relative mt-3 text-sm leading-relaxed text-cream/70">{item.text}</p>
             </Tilt>
           ))}

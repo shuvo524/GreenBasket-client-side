@@ -108,7 +108,7 @@ function LoginForm() {
   return (
     <section className="relative isolate overflow-hidden px-3.5 py-8 min-[420px]:px-4 sm:px-6 sm:py-12 lg:py-20">
       <Image
-        src="https://images.unsplash.com/photo-1542838132-92c53300491e?q=80&w=2000&auto=format&fit=crop"
+        src="https://images.unsplash.com/photo-1542838132-92c53300491e?q=70&w=1200&auto=format&fit=crop"
         alt="Fresh groceries at a market stall"
         fill
         priority
