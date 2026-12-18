@@ -1,6 +1,7 @@
 "use client";
 
-import Image from "next/image";
+import { motion } from "motion/react";
+
 import { useEffect, useState } from "react";
 import { useForm } from "react-hook-form";
 import { zodResolver } from "@hookform/resolvers/zod";
@@ -12,9 +13,10 @@ import { apiDelete, apiGet, apiPatch, apiPost } from "@/lib/api";
 import { formatDate, money } from "@/lib/format";
 import type { Category, Product, Store as StoreType } from "@/lib/types";
 import {
-  Badge, Button, Card, EmptyState, Field, inputClass, LinkButton,
-  LoadingBlock, Modal, PageHeader,
+  Badge, Button, Card, EmptyState, ErrorState, Field, inputClass, LinkButton,
+  LoadingBlock, Modal, PageHeader, Skeleton,
 } from "@/components/ui";
+import SafeImage from "@/components/safe-image";
 
 /* ---------- store form ---------- */
 
@@ -190,8 +192,8 @@ function EditProductModal({
         <Field label="Stock" error={errors.stock?.message}>
           <input {...register("stock")} type="number" min="0" step="1" className={inputClass} />
         </Field>
-        <label className="flex items-center gap-2 self-end pb-2 text-sm font-medium text-stone-700">
-          <input {...register("isFeatured")} type="checkbox" className="h-4 w-4 accent-leaf-600" />
+        <label className="flex items-center gap-2 self-end pb-2 text-sm font-medium text-[#cfe3b8]">
+          <input {...register("isFeatured")} type="checkbox" className="h-5 w-5 shrink-0 accent-[#0B3D2E]" />
           Featured product
         </label>
         <div className="sm:col-span-2">
@@ -272,9 +274,10 @@ export default function MyStorePage() {
     return (
       <div>
         <PageHeader title="My Store" />
-        <EmptyState
+        <ErrorState
           title="Could not load your store"
           message={storeQuery.error instanceof Error ? storeQuery.error.message : "Please try again in a moment."}
+          onRetry={() => storeQuery.refetch()}
         />
       </div>
     );
@@ -287,12 +290,12 @@ export default function MyStorePage() {
           title="Create your store"
           subtitle="One store per manager. Fill this in and your shop goes live on GreenBasket."
         />
-        <Card className="max-w-2xl">
+        <Card className="bg-gradient-to-br! from-[#0d4a34]! via-[#14503a]! to-[#1a6b4a]! border-[#c9a227]/40! tilt-card max-w-2xl transition duration-500 hover:-translate-y-0.5 hover:glow-lime focus-within:glow-lime">
           <div className="mb-5 flex items-center gap-3">
-            <span className="flex h-11 w-11 items-center justify-center rounded-2xl bg-leaf-50 text-leaf-600">
+            <span className="flex h-11 w-11 items-center justify-center rounded-2xl bg-gradient-to-br from-[#0d4a34] to-[#1a6b4a] text-[#f2c230]">
               <Store className="h-5 w-5" />
             </span>
-            <p className="text-sm text-stone-500">
+            <p className="text-sm text-[#cfe3b8]">
               Customers will see this name, address and phone number on your products.
             </p>
           </div>
@@ -309,7 +312,12 @@ export default function MyStorePage() {
   const products = productsQuery.data ?? [];
 
   return (
-    <div>
+    <motion.div
+      initial={{ y: 20, scale: 0.995 }}
+      animate={{ y: 0, scale: 1 }}
+      transition={{ duration: 0.45, ease: [0.2, 0.8, 0.2, 1] }}
+      className="min-w-0"
+    >
       <PageHeader
         title="My Store"
         subtitle="Your store details and the products you sell."
@@ -320,34 +328,34 @@ export default function MyStorePage() {
         }
       />
 
-      <Card className="mb-4 overflow-hidden !p-0">
+      <Card className="bg-gradient-to-br! from-[#0d4a34]! via-[#14503a]! to-[#1a6b4a]! border-[#c9a227]/40! tilt-card group mb-4 overflow-hidden p-0! transition duration-500 hover:-translate-y-1 hover:glow-lime [&_img]:transition [&_img]:duration-700 group-hover:[&_img]:scale-105">
         <div className="flex flex-col sm:flex-row">
           {store.image ? (
-            <Image src={store.image} alt={store.name} width={320} height={220} unoptimized
+            <SafeImage src={store.image} alt={store.name} width={320} height={220} unoptimized
               className="h-44 w-full object-cover sm:h-auto sm:w-72" />
           ) : (
-            <div className="flex h-44 w-full items-center justify-center bg-leaf-50 text-leaf-600 sm:h-auto sm:w-72">
+            <div className="flex h-44 w-full items-center justify-center bg-gradient-to-br from-[#0d4a34] to-[#1a6b4a] text-[#f2c230] sm:h-auto sm:w-72">
               <Store className="h-12 w-12" />
             </div>
           )}
           <div className="flex-1 p-5">
-            <h2 className="font-display text-2xl font-semibold text-leaf-900">{store.name}</h2>
-            {store.description && <p className="mt-1 text-sm text-stone-500">{store.description}</p>}
-            <div className="mt-3 flex flex-wrap gap-x-5 gap-y-1.5 text-sm text-stone-600">
+            <h2 className="font-display text-3xl font-semibold tracking-tight text-[#f2f5dc]">{store.name}</h2>
+            {store.description && <p className="mt-1 text-sm text-[#cfe3b8]">{store.description}</p>}
+            <div className="mt-3 flex flex-wrap gap-x-5 gap-y-1.5 text-sm text-[#cfe3b8]">
               {store.address && (
-                <span className="flex items-center gap-1.5"><MapPin className="h-4 w-4 text-leaf-600" />{store.address}</span>
+                <span className="flex items-center gap-1.5"><MapPin className="h-4 w-4 text-[#f2c230]" />{store.address}</span>
               )}
               {store.phone && (
-                <span className="flex items-center gap-1.5"><Phone className="h-4 w-4 text-leaf-600" />{store.phone}</span>
+                <span className="flex items-center gap-1.5"><Phone className="h-4 w-4 text-[#f2c230]" />{store.phone}</span>
               )}
-              <span className="text-stone-400">Since {formatDate(store.createdAt)}</span>
+              <span className="text-[#b9d99a]">Since {formatDate(store.createdAt)}</span>
             </div>
           </div>
         </div>
       </Card>
 
-      <Card className="mb-6">
-        <h2 className="mb-4 font-display text-lg font-semibold text-leaf-900">Edit store details</h2>
+      <Card className="bg-gradient-to-br! from-[#0d4a34]! via-[#14503a]! to-[#1a6b4a]! border-[#c9a227]/40! tilt-card mb-6 transition duration-500 hover:-translate-y-0.5 hover:glow-lime focus-within:glow-lime">
+        <h2 className="mb-4 font-display text-xl font-semibold tracking-tight text-[#f2f5dc]">Edit store details</h2>
         <StoreFormFields
           store={store}
           submitting={updateStore.isPending}
@@ -357,8 +365,8 @@ export default function MyStorePage() {
       </Card>
 
       <div className="mb-4 flex items-center justify-between gap-3">
-        <h2 className="font-display text-xl font-semibold text-leaf-900">
-          My products {products.length > 0 && <span className="text-base text-stone-400">({products.length})</span>}
+        <h2 className="font-display text-2xl font-semibold tracking-tight text-[#f2f5dc]">
+          My products {products.length > 0 && <span className="text-base text-[#b9d99a]">({products.length})</span>}
         </h2>
         <LinkButton href="/dashboard/manager/add-product" variant="outline">
           <Plus className="h-4 w-4" /> Add product
@@ -366,7 +374,17 @@ export default function MyStorePage() {
       </div>
 
       {productsQuery.isLoading ? (
-        <LoadingBlock label="Loading products…" />
+        <div className="grid gap-3" role="status" aria-label="Loading products">{Array.from({ length: 5 }).map((_, i) => <Skeleton key={i} className="h-[4.5rem]" />)}</div>
+      ) : productsQuery.isError ? (
+        <ErrorState
+          title="We could not load your products"
+          message={
+            productsQuery.error instanceof Error
+              ? productsQuery.error.message
+              : "Your product list could not be loaded right now. Your products are safe — please try again."
+          }
+          onRetry={() => productsQuery.refetch()}
+        />
       ) : products.length === 0 ? (
         <EmptyState
           title="No products yet"
@@ -374,11 +392,11 @@ export default function MyStorePage() {
           action={<LinkButton href="/dashboard/manager/add-product">Add your first product</LinkButton>}
         />
       ) : (
-        <Card className="!p-0">
-          <div className="overflow-x-auto">
+        <Card className="bg-gradient-to-br! from-[#0d4a34]! via-[#14503a]! to-[#1a6b4a]! border-[#c9a227]/40! p-0!">
+          <div tabIndex={0} aria-label="Scrollable table" className="glass-light ring-1 ring-[#c9a227]/40 max-w-full overflow-x-auto overscroll-x-contain rounded-[1.5rem] p-1 pb-2 [scrollbar-width:thin] [&::-webkit-scrollbar]:h-1.5 [&::-webkit-scrollbar-thumb]:rounded-full [&::-webkit-scrollbar-thumb]:bg-[#c9a227]/70 [&_tbody_tr]:transition [&_tbody_tr:hover]:bg-[#365314]/40 [&_thead_th]:bg-gradient-to-r [&_thead_th]:from-[#0d4a34] [&_thead_th]:via-[#14503a] [&_thead_th]:to-[#65a30d]/70">
             <table className="w-full min-w-[760px] text-left text-sm">
               <thead>
-                <tr className="border-b border-leaf-100 text-xs tracking-wide text-stone-400 uppercase">
+                <tr className="border-b border-[#c9a227]/35 bg-[#0d4a34] text-[11px] tracking-[0.16em] text-[#f2c230] uppercase">
                   <th className="px-5 py-3 font-semibold">Product</th>
                   <th className="px-4 py-3 font-semibold">Category</th>
                   <th className="px-4 py-3 font-semibold">Price</th>
@@ -389,26 +407,26 @@ export default function MyStorePage() {
               </thead>
               <tbody>
                 {products.map((product) => (
-                  <tr key={product._id} className="border-b border-stone-100 last:border-0">
+                  <tr key={product._id} className="border-b border-[#c9a227]/20 transition-colors last:border-0 hover:bg-[#0d4a34]/80">
                     <td className="px-5 py-3">
                       <div className="flex items-center gap-3">
-                        <Image src={product.image} alt={product.name} width={52} height={52} unoptimized
+                        <SafeImage src={product.image} alt={product.name} width={52} height={52} unoptimized
                           className="h-13 w-13 shrink-0 rounded-2xl object-cover" />
                         <div>
-                          <p className="font-semibold text-leaf-900">{product.name}</p>
-                          <p className="text-xs text-stone-400">{product.unit}{product.isFeatured ? " · Featured" : ""}</p>
+                          <p className="font-semibold text-[#f2f5dc]">{product.name}</p>
+                          <p className="text-xs text-[#b9d99a]">{product.unit}{product.isFeatured ? " · Featured" : ""}</p>
                         </div>
                       </div>
                     </td>
-                    <td className="px-4 py-3 text-stone-600">{product.category}</td>
+                    <td className="px-4 py-3 text-[#cfe3b8]">{product.category}</td>
                     <td className="px-4 py-3">
                       {product.discountedPrice && product.discountedPrice < product.price ? (
                         <span>
-                          <span className="font-semibold text-leaf-800">{money(product.discountedPrice)}</span>{" "}
-                          <span className="text-stone-400 line-through">{money(product.price)}</span>
+                          <span className="font-semibold text-[#f2f5dc]">{money(product.discountedPrice)}</span>{" "}
+                          <span className="text-[#b9d99a] line-through">{money(product.price)}</span>
                         </span>
                       ) : (
-                        <span className="font-semibold text-leaf-800">{money(product.price)}</span>
+                        <span className="font-semibold text-[#f2f5dc]">{money(product.price)}</span>
                       )}
                     </td>
                     <td className="px-4 py-3">{product.stock}</td>
@@ -423,11 +441,11 @@ export default function MyStorePage() {
                     </td>
                     <td className="px-5 py-3">
                       <div className="flex justify-end gap-2">
-                        <Button variant="outline" className="!px-3.5 !py-1.5" onClick={() => setEditing(product)}>
+                        <Button variant="outline" className="!px-3.5 !min-h-11 !py-2" onClick={() => setEditing(product)}>
                           <Pencil className="h-3.5 w-3.5" /> Edit
                         </Button>
                         <Button
-                          variant="danger" className="!px-3.5 !py-1.5"
+                          variant="danger" className="!px-3.5 !min-h-11 !py-2"
                           disabled={deleteProduct.isPending}
                           onClick={() => {
                             if (window.confirm(`Delete "${product.name}" from your store? This cannot be undone.`)) {
@@ -452,6 +470,6 @@ export default function MyStorePage() {
         categories={categoriesQuery.data ?? []}
         onClose={() => setEditing(null)}
       />
-    </div>
+    </motion.div>
   );
 }

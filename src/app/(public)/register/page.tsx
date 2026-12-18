@@ -7,8 +7,10 @@ import { useRouter, useSearchParams } from "next/navigation";
 import { useForm } from "react-hook-form";
 import { zodResolver } from "@hookform/resolvers/zod";
 import { z } from "zod";
-import { Check, Eye, EyeOff, ImageIcon, Leaf, Loader2, Lock, Mail, ShoppingBasket, Store, User, X } from "lucide-react";
+import { motion } from "motion/react";
+import { Check, Eye, EyeOff, ImageIcon, Leaf, Loader2, Lock, Mail, ShoppingBasket, Sparkles, Store, Truck, User, X } from "lucide-react";
 import { toast } from "sonner";
+import { useQueryClient } from "@tanstack/react-query";
 import { signIn, signOut, signUp } from "@/lib/auth-client";
 import { Button, Field, inputClass, LoadingBlock } from "@/components/ui";
 
@@ -39,7 +41,12 @@ function GoogleIcon() {
 function RegisterForm() {
   const router = useRouter();
   const searchParams = useSearchParams();
-  const callbackUrl = searchParams.get("callbackUrl");
+  const rawCallback = searchParams.get("callbackUrl");
+  const callbackUrl =
+    rawCallback && rawCallback.startsWith("/") && !rawCallback.startsWith("//")
+      ? rawCallback
+      : null;
+  const qc = useQueryClient();
   const [showPassword, setShowPassword] = useState(false);
   const [googleBusy, setGoogleBusy] = useState(false);
 
@@ -82,19 +89,18 @@ function RegisterForm() {
     }
     // Spec: after registering, the user signs in from the login page.
     await signOut().catch(() => undefined);
+    qc.clear();
     toast.success("Account created successfully! Please login to continue.");
-    router.push(
-      callbackUrl
-        ? `/login?callbackUrl=${encodeURIComponent(callbackUrl)}`
-        : "/login",
-    );
+    const loginParams = new URLSearchParams({ email: values.email.trim() });
+    if (callbackUrl) loginParams.set("callbackUrl", callbackUrl);
+    router.push(`/login?${loginParams.toString()}`);
   }
 
   async function onGoogle() {
     setGoogleBusy(true);
     const { error } = await signIn.social({
       provider: "google",
-      callbackURL: "/dashboard",
+      callbackURL: callbackUrl || "/dashboard",
     });
     if (error) {
       setGoogleBusy(false);
@@ -118,74 +124,105 @@ function RegisterForm() {
   ];
 
   return (
-    <section className="mx-auto w-full max-w-6xl px-4 py-10 sm:px-6 lg:py-16">
-      <div className="grid overflow-hidden rounded-3xl border border-leaf-100 bg-white shadow-xl shadow-leaf-600/10 lg:grid-cols-2">
-        {/* Form side */}
-        <div className="p-6 sm:p-10">
-          <p className="text-xs font-bold tracking-[0.2em] text-leaf-600 uppercase">
+    <section className="relative isolate overflow-hidden px-3.5 py-8 min-[420px]:px-4 sm:px-6 sm:py-12 lg:py-20">
+      <Image
+        src="https://images.unsplash.com/photo-1488459716781-31db52582fe9?q=80&w=2000&auto=format&fit=crop"
+        alt="Colourful fresh vegetables at a market"
+        fill
+        priority
+        sizes="100vw"
+        className="animate-ken-burns -z-20 object-cover"
+      />
+      <span className="absolute inset-0 -z-10 bg-gradient-to-br from-[#0e4231]/82 via-[#14503a]/62 to-[#65a30d]/52" />
+      <span className="grain-overlay pointer-events-none absolute inset-0 -z-10" />
+      <span className="animate-blob pointer-events-none absolute -top-24 -right-20 h-96 w-96 bg-[#E3B341]/30 blur-3xl" />
+      <span className="animate-blob pointer-events-none absolute -bottom-28 -left-24 h-[26rem] w-[26rem] bg-[#A3E635]/30 blur-3xl [animation-delay:-6s]" />
+      <span className="glass-dark animate-float-y absolute top-24 left-[6%] hidden items-center gap-2 rounded-full px-4 py-2.5 text-[11px] font-black tracking-[0.16em] text-[#D9F99D] uppercase xl:inline-flex">
+        <Leaf className="h-4 w-4 text-[#A3E635]" /> Shop fresh
+      </span>
+      <span className="glass-dark animate-float-y absolute right-[6%] bottom-28 hidden items-center gap-2 rounded-full px-4 py-2.5 text-[11px] font-black tracking-[0.16em] text-[#FAF6EE] uppercase [animation-delay:-2.5s] xl:inline-flex">
+        <Truck className="h-4 w-4 text-[#E3B341]" /> Sell fresh, deliver fast
+      </span>
+      <motion.div
+        initial={{ y: 34, scale: 0.98 }}
+        animate={{ y: 0, scale: 1 }}
+        transition={{ duration: 0.55, ease: [0.2, 0.8, 0.2, 1] }}
+        className="glass-light shadow-gold group relative mx-auto w-full max-w-2xl overflow-hidden rounded-[2rem] p-5 transition-shadow duration-500 focus-within:glow-lime min-[420px]:p-6 sm:rounded-[2.5rem] sm:p-10"
+      >
+        <span aria-hidden className="pointer-events-none absolute inset-0 z-10 -translate-x-[130%] skew-x-[-18deg] bg-gradient-to-r from-transparent via-[#14503a]/25 to-transparent transition-transform duration-1000 group-hover:translate-x-[130%]" />
+        <span className="pointer-events-none absolute -top-16 -right-16 h-44 w-44 rounded-full bg-[#E3B341]/30 blur-2xl" />
+        <div className="relative">
+          <p className="flex items-center gap-3 text-[11px] font-black tracking-[0.34em] text-[#f2c230] uppercase before:h-px before:w-8 before:bg-[#C9A227]">
             Join GreenBasket
           </p>
-          <h1 className="font-display mt-2 text-3xl font-semibold text-leaf-900">
-            Create your account
+          <h1 className="font-display mt-4 text-[2rem] leading-[1.08] break-words min-[420px]:text-4xl sm:text-5xl font-medium tracking-tight text-[#f2f5dc] sm:text-5xl">
+            Create your <span className="text-gradient-gold italic">account</span>
           </h1>
-          <p className="mt-2 text-sm text-stone-500">
+          <p className="mt-3 flex items-start gap-2 text-sm leading-relaxed text-[#cfe3b8]">
+            <Sparkles className="mt-0.5 h-4 w-4 shrink-0 text-[#C9A227]" />
+            Shop fresh, or sell fresh — your basket, your choice. Customers order from neighbourhood stores; store managers list products and manage deliveries from one simple dashboard.
+          </p>
+          <p className="mt-3 text-sm leading-relaxed text-[#b9d99a]">
             Already have an account?{" "}
-            <Link href="/login" className="font-semibold text-leaf-700 hover:underline">
+            <Link
+              href={callbackUrl ? `/login?callbackUrl=${encodeURIComponent(callbackUrl)}` : "/login"}
+              className="inline-flex min-h-11 items-center rounded-full px-1 font-bold text-[#f2f5dc] underline decoration-[#C9A227] decoration-2 underline-offset-4 transition hover:-translate-y-px hover:text-[#f2c230]"
+            >
               Login
             </Link>
           </p>
 
-          <form onSubmit={handleSubmit(onSubmit)} className="mt-8 grid gap-4" noValidate>
+          <form onSubmit={handleSubmit(onSubmit)} className="mt-9 grid gap-5" noValidate>
             <Field label="Full name" error={errors.name?.message}>
-              <div className="relative">
-                <User className="pointer-events-none absolute top-1/2 left-3.5 h-4.5 w-4.5 -translate-y-1/2 text-stone-400" />
-                <input {...register("name")} autoComplete="name" placeholder="Your full name" className={`${inputClass} pl-11`} />
+              <div className="group/field relative">
+                <User className="pointer-events-none absolute top-1/2 left-4 h-4.5 w-4.5 -translate-y-1/2 text-[#f2c230] transition duration-300 group-focus-within/field:scale-110 group-focus-within/field:text-[#65A30D]" />
+                <input {...register("name")} autoComplete="name" placeholder="Your full name" className={`${inputClass} bg-[#0d4a34]/85 min-h-[52px] pl-11 backdrop-blur-md transition hover:-translate-y-px focus:-translate-y-px focus:ring-[#A3E635]/40`} />
               </div>
             </Field>
 
             <Field label="Email address" error={errors.email?.message}>
-              <div className="relative">
-                <Mail className="pointer-events-none absolute top-1/2 left-3.5 h-4.5 w-4.5 -translate-y-1/2 text-stone-400" />
-                <input {...register("email")} type="email" autoComplete="email" placeholder="you@example.com" className={`${inputClass} pl-11`} />
+              <div className="group/field relative">
+                <Mail className="pointer-events-none absolute top-1/2 left-4 h-4.5 w-4.5 -translate-y-1/2 text-[#f2c230] transition duration-300 group-focus-within/field:scale-110 group-focus-within/field:text-[#65A30D]" />
+                <input {...register("email")} type="email" autoComplete="email" placeholder="name@email.com" className={`${inputClass} bg-[#0d4a34]/85 min-h-[52px] pl-11 backdrop-blur-md transition hover:-translate-y-px focus:-translate-y-px focus:ring-[#A3E635]/40`} />
               </div>
             </Field>
 
             <Field label="Photo URL (optional)" error={errors.image?.message}>
-              <div className="relative">
-                <ImageIcon className="pointer-events-none absolute top-1/2 left-3.5 h-4.5 w-4.5 -translate-y-1/2 text-stone-400" />
-                <input {...register("image")} type="url" placeholder="https://example.com/your-photo.jpg" className={`${inputClass} pl-11`} />
+              <div className="group/field relative">
+                <ImageIcon className="pointer-events-none absolute top-1/2 left-4 h-4.5 w-4.5 -translate-y-1/2 text-[#f2c230] transition duration-300 group-focus-within/field:scale-110 group-focus-within/field:text-[#65A30D]" />
+                <input {...register("image")} type="url" placeholder="https://your-photo-link.jpg" className={`${inputClass} bg-[#0d4a34]/85 min-h-[52px] pl-11 backdrop-blur-md transition hover:-translate-y-px focus:-translate-y-px focus:ring-[#A3E635]/40`} />
               </div>
             </Field>
 
             <div>
               <Field label="Password" error={errors.password?.message}>
-                <div className="relative">
-                  <Lock className="pointer-events-none absolute top-1/2 left-3.5 h-4.5 w-4.5 -translate-y-1/2 text-stone-400" />
+                <div className="group/field relative">
+                  <Lock className="pointer-events-none absolute top-1/2 left-4 h-4.5 w-4.5 -translate-y-1/2 text-[#f2c230] transition duration-300 group-focus-within/field:scale-110 group-focus-within/field:text-[#65A30D]" />
                   <input
                     {...register("password")}
                     type={showPassword ? "text" : "password"}
                     autoComplete="new-password"
                     placeholder="Create a strong password"
-                    className={`${inputClass} pr-11 pl-11`}
+                    className={`${inputClass} bg-[#0d4a34]/85 min-h-[52px] pr-14 pl-11 backdrop-blur-md transition hover:-translate-y-px focus:-translate-y-px focus:ring-[#A3E635]/40`}
                   />
                   <button
                     type="button"
                     onClick={() => setShowPassword((v) => !v)}
                     aria-label={showPassword ? "Hide password" : "Show password"}
-                    className="absolute top-1/2 right-3 -translate-y-1/2 rounded-full p-1 text-stone-400 hover:text-leaf-700"
+                    className="absolute top-1/2 right-1.5 grid h-11 w-11 -translate-y-1/2 place-items-center rounded-full text-[#b9d99a] transition duration-300 hover:rotate-6 hover:bg-leaf-100 hover:text-[#f2f5dc] active:scale-90"
                   >
                     {showPassword ? <EyeOff className="h-4.5 w-4.5" /> : <Eye className="h-4.5 w-4.5" />}
                   </button>
                 </div>
               </Field>
-              <ul className="mt-2 grid gap-1 rounded-2xl bg-leaf-50 px-4 py-3 text-xs font-medium">
+              <ul className="mt-3 grid gap-1.5 rounded-2xl min-[520px]:grid-cols-2 border border-[#C9A227]/40 bg-[#0d4a34]/70 px-4 py-3.5 text-xs font-semibold backdrop-blur-md">
                 {checks.map((check) => (
                   <li
                     key={check.label}
-                    className={`flex items-center gap-2 ${check.ok ? "text-leaf-700" : "text-stone-500"}`}
+                    className={`flex min-h-6 items-center gap-2 transition duration-300 ${check.ok ? "translate-x-1 font-bold text-[#d9f99d]" : "text-[#b9d99a]"}`}
                   >
                     <span
-                      className={`flex h-4.5 w-4.5 items-center justify-center rounded-full ${check.ok ? "bg-leaf-600 text-white" : "bg-stone-200 text-stone-500"}`}
+                      className={`flex h-5 w-5 shrink-0 items-center justify-center rounded-full transition duration-300 ${check.ok ? "scale-110 bg-gradient-to-br from-[#0B3D2E] to-[#65A30D] text-[#E8C96A] shadow-card" : "bg-leaf-100 text-[#b9d99a]"}`}
                     >
                       {check.ok ? <Check className="h-3 w-3" /> : <X className="h-3 w-3" />}
                     </span>
@@ -196,17 +233,17 @@ function RegisterForm() {
             </div>
 
             <fieldset>
-              <legend className="mb-1.5 text-sm font-medium text-stone-700">
+              <legend className="mb-2.5 text-[11px] font-black tracking-[0.18em] text-[#f2f5dc] uppercase">
                 I am joining as
               </legend>
               <div className="grid gap-3 sm:grid-cols-2">
                 {roleOptions.map((option) => (
                   <label
                     key={option.value}
-                    className={`flex cursor-pointer items-start gap-3 rounded-2xl border-2 p-4 transition ${
+                    className={`flex min-h-11 cursor-pointer items-start gap-3 rounded-[1.35rem] border p-4 transition duration-300 focus-within:ring-4 focus-within:ring-[#A3E635]/40 hover:-translate-y-0.5 hover:glow-lime active:scale-[0.98] ${
                       role === option.value
-                        ? "border-leaf-600 bg-leaf-50"
-                        : "border-stone-200 bg-white hover:border-leaf-300"
+                        ? "glow-lime border-[#A3E635] bg-gradient-to-br from-[#0d4a34]/95 to-[#1a6b4a]/95 ring-2 ring-[#E3B341]/70 backdrop-blur-md"
+                        : "border-[#C9A227]/40 bg-[#0d4a34]/70 backdrop-blur-md hover:border-[#C9A227]"
                     }`}
                   >
                     <input
@@ -215,21 +252,21 @@ function RegisterForm() {
                       value={option.value}
                       className="sr-only"
                     />
-                    <span className="flex h-10 w-10 shrink-0 items-center justify-center rounded-2xl bg-leaf-100 text-leaf-700">
+                    <span className="flex h-11 w-11 shrink-0 items-center justify-center rounded-full bg-gradient-to-br from-[#0B3D2E] to-[#65A30D] text-[#FAF6EE] ring-1 ring-[#E3B341]/60">
                       {option.icon}
                     </span>
                     <span>
-                      <span className="block text-sm font-bold text-leaf-900">{option.title}</span>
-                      <span className="mt-0.5 block text-xs text-stone-500">{option.text}</span>
+                      <span className="font-display block text-base font-semibold text-[#f2f5dc]">{option.title}</span>
+                      <span className="mt-0.5 block text-xs leading-relaxed text-[#b9d99a]">{option.text}</span>
                     </span>
                     {role === option.value && (
-                      <Check className="ml-auto h-5 w-5 shrink-0 text-leaf-600" />
+                      <Check className="ml-auto h-5 w-5 shrink-0 text-[#f2c230]" />
                     )}
                   </label>
                 ))}
               </div>
               {errors.role && (
-                <span className="mt-1 block text-xs font-medium text-red-600">
+                <span className="mt-1 block text-xs font-medium text-red-300">
                   {errors.role.message}
                 </span>
               )}
@@ -237,8 +274,9 @@ function RegisterForm() {
 
             <Button
               type="submit"
+              variant="secondary"
               disabled={isSubmitting || !passwordValid}
-              className="w-full py-3 text-base"
+              className="glow-lime mt-1 min-h-[52px] w-full py-3.5 text-base font-black active:scale-[0.98]"
             >
               {isSubmitting ? (
                 <>
@@ -249,64 +287,39 @@ function RegisterForm() {
               )}
             </Button>
             {!passwordValid && password.length > 0 && (
-              <p className="-mt-2 text-center text-xs text-stone-500">
+              <p className="-mt-2 text-center text-xs text-[#b9d99a]">
                 Complete the password checklist above to enable registration.
               </p>
             )}
           </form>
 
-          <div className="my-6 flex items-center gap-3 text-xs font-semibold tracking-wide text-stone-400 uppercase">
-            <span className="h-px flex-1 bg-stone-200" />
+          <div className="my-7 flex items-center gap-4 text-[10px] font-black tracking-[0.28em] text-[#b9d99a] uppercase">
+            <span className="h-px flex-1 bg-gradient-to-r from-transparent to-[#C9A227]/70" />
             or continue with
-            <span className="h-px flex-1 bg-stone-200" />
+            <span className="h-px flex-1 bg-gradient-to-r from-transparent to-[#C9A227]/70" />
           </div>
 
           <button
             type="button"
             onClick={onGoogle}
             disabled={googleBusy}
-            className="flex w-full items-center justify-center gap-3 rounded-full border border-stone-300 bg-white px-5 py-3 text-sm font-semibold text-stone-700 transition hover:border-leaf-400 hover:bg-leaf-50 disabled:cursor-not-allowed disabled:opacity-60"
+            className="btn-shine relative flex min-h-[52px] w-full items-center justify-center gap-3 overflow-hidden rounded-full border border-[#C9A227]/60 bg-gradient-to-r from-leaf-50 via-[#14503a] to-[#1a6b4a] px-5 py-3.5 backdrop-blur-md text-sm font-bold tracking-[0.03em] text-[#d9f99d] shadow-[0_14px_30px_-16px_rgba(20,80,58,0.45),inset_0_1px_0_rgba(255,255,255,0.8)] transition duration-300 outline-none hover:-translate-y-0.5 hover:scale-[1.01] hover:border-[#C9A227] hover:glow-lime focus-visible:ring-4 focus-visible:ring-[#E3B341]/60 active:scale-[0.98] disabled:cursor-not-allowed disabled:opacity-60 disabled:hover:translate-y-0 disabled:hover:scale-100"
           >
             {googleBusy ? <Loader2 className="h-5 w-5 animate-spin" /> : <GoogleIcon />}
             Continue with Google
           </button>
-          <p className="mt-3 text-center text-xs text-stone-400">
+          <p className="mt-3 text-center text-xs text-[#b9d99a]">
             Google accounts join as Normal Users.
           </p>
 
-          <p className="mt-6 text-center text-sm text-stone-500">
+          <p className="mt-7 text-center text-sm text-[#b9d99a]">
             Already registered?{" "}
-            <Link href="/login" className="font-semibold text-leaf-700 hover:underline">
+            <Link href="/login" className="inline-flex min-h-11 items-center rounded-full px-1 font-bold text-[#f2f5dc] underline decoration-[#C9A227] decoration-2 underline-offset-4 transition hover:-translate-y-px hover:text-[#f2c230]">
               Login here
             </Link>
           </p>
         </div>
-
-        {/* Image side */}
-        <div className="relative hidden min-h-[560px] lg:block">
-          <Image
-            src="https://images.unsplash.com/photo-1488459716781-31db52582fe9?q=80&w=1400&auto=format&fit=crop"
-            alt="Colourful fresh vegetables at a market"
-            fill
-            priority
-            sizes="50vw"
-            className="object-cover"
-          />
-          <div className="absolute inset-0 bg-gradient-to-t from-leaf-900/85 via-leaf-900/25 to-transparent" />
-          <div className="absolute right-8 bottom-8 left-8 text-white">
-            <span className="inline-flex items-center gap-2 rounded-full bg-white/15 px-3 py-1 text-xs font-bold tracking-widest uppercase backdrop-blur">
-              <Leaf className="h-3.5 w-3.5" /> GreenBasket
-            </span>
-            <h2 className="font-display mt-4 text-4xl leading-tight font-semibold">
-              Shop fresh, or sell fresh — your basket, your choice.
-            </h2>
-            <p className="mt-2 max-w-md text-sm text-white/85">
-              Customers order from neighbourhood stores; store managers list
-              products and manage deliveries from one simple dashboard.
-            </p>
-          </div>
-        </div>
-      </div>
+      </motion.div>
     </section>
   );
 }

@@ -1,6 +1,7 @@
 "use client";
 
-import Image from "next/image";
+import { motion } from "motion/react";
+
 import { useEffect, useState } from "react";
 import { useRouter } from "next/navigation";
 import { useForm } from "react-hook-form";
@@ -13,7 +14,8 @@ import { apiGet, apiPost } from "@/lib/api";
 import { money } from "@/lib/format";
 import type { Order, SessionUser } from "@/lib/types";
 import { useCart, useCurrentUser } from "@/hooks/use-shop";
-import { Button, Card, EmptyState, Field, inputClass, LinkButton, PageHeader, Skeleton } from "@/components/ui";
+import { Button, Card, EmptyState, ErrorState, Field, inputClass, LinkButton, PageHeader, Skeleton } from "@/components/ui";
+import SafeImage from "@/components/safe-image";
 
 const schema = z.object({
   customerName: z.string().min(2, "Please enter the delivery name"),
@@ -43,7 +45,7 @@ export default function CheckoutPage() {
   const router = useRouter();
   const qc = useQueryClient();
   const { user } = useCurrentUser();
-  const { data: cart, isLoading } = useCart();
+  const { data: cart, isLoading, isError: cartError, error: cartErr, refetch: refetchCart } = useCart();
   const [couponInput, setCouponInput] = useState("");
   const [coupon, setCoupon] = useState<CouponResult | null>(null);
 
@@ -134,10 +136,28 @@ export default function CheckoutPage() {
     return (
       <div>
         <PageHeader title="Checkout" subtitle="Confirm your delivery details and payment method." />
-        <div className="grid gap-6 lg:grid-cols-3">
-          <Skeleton className="h-96 lg:col-span-2" />
+        <div className="grid gap-6 xl:grid-cols-3">
+          <Skeleton className="h-96 xl:col-span-2" />
           <Skeleton className="h-96" />
         </div>
+      </div>
+    );
+  }
+
+  if (cartError) {
+    return (
+      <div>
+        <PageHeader title="Checkout" subtitle="Confirm your delivery details and payment method." />
+        <ErrorState
+          title="We could not load your cart"
+          message={
+            cartErr instanceof Error
+              ? cartErr.message
+              : "Your cart could not be loaded, so checkout is unavailable right now. This is a loading problem, not an empty cart — please try again."
+          }
+          onRetry={() => refetchCart()}
+          action={<LinkButton href="/dashboard/customer/my-cart" variant="outline">View My Cart</LinkButton>}
+        />
       </div>
     );
   }
@@ -175,7 +195,12 @@ export default function CheckoutPage() {
   ];
 
   return (
-    <div>
+    <motion.div
+      initial={{ y: 20, scale: 0.995 }}
+      animate={{ y: 0, scale: 1 }}
+      transition={{ duration: 0.45, ease: [0.2, 0.8, 0.2, 1] }}
+      className="min-w-0"
+    >
       <PageHeader
         title="Checkout"
         subtitle="Confirm your delivery details and payment method to place the order."
@@ -183,25 +208,25 @@ export default function CheckoutPage() {
 
       <form
         onSubmit={handleSubmit((values) => placeOrder.mutate(values))}
-        className="grid items-start gap-6 lg:grid-cols-3"
+        className="grid items-start gap-6 xl:grid-cols-3"
         noValidate
       >
-        <div className="grid gap-6 lg:col-span-2">
+        <div className="grid gap-6 xl:col-span-2">
           {/* Delivery details */}
-          <Card>
-            <h2 className="font-display flex items-center gap-2 text-xl font-semibold text-leaf-900">
-              <MapPin className="h-5 w-5 text-leaf-600" /> Delivery details
+          <Card className="bg-gradient-to-br! from-[#0d4a34]! via-[#14503a]! to-[#1a6b4a]! border-[#c9a227]/40! tilt-card min-w-0 transition duration-500 hover:-translate-y-0.5 hover:glow-lime focus-within:glow-lime">
+            <h2 className="font-display flex items-center gap-2.5 text-2xl font-semibold tracking-tight text-[#f2f5dc]">
+              <MapPin className="h-5 w-5 text-[#f2c230]" /> Delivery details
             </h2>
             <div className="mt-5 grid gap-4 sm:grid-cols-2">
               <Field label="Your name" error={errors.customerName?.message}>
                 <div className="relative">
-                  <User className="pointer-events-none absolute top-1/2 left-3.5 h-4.5 w-4.5 -translate-y-1/2 text-stone-400" />
+                  <User className="pointer-events-none absolute top-1/2 left-3.5 h-4.5 w-4.5 -translate-y-1/2 text-[#b9d99a]" />
                   <input {...register("customerName")} autoComplete="name" placeholder="Full name" className={`${inputClass} pl-11`} />
                 </div>
               </Field>
               <Field label="Contact number" error={errors.phone?.message}>
                 <div className="relative">
-                  <Phone className="pointer-events-none absolute top-1/2 left-3.5 h-4.5 w-4.5 -translate-y-1/2 text-stone-400" />
+                  <Phone className="pointer-events-none absolute top-1/2 left-3.5 h-4.5 w-4.5 -translate-y-1/2 text-[#b9d99a]" />
                   <input {...register("phone")} autoComplete="tel" placeholder="01XXXXXXXXX" className={`${inputClass} pl-11`} />
                 </div>
               </Field>
@@ -220,63 +245,66 @@ export default function CheckoutPage() {
           </Card>
 
           {/* Payment method */}
-          <Card>
-            <h2 className="font-display flex items-center gap-2 text-xl font-semibold text-leaf-900">
-              <CreditCard className="h-5 w-5 text-leaf-600" /> Payment method
+          <Card className="bg-gradient-to-br! from-[#0d4a34]! via-[#14503a]! to-[#1a6b4a]! border-[#c9a227]/40! tilt-card min-w-0 transition duration-500 hover:-translate-y-0.5 hover:glow-lime focus-within:glow-lime">
+            <h2 className="font-display flex items-center gap-2.5 text-2xl font-semibold tracking-tight text-[#f2f5dc]">
+              <CreditCard className="h-5 w-5 text-[#f2c230]" /> Payment method
             </h2>
             <div className="mt-5 grid gap-3 sm:grid-cols-2">
               {paymentOptions.map((option) => (
                 <label
                   key={option.value}
-                  className={`flex cursor-pointer items-start gap-3 rounded-2xl border-2 p-4 transition ${
+                  className={`flex min-h-11 cursor-pointer items-start gap-3 rounded-2xl border-2 p-4 transition duration-300 focus-within:ring-4 focus-within:ring-[#a3e635]/40 active:scale-[0.98] ${
                     paymentMethod === option.value
-                      ? "border-leaf-600 bg-leaf-50"
-                      : "border-stone-200 bg-white hover:border-leaf-300"
+                      ? "gradient-border glow-lime scale-[1.01]"
+                      : "glass-light hover:border-[#a3e635] hover:-translate-y-0.5"
                   }`}
                 >
                   <input {...register("paymentMethod")} type="radio" value={option.value} className="sr-only" />
-                  <span className="flex h-10 w-10 shrink-0 items-center justify-center rounded-2xl bg-leaf-100 text-leaf-700">
+                  <span className="flex h-10 w-10 shrink-0 items-center justify-center rounded-2xl bg-gradient-to-br from-[#f6d365] to-[#a3e635] text-[#0b3d2e] shadow-card">
                     {option.icon}
                   </span>
                   <span>
-                    <span className="block text-sm font-bold text-leaf-900">{option.title}</span>
-                    <span className="mt-0.5 block text-xs text-stone-500">{option.text}</span>
+                    <span className="block text-sm font-bold text-[#f2f5dc]">{option.title}</span>
+                    <span className="mt-0.5 block text-xs text-[#cfe3b8]">{option.text}</span>
                   </span>
                   <span
                     className={`ml-auto flex h-5 w-5 shrink-0 items-center justify-center rounded-full border-2 ${
-                      paymentMethod === option.value ? "border-leaf-600 bg-leaf-600" : "border-stone-300"
+                      paymentMethod === option.value ? "border-[#C6A15B] bg-gradient-to-br from-[#14503A] to-[#1A6B4A] shadow-[0_14px_30px_-14px_rgba(20,80,58,0.6)]" : "border-[#c9a227]/45"
                     }`}
                   >
-                    {paymentMethod === option.value && <span className="h-2 w-2 rounded-full bg-white" />}
+                    {paymentMethod === option.value && <span className="h-2 w-2 rounded-full bg-[#f6d365]" />}
                   </span>
                 </label>
               ))}
             </div>
             {paymentMethod === "Stripe" && (
-              <p className="mt-3 text-xs text-stone-500">
-                You will be redirected to Stripe&apos;s secure checkout to pay by card.
-                Test card: 4242 4242 4242 4242.
+              <p className="mt-3 flex flex-wrap items-center gap-2 text-xs text-[#cfe3b8]">
+                <span className="rounded-full bg-[#0d4a34] px-2.5 py-0.5 font-bold tracking-wide text-[#f2c230] ring-1 ring-[#E8C87E]/70 uppercase">
+                  Stripe test mode
+                </span>
+                You will be redirected to Stripe&apos;s secure checkout. For this
+                demo, pay with test card 4242 4242 4242 4242 — no real money moves.
               </p>
             )}
           </Card>
 
           {/* Coupon */}
-          <Card>
-            <h2 className="font-display flex items-center gap-2 text-xl font-semibold text-leaf-900">
-              <TicketPercent className="h-5 w-5 text-leaf-600" /> Coupon code
+          <Card className="bg-gradient-to-br! from-[#0d4a34]! via-[#14503a]! to-[#1a6b4a]! border-[#c9a227]/40! tilt-card min-w-0 transition duration-500 hover:-translate-y-0.5 hover:glow-lime focus-within:glow-lime">
+            <h2 className="font-display flex items-center gap-2.5 text-2xl font-semibold tracking-tight text-[#f2f5dc]">
+              <TicketPercent className="h-5 w-5 text-[#f2c230]" /> Coupon code
             </h2>
             {coupon ? (
-              <div className="mt-4 flex flex-wrap items-center gap-3 rounded-2xl bg-emerald-50 px-4 py-3">
-                <span className="rounded-full bg-emerald-600 px-3 py-1 text-xs font-bold tracking-wide text-white">
+              <div className="mt-4 flex flex-wrap items-center gap-3 rounded-2xl bg-gradient-to-br from-[#0d4a34] to-[#1a6b4a] px-4 py-3">
+                <span className="glow-lime rounded-full bg-gradient-to-r from-[#0b3d2e] to-[#65a30d] px-3 py-1 text-xs font-bold tracking-wide text-white ring-1 ring-[#e3b341]/60">
                   {coupon.code}
                 </span>
-                <p className="flex-1 text-sm font-medium text-emerald-800">
+                <p className="flex-1 text-sm font-medium text-[#f2f5dc]">
                   Coupon applied — you save {money(coupon.discount)} on this order.
                 </p>
                 <button
                   type="button"
                   onClick={() => setCoupon(null)}
-                  className="inline-flex items-center gap-1 rounded-full px-3 py-1.5 text-sm font-semibold text-red-600 hover:bg-red-50"
+                  className="inline-flex min-h-11 items-center gap-1 rounded-full px-3.5 py-2 text-sm font-semibold text-red-300 transition hover:bg-[#450a0a] active:scale-95"
                 >
                   <X className="h-4 w-4" /> Remove
                 </button>
@@ -315,49 +343,49 @@ export default function CheckoutPage() {
         </div>
 
         {/* Summary */}
-        <Card className="lg:sticky lg:top-24">
-          <h2 className="font-display text-xl font-semibold text-leaf-900">Order summary</h2>
-          <p className="mt-1 flex items-center gap-1 text-xs text-stone-500">
+        <Card className="bg-gradient-to-br! from-[#0d4a34]! via-[#14503a]! to-[#1a6b4a]! border-[#c9a227]/40! gradient-border glow-lime min-w-0 xl:sticky xl:top-28">
+          <h2 className="font-display text-2xl font-semibold tracking-tight text-[#f2f5dc]">Order summary</h2>
+          <p className="mt-1 flex items-center gap-1 text-xs text-[#cfe3b8]">
             <Store className="h-3.5 w-3.5" /> {cart?.storeName} · {cart?.totalQuantity} item(s)
           </p>
 
-          <ul className="mt-4 grid max-h-64 gap-3 overflow-y-auto pr-1">
+          <ul className="mt-4 grid max-h-64 gap-3 overflow-y-auto overscroll-contain pr-1 [scrollbar-width:thin]">
             {items.map((item) => (
               <li key={item.productId} className="flex items-center gap-3">
-                <span className="relative h-12 w-12 shrink-0 overflow-hidden rounded-xl bg-leaf-50">
-                  <Image src={item.image} alt={item.name} fill sizes="48px" className="object-cover" />
+                <span className="relative h-12 w-12 shrink-0 overflow-hidden rounded-xl bg-gradient-to-br from-[#0d4a34] to-[#1a6b4a]">
+                  <SafeImage src={item.image} alt={item.name} fill sizes="48px" className="object-cover" />
                 </span>
                 <span className="min-w-0 flex-1">
-                  <span className="block truncate text-sm font-semibold text-stone-800">{item.name}</span>
-                  <span className="block text-xs text-stone-500">
+                  <span className="block truncate text-sm font-semibold text-[#f2f5dc]">{item.name}</span>
+                  <span className="block text-xs text-[#cfe3b8]">
                     {money(item.price)} × {item.qty} ({item.unit})
                   </span>
                 </span>
-                <span className="text-sm font-bold text-leaf-900">{money(item.lineTotal)}</span>
+                <span className="text-sm font-bold text-[#f2f5dc]">{money(item.lineTotal)}</span>
               </li>
             ))}
           </ul>
 
-          <dl className="mt-5 grid gap-2.5 border-t border-dashed border-leaf-200 pt-4 text-sm">
+          <dl className="mt-5 grid gap-2.5 border-t border-dashed border-[#c9a227]/35 pt-4 text-sm">
             <div className="flex justify-between">
-              <dt className="text-stone-500">Subtotal</dt>
-              <dd className="font-semibold text-stone-800">{money(subtotal)}</dd>
+              <dt className="text-[#cfe3b8]">Subtotal</dt>
+              <dd className="font-semibold text-[#f2f5dc]">{money(subtotal)}</dd>
             </div>
             {discount > 0 && (
-              <div className="flex justify-between text-emerald-700">
+              <div className="flex justify-between text-[#f2f5dc]">
                 <dt>Coupon discount ({coupon?.code})</dt>
                 <dd className="font-semibold">−{money(discount)}</dd>
               </div>
             )}
             <div className="flex justify-between">
-              <dt className="text-stone-500">Delivery charge</dt>
-              <dd className={`font-semibold ${deliveryCharge === 0 ? "text-leaf-700" : "text-stone-800"}`}>
+              <dt className="text-[#cfe3b8]">Delivery charge</dt>
+              <dd className={`font-semibold ${deliveryCharge === 0 ? "text-[#f2f5dc]" : "text-[#f2f5dc]"}`}>
                 {deliveryCharge === 0 ? "FREE" : money(deliveryCharge)}
               </dd>
             </div>
-            <div className="flex items-center justify-between border-t border-dashed border-leaf-200 pt-3">
-              <dt className="font-semibold text-stone-700">Total payable</dt>
-              <dd className="text-2xl font-bold text-leaf-900">{money(total)}</dd>
+            <div className="flex items-center justify-between border-t border-dashed border-[#c9a227]/35 pt-3">
+              <dt className="font-semibold text-[#cfe3b8]">Total payable</dt>
+              <dd className="text-gradient-gold font-display text-3xl font-semibold tracking-tight">{money(total)}</dd>
             </div>
           </dl>
 
@@ -377,13 +405,13 @@ export default function CheckoutPage() {
               </>
             )}
           </Button>
-          <p className="mt-3 text-center text-xs text-stone-400">
+          <p className="mt-3 text-center text-xs text-[#b9d99a]">
             {paymentMethod === "COD"
               ? "No advance payment needed — pay the rider in cash."
               : "Card details are entered on Stripe, never on GreenBasket."}
           </p>
         </Card>
       </form>
-    </div>
+    </motion.div>
   );
 }

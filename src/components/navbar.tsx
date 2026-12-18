@@ -1,22 +1,52 @@
 "use client";
 
-import Image from "next/image";
 import Link from "next/link";
 import { usePathname, useRouter } from "next/navigation";
 import { useEffect, useRef, useState } from "react";
-import { ChevronDown, Heart, LayoutDashboard, LogOut, Menu, ShoppingBasket, Sprout, X } from "lucide-react";
+import { useQueryClient } from "@tanstack/react-query";
+import { AnimatePresence, motion } from "motion/react";
+import {
+  ChevronDown, Heart, Home, LayoutDashboard, Loader2, LogOut, Menu,
+  Search, ShoppingBasket, Store, X,
+} from "lucide-react";
 import { signOut } from "@/lib/auth-client";
 import { dashboardPath } from "@/lib/types";
 import { useCart, useCurrentUser, useWishlist } from "@/hooks/use-shop";
+import SafeImage from "./safe-image";
+import Logo from "./logo";
+
+/** Badge that pops with a spring whenever its count changes. */
+function AnimatedBadge({ count, className }: { count: number; className: string }) {
+  return (
+    <AnimatePresence>
+      {count > 0 && (
+        <motion.span
+          key={count}
+          initial={{ scale: 0.3, rotate: -18 }}
+          animate={{ scale: 1, rotate: 0 }}
+          exit={{ scale: 0.3 }}
+          transition={{ type: "spring", stiffness: 520, damping: 17 }}
+          className={`animate-badge-pulse absolute -top-1.5 -right-1.5 flex h-5 min-w-5 items-center justify-center rounded-full px-1 text-[11px] font-extrabold shadow-lg ${className}`}
+        >
+          {count}
+        </motion.span>
+      )}
+    </AnimatePresence>
+  );
+}
 
 export default function Navbar() {
   const pathname = usePathname();
   const router = useRouter();
+  const qc = useQueryClient();
   const { user, isPending } = useCurrentUser();
   const { count } = useCart();
   const { ids } = useWishlist();
   const [open, setOpen] = useState(false);
   const [menuOpen, setMenuOpen] = useState(false);
+  const [loggingOut, setLoggingOut] = useState(false);
+  const [query, setQuery] = useState("");
+  const [scrolled, setScrolled] = useState(false);
   const menuRef = useRef<HTMLDivElement>(null);
 
   useEffect(() => {
@@ -27,150 +57,326 @@ export default function Navbar() {
     return () => document.removeEventListener("mousedown", onClick);
   }, []);
 
-  async function handleLogout() {
-    await signOut();
+  useEffect(() => {
+    const onScroll = () => setScrolled(window.scrollY > 24);
+    onScroll();
+    window.addEventListener("scroll", onScroll, { passive: true });
+    return () => window.removeEventListener("scroll", onScroll);
+  }, []);
+
+  const [lastPathname, setLastPathname] = useState(pathname);
+  if (pathname !== lastPathname) {
+    setLastPathname(pathname);
+    setMenuOpen(false);
     setOpen(false);
-    router.push("/");
-    router.refresh();
+  }
+
+  async function handleLogout() {
+    if (loggingOut) return;
+    setLoggingOut(true);
+    try {
+      await signOut();
+      qc.clear();
+      setOpen(false);
+      setMenuOpen(false);
+      router.push("/");
+      router.refresh();
+    } finally {
+      setLoggingOut(false);
+    }
+  }
+
+  function submitSearch(e: React.FormEvent) {
+    e.preventDefault();
+    const q = query.trim();
+    router.push(q ? `/shop?search=${encodeURIComponent(q)}` : "/shop");
   }
 
   const linkClass = (href: string) =>
-    `rounded-full px-4 py-2 text-sm font-semibold transition ${
-      pathname === href ? "bg-leaf-100 text-leaf-800" : "text-stone-600 hover:bg-leaf-50 hover:text-leaf-700"
+    `group/nav relative inline-flex min-h-11 items-center rounded-full px-4 py-2 text-[13px] font-semibold tracking-wide transition duration-300 ${
+      pathname === href
+        ? "bg-gradient-to-r from-gold-light to-gold font-bold text-[#f2f5dc] shadow-gold"
+        : "text-cream/80 hover:-translate-y-0.5 hover:bg-[#0d4a34]/10 hover:text-gold-light"
     }`;
 
+  /** Desktop nav link with a spring underline that slides between active routes. */
+  const navLink = (href: string, label: string) => (
+    <Link key={href} href={href} className={linkClass(href)} aria-current={pathname === href ? "page" : undefined}>
+      {label}
+      {pathname === href ? (
+        <motion.span
+          layoutId="nav-active-underline"
+          transition={{ type: "spring", stiffness: 420, damping: 32 }}
+          className="absolute inset-x-4 -bottom-1 h-0.5 rounded-full bg-gradient-to-r from-lime-pop via-gold-light to-gold"
+          aria-hidden
+        />
+      ) : (
+        <span
+          className="absolute inset-x-4 -bottom-1 h-0.5 origin-center scale-x-0 rounded-full bg-gradient-to-r from-lime-pop to-gold-light transition-transform duration-300 group-hover/nav:scale-x-100"
+          aria-hidden
+        />
+      )}
+    </Link>
+  );
+
+  const searchForm = (className: string) => (
+    <form onSubmit={submitSearch} className={className} role="search">
+      <label className="relative block w-full">
+        <Search className="pointer-events-none absolute top-1/2 left-4 h-4.5 w-4.5 -translate-y-1/2 text-gold-light" />
+        <input
+          value={query}
+          onChange={(e) => setQuery(e.target.value)}
+          placeholder="Search rice, eggs, mangoes, a store…"
+          aria-label="Search products"
+          className="min-h-11 w-full rounded-full border border-gold/30 bg-leaf-950/30 py-2.5 pr-24 pl-11 text-base text-cream sm:text-sm shadow-[inset_0_1px_3px_rgb(0_0_0/0.3)] backdrop-blur outline-none transition duration-300 placeholder:text-cream/50 focus:border-gold/80 focus:bg-leaf-950/45 focus:ring-4 focus:ring-gold/30"
+        />
+        <button
+          type="submit"
+          className="btn-shine absolute top-1/2 right-1.5 min-h-9 -translate-y-1/2 overflow-hidden rounded-full bg-gradient-to-r from-gold-light via-gold to-lime-pop bg-[length:180%_auto] px-4 py-1.5 text-sm font-bold text-[#f2f5dc] shadow-[0_12px_26px_-10px_rgba(224,170,18,0.7),inset_0_1px_0_rgba(255,255,255,0.5)] ring-1 ring-[#f7d154]/70 transition duration-300 outline-none hover:scale-[1.04] hover:bg-right hover:glow-lime focus-visible:ring-4 focus-visible:ring-[#f2c230]/70 active:scale-95"
+        >
+          Search
+        </button>
+      </label>
+    </form>
+  );
+
+  const iconButtonClass =
+    "btn-shine relative flex h-11 w-11 items-center justify-center overflow-hidden rounded-full border border-gold/35 bg-gradient-to-br from-[#0d4a34]/15 via-lime-pop/10 to-gold/15 text-cream shadow-card backdrop-blur transition duration-300 outline-none hover:-translate-y-0.5 hover:scale-105 hover:border-gold hover:text-gold-light hover:glow-lime focus-visible:ring-4 focus-visible:ring-[#f2c230]/60 active:scale-95";
+
   return (
-    <header className="sticky top-0 z-40 border-b border-leaf-100 bg-cream/90 backdrop-blur">
-      <div className="mx-auto flex h-16 max-w-7xl items-center justify-between gap-3 px-4 sm:px-6">
-        <Link href="/" className="flex items-center gap-2">
-          <span className="flex h-10 w-10 items-center justify-center rounded-2xl bg-leaf-600 text-white shadow-sm shadow-leaf-600/30">
-            <Sprout className="h-5.5 w-5.5" />
-          </span>
-          <span className="font-display text-xl font-bold text-leaf-900">
-            Green<span className="text-leaf-600">Basket</span>
-          </span>
-        </Link>
+    <header
+      className={`sticky z-40 px-3 transition-all duration-500 sm:px-6 ${
+        scrolled ? "top-2 pt-2 sm:top-2.5 sm:pt-2.5" : "top-3 pt-3 sm:top-4 sm:pt-4"
+      }`}
+    >
+      {/* Floating dark-glass pill — detached from the top edge, no notice bar. */}
+      <motion.div
+        initial={{ y: -18 }}
+        animate={{ y: 0 }}
+        transition={{ duration: 0.5, ease: "easeOut" }}
+        className={`relative mx-auto overflow-visible rounded-[1.9rem] border backdrop-blur-xl transition-all duration-500 lg:rounded-full ${
+          scrolled ? "max-w-6xl" : "max-w-7xl"
+        } ${
+          scrolled
+            ? "border-gold/60 bg-gradient-to-r from-leaf-800/92 via-leaf-700/90 to-leaf-800/92 shadow-[0_28px_60px_-20px_rgb(5_36_25/0.65),0_10px_30px_-14px_rgb(224_170_18/0.45)]"
+            : "border-gold/45 bg-gradient-to-r from-leaf-700/88 via-leaf-600/82 to-leaf-700/88 shadow-luxe"
+        }`}
+      >
+        {/* Animated gold hairline along the top of the pill */}
+        <span
+          className="animate-gradient-pan pointer-events-none absolute inset-x-10 top-0 h-px bg-gradient-to-r from-transparent via-gold-light to-lime-pop bg-[length:200%_auto]"
+          aria-hidden
+        />
+        <div
+          className={`flex items-center justify-between gap-3 px-3 transition-all duration-500 sm:px-4 ${
+            scrolled ? "py-1.5" : "py-2.5"
+          }`}
+        >
+          <Link
+            href="/"
+            className={`shrink-0 origin-left rounded-full transition duration-500 hover:scale-[1.03] ${
+              scrolled ? "scale-[0.92]" : "scale-100"
+            }`}
+            aria-label="GreenBasket home"
+          >
+            <Logo variant="light" showTagline />
+          </Link>
 
-        <nav className="hidden items-center gap-1 md:flex">
-          <Link href="/" className={linkClass("/")}>Home</Link>
-          <Link href="/shop" className={linkClass("/shop")}>Shop</Link>
-          {user && (
-            <Link href={dashboardPath(user.role)} className={linkClass(dashboardPath(user.role))}>
-              Dashboard
-            </Link>
-          )}
-        </nav>
+          {searchForm("mx-2 hidden min-w-0 flex-1 transition-[max-width] duration-500 lg:focus-within:max-w-2xl lg:block lg:max-w-xl")}
 
-        <div className="flex items-center gap-1.5">
-          {user?.role === "customer" && (
-            <>
-              <Link
-                href="/dashboard/customer/wishlist"
-                aria-label="Wishlist"
-                className="relative flex h-10 w-10 items-center justify-center rounded-full text-stone-600 transition hover:bg-leaf-50 hover:text-leaf-700"
-              >
-                <Heart className="h-5 w-5" />
-                {ids.size > 0 && (
-                  <span className="absolute -top-0.5 -right-0.5 flex h-5 min-w-5 items-center justify-center rounded-full bg-red-500 px-1 text-[11px] font-bold text-white">
-                    {ids.size}
-                  </span>
-                )}
-              </Link>
-              <Link
-                href="/dashboard/customer/my-cart"
-                aria-label="My cart"
-                className="relative flex h-10 w-10 items-center justify-center rounded-full text-stone-600 transition hover:bg-leaf-50 hover:text-leaf-700"
-              >
-                <ShoppingBasket className="h-5 w-5" />
-                {count > 0 && (
-                  <span className="absolute -top-0.5 -right-0.5 flex h-5 min-w-5 items-center justify-center rounded-full bg-leaf-600 px-1 text-[11px] font-bold text-white">
-                    {count}
-                  </span>
-                )}
-              </Link>
-            </>
-          )}
+          <nav className="hidden items-center gap-1 md:flex" aria-label="Main">
+            {navLink("/", "Home")}
+            {navLink("/shop", "Shop")}
+            {user && navLink(dashboardPath(user.role), "Dashboard")}
+          </nav>
 
-          {isPending ? (
-            <div className="h-10 w-24 animate-pulse rounded-full bg-leaf-100" />
-          ) : user ? (
-            <div className="relative" ref={menuRef}>
-              <button
-                onClick={() => setOpen((v) => !v)}
-                className="flex items-center gap-2 rounded-full border border-leaf-100 bg-white py-1 pr-3 pl-1 shadow-sm transition hover:shadow"
-              >
-                {user.image ? (
-                  <Image src={user.image} alt={user.name} width={32} height={32} className="h-8 w-8 rounded-full object-cover" />
-                ) : (
-                  <span className="flex h-8 w-8 items-center justify-center rounded-full bg-leaf-600 text-sm font-bold text-white">
-                    {user.name?.charAt(0).toUpperCase() || "G"}
+          <div className="flex shrink-0 items-center gap-1.5">
+            {user?.role === "customer" && (
+              <>
+                <Link
+                  href="/dashboard/customer/wishlist"
+                  aria-label="Wishlist"
+                  className={`${iconButtonClass} hover:text-red-300`}
+                >
+                  <Heart className="h-5 w-5" />
+                  <AnimatedBadge count={ids.size} className="bg-red-500 text-white shadow-red-500/40" />
+                </Link>
+                <Link
+                  href="/dashboard/customer/my-cart"
+                  aria-label="My cart"
+                  className={`${iconButtonClass} hover:text-lime-pop`}
+                >
+                  <ShoppingBasket className="h-5 w-5" />
+                  {count > 0 && (
+                    <span
+                      className="absolute -top-1.5 -right-1.5 h-5 min-w-5 animate-ping rounded-full bg-lime-pop/50"
+                      aria-hidden
+                    />
+                  )}
+                  <AnimatedBadge
+                    count={count}
+                    className="bg-gradient-to-r from-lime-pop to-gold-light text-[#f2f5dc] shadow-lime-pop/40"
+                  />
+                </Link>
+              </>
+            )}
+
+            {isPending ? (
+              <div className="h-11 w-24 animate-pulse rounded-full bg-[#0d4a34]/15" />
+            ) : user ? (
+              <div className="relative" ref={menuRef}>
+                <button
+                  onClick={() => setOpen((v) => !v)}
+                  aria-expanded={open}
+                  className="flex min-h-11 items-center gap-2 rounded-full border border-gold/35 bg-leaf-950/25 py-1 pr-3 pl-1 backdrop-blur transition duration-300 hover:border-gold hover:bg-leaf-950/40 active:scale-95"
+                >
+                  {user.image ? (
+                    <SafeImage src={user.image} alt={user.name} width={36} height={36} className="h-9 w-9 rounded-full object-cover ring-2 ring-gold/60" />
+                  ) : (
+                    <span className="flex h-9 w-9 items-center justify-center rounded-full bg-gradient-to-br from-lime-pop to-leaf-600 text-sm font-bold text-[#f2f5dc] ring-2 ring-gold/60">
+                      {user.name?.charAt(0).toUpperCase() || "G"}
+                    </span>
+                  )}
+                  <span className="hidden max-w-28 truncate text-sm font-semibold text-cream sm:block">
+                    {user.name}
                   </span>
-                )}
-                <span className="hidden max-w-28 truncate text-sm font-semibold text-stone-700 sm:block">
-                  {user.name}
-                </span>
-                <ChevronDown className="h-4 w-4 text-stone-400" />
-              </button>
-              {open && (
-                <div className="absolute right-0 mt-2 w-56 overflow-hidden rounded-2xl border border-leaf-100 bg-white shadow-xl">
-                  <div className="border-b border-stone-100 px-4 py-3">
-                    <p className="truncate text-sm font-semibold text-stone-800">{user.name}</p>
-                    <p className="truncate text-xs text-stone-500">{user.email}</p>
-                    <p className="mt-1 text-xs font-semibold tracking-wide text-leaf-600 uppercase">
-                      {user.role === "manager" ? "Store Manager" : user.role}
-                    </p>
-                  </div>
+                  <ChevronDown className={`h-4 w-4 text-cream/60 transition duration-300 ${open ? "rotate-180" : ""}`} />
+                </button>
+                <AnimatePresence>
+                  {open && (
+                    <motion.div
+                      initial={{ y: 10, scale: 0.97 }}
+                      animate={{ y: 0, scale: 1 }}
+                      exit={{ y: 6, scale: 0.98 }}
+                      transition={{ duration: 0.2, ease: "easeOut" }}
+                      className="absolute right-0 mt-3 w-60 origin-top-right overflow-hidden rounded-3xl border border-gold/50 bg-gradient-to-b from-leaf-800/97 to-leaf-900/97 shadow-luxe backdrop-blur-xl"
+                    >
+                      <div className="mesh-emerald relative px-4 py-3.5">
+                        <span
+                          className="animate-gradient-pan absolute inset-x-0 top-0 h-0.5 bg-gradient-to-r from-lime-pop via-gold-light to-gold bg-[length:200%_auto]"
+                          aria-hidden
+                        />
+                        <p className="font-display truncate text-base font-semibold text-cream">{user.name}</p>
+                        <p className="truncate text-xs text-cream/70">{user.email}</p>
+                        <p className="mt-2 inline-block rounded-full bg-gradient-to-r from-gold-light to-gold px-2.5 py-0.5 text-[10px] font-bold tracking-[0.14em] text-[#f2f5dc] uppercase">
+                          {user.role === "manager" ? "Store Manager" : user.role}
+                        </p>
+                      </div>
+                      <Link
+                        href={dashboardPath(user.role)}
+                        onClick={() => setOpen(false)}
+                        className="flex min-h-11 items-center gap-2.5 px-4 py-3 text-sm font-medium text-cream/85 transition hover:bg-[#0d4a34]/10 hover:text-gold-light"
+                      >
+                        <LayoutDashboard className="h-4 w-4 text-gold-light" /> Dashboard
+                      </Link>
+                      <button
+                        onClick={handleLogout}
+                        disabled={loggingOut}
+                        className="flex min-h-11 w-full items-center gap-2.5 px-4 py-3 text-left text-sm font-medium text-red-300 transition hover:bg-red-500/15 disabled:cursor-not-allowed disabled:opacity-60"
+                      >
+                        {loggingOut ? <Loader2 className="h-4 w-4 animate-spin" /> : <LogOut className="h-4 w-4" />}
+                        {loggingOut ? "Logging out…" : "Logout"}
+                      </button>
+                    </motion.div>
+                  )}
+                </AnimatePresence>
+              </div>
+            ) : (
+              <div className="hidden items-center gap-2 sm:flex">
+                <Link href="/login" className="btn-shine relative inline-flex min-h-11 items-center overflow-hidden rounded-full px-4 py-2.5 text-sm font-semibold text-cream/85 transition duration-300 outline-none hover:-translate-y-0.5 hover:bg-[#0d4a34]/10 hover:text-gold-light focus-visible:ring-4 focus-visible:ring-[#f2c230]/60 active:scale-95">
+                  Login
+                </Link>
+                <Link href="/register" className="btn-shine relative glow-lime inline-flex min-h-11 items-center overflow-hidden rounded-full bg-gradient-to-r from-gold-light via-gold to-gold-light bg-[length:200%_auto] px-5 py-2.5 text-sm font-bold text-[#f2f5dc] shadow-[0_16px_34px_-14px_rgba(224,170,18,0.65),inset_0_1px_0_rgba(255,255,255,0.5)] ring-1 ring-[#f7d154]/70 transition duration-500 outline-none hover:-translate-y-0.5 hover:scale-[1.03] hover:bg-right focus-visible:ring-4 focus-visible:ring-[#f2c230]/70 active:scale-95">
+                  Register
+                </Link>
+              </div>
+            )}
+
+            <button
+              onClick={() => setMenuOpen((v) => !v)}
+              aria-label="Toggle menu"
+              aria-expanded={menuOpen}
+              className={`${iconButtonClass} md:hidden`}
+            >
+              <motion.span
+                key={menuOpen ? "close" : "open"}
+                initial={{ rotate: -90, scale: 0.6 }}
+                animate={{ rotate: 0, scale: 1 }}
+                transition={{ type: "spring", stiffness: 420, damping: 24 }}
+                className="flex"
+              >
+                {menuOpen ? <X className="h-5 w-5" /> : <Menu className="h-5 w-5" />}
+              </motion.span>
+            </button>
+          </div>
+        </div>
+
+        <div className="px-3 pb-3 lg:hidden">{searchForm("w-full")}</div>
+
+        <AnimatePresence>
+          {menuOpen && (
+            <motion.nav
+              initial={{ height: 0, y: -8 }}
+              animate={{ height: "auto", y: 0 }}
+              exit={{ height: 0, y: -8 }}
+              transition={{ type: "spring", stiffness: 320, damping: 32 }}
+              className="space-y-1 overflow-hidden border-t border-gold/25 px-3 py-3 md:hidden"
+              aria-label="Mobile"
+            >
+              {[
+                { href: "/", label: "Home", icon: Home },
+                { href: "/shop", label: "Shop groceries", icon: Store },
+              ].map((item, i) => (
+                <motion.div
+                  key={item.href}
+                  initial={{ x: -14 }}
+                  animate={{ x: 0 }}
+                  transition={{ duration: 0.25, delay: i * 0.06 }}
+                >
                   <Link
-                    href={dashboardPath(user.role)}
-                    onClick={() => setOpen(false)}
-                    className="flex items-center gap-2 px-4 py-2.5 text-sm text-stone-700 hover:bg-leaf-50"
+                    href={item.href}
+                    className={`flex min-h-12 items-center gap-3 rounded-2xl px-4 py-3 font-semibold transition active:scale-[0.98] ${
+                      pathname === item.href
+                        ? "bg-gradient-to-r from-gold-light to-gold font-bold text-[#f2f5dc]"
+                        : "text-cream/85 hover:bg-[#0d4a34]/10 hover:text-gold-light"
+                    }`}
                   >
-                    <LayoutDashboard className="h-4 w-4" /> Dashboard
+                    <item.icon className="h-5 w-5" /> {item.label}
                   </Link>
+                </motion.div>
+              ))}
+              {user ? (
+                <>
+                  <motion.div initial={{ x: -14 }} animate={{ x: 0 }} transition={{ duration: 0.25, delay: 0.12 }}>
+                  <Link href={dashboardPath(user.role)} className="flex min-h-12 items-center gap-3 rounded-2xl px-4 py-3 font-semibold text-cream/85 transition hover:bg-[#0d4a34]/10 hover:text-gold-light active:scale-[0.98]">
+                    <LayoutDashboard className="h-5 w-5 text-gold-light" /> Dashboard
+                  </Link>
+                  </motion.div>
+                  <motion.div initial={{ x: -14 }} animate={{ x: 0 }} transition={{ duration: 0.25, delay: 0.18 }}>
                   <button
                     onClick={handleLogout}
-                    className="flex w-full items-center gap-2 px-4 py-2.5 text-left text-sm font-medium text-red-600 hover:bg-red-50"
+                    disabled={loggingOut}
+                    className="flex min-h-12 w-full items-center gap-3 rounded-2xl px-4 py-3 text-left font-semibold text-red-300 transition hover:bg-red-500/15 disabled:opacity-60"
                   >
-                    <LogOut className="h-4 w-4" /> Logout
+                    {loggingOut ? <Loader2 className="h-5 w-5 animate-spin" /> : <LogOut className="h-5 w-5" />}
+                    {loggingOut ? "Logging out…" : "Logout"}
                   </button>
+                  </motion.div>
+                </>
+              ) : (
+                <div className="grid grid-cols-2 gap-2 pt-1">
+                  <Link href="/login" className="btn-shine relative flex min-h-12 items-center justify-center overflow-hidden rounded-full border border-gold/40 bg-gradient-to-r from-leaf-950/30 to-gold/15 px-4 py-3 text-center font-semibold text-cream shadow-card transition duration-300 outline-none hover:-translate-y-0.5 hover:border-gold hover:text-gold-light hover:glow-lime focus-visible:ring-4 focus-visible:ring-[#f2c230]/60 active:scale-95">
+                    Login
+                  </Link>
+                  <Link href="/register" className="btn-shine relative flex min-h-12 items-center justify-center overflow-hidden rounded-full bg-gradient-to-r from-gold-light via-gold to-lime-pop bg-[length:180%_auto] px-4 py-3 text-center font-bold text-[#f2f5dc] shadow-[0_16px_34px_-14px_rgba(224,170,18,0.65),inset_0_1px_0_rgba(255,255,255,0.5)] ring-1 ring-[#f7d154]/70 transition duration-300 outline-none hover:-translate-y-0.5 hover:scale-[1.02] hover:bg-right hover:glow-lime focus-visible:ring-4 focus-visible:ring-[#f2c230]/70 active:scale-95">
+                    Register
+                  </Link>
                 </div>
               )}
-            </div>
-          ) : (
-            <div className="hidden items-center gap-2 sm:flex">
-              <Link href="/login" className="rounded-full px-4 py-2 text-sm font-semibold text-leaf-700 transition hover:bg-leaf-50">
-                Login
-              </Link>
-              <Link href="/register" className="rounded-full bg-leaf-600 px-4 py-2 text-sm font-semibold text-white shadow-sm transition hover:bg-leaf-700">
-                Register
-              </Link>
-            </div>
+            </motion.nav>
           )}
-
-          <button
-            onClick={() => setMenuOpen((v) => !v)}
-            aria-label="Toggle menu"
-            className="flex h-10 w-10 items-center justify-center rounded-full text-stone-600 hover:bg-leaf-50 md:hidden"
-          >
-            {menuOpen ? <X className="h-5 w-5" /> : <Menu className="h-5 w-5" />}
-          </button>
-        </div>
-      </div>
-
-      {menuOpen && (
-        <nav className="space-y-1 border-t border-leaf-100 bg-cream px-4 py-3 md:hidden">
-          <Link href="/" onClick={() => setMenuOpen(false)} className="block rounded-xl px-3 py-2 font-medium text-stone-700 hover:bg-leaf-50">Home</Link>
-          <Link href="/shop" onClick={() => setMenuOpen(false)} className="block rounded-xl px-3 py-2 font-medium text-stone-700 hover:bg-leaf-50">Shop</Link>
-          {user ? (
-            <Link href={dashboardPath(user.role)} onClick={() => setMenuOpen(false)} className="block rounded-xl px-3 py-2 font-medium text-stone-700 hover:bg-leaf-50">Dashboard</Link>
-          ) : (
-            <>
-              <Link href="/login" onClick={() => setMenuOpen(false)} className="block rounded-xl px-3 py-2 font-medium text-stone-700 hover:bg-leaf-50">Login</Link>
-              <Link href="/register" onClick={() => setMenuOpen(false)} className="block rounded-xl px-3 py-2 font-medium text-stone-700 hover:bg-leaf-50">Register</Link>
-            </>
-          )}
-        </nav>
-      )}
+        </AnimatePresence>
+      </motion.div>
     </header>
   );
 }

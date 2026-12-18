@@ -1,6 +1,8 @@
 "use client";
 
-import Image from "next/image";
+import { motion } from "motion/react";
+
+import SafeImage from "@/components/safe-image";
 import { useQuery } from "@tanstack/react-query";
 import { CalendarDays, MapPin, Phone, Store, UserRound } from "lucide-react";
 import { apiGet } from "@/lib/api";
@@ -17,7 +19,12 @@ export default function AdminStoresPage() {
   const stores = storesQuery.data ?? [];
 
   return (
-    <div>
+    <motion.div
+      initial={{ y: 20, scale: 0.995 }}
+      animate={{ y: 0, scale: 1 }}
+      transition={{ duration: 0.45, ease: [0.2, 0.8, 0.2, 1] }}
+      className="min-w-0"
+    >
       <PageHeader
         title="Stores"
         subtitle={
@@ -43,51 +50,55 @@ export default function AdminStoresPage() {
         />
       ) : (
         <div className="grid gap-4 sm:grid-cols-2 xl:grid-cols-3">
-          {stores.map((store) => (
-            <article
+          {stores.map((store, i) => (
+            <motion.article
               key={store._id}
-              className="flex flex-col overflow-hidden rounded-3xl border border-leaf-100 bg-white shadow-sm"
+              initial={{ y: 26 }}
+              whileInView={{ y: 0 }}
+              viewport={{ once: true, margin: "-40px" }}
+              transition={{ duration: 0.4, delay: (i % 3) * 0.07 }}
+              className="gradient-border tilt-card group flex flex-col overflow-hidden rounded-[1.75rem] shadow-card transition duration-500 hover:-translate-y-1.5 hover:rotate-[0.4deg] hover:glow-lime [&_img]:transition [&_img]:duration-700 group-hover:[&_img]:scale-105"
             >
               {store.image ? (
-                <Image src={store.image} alt={store.name} width={640} height={360} unoptimized
+                <SafeImage src={store.image} alt={store.name} width={640} height={360} unoptimized
                   className="h-40 w-full object-cover" />
               ) : (
-                <div className="flex h-40 w-full items-center justify-center bg-leaf-50 text-leaf-500">
+                <div className="flex h-40 w-full items-center justify-center bg-gradient-to-br from-[#0d4a34] to-[#1a6b4a] text-[#f2c230]">
                   <Store className="h-12 w-12" />
                 </div>
               )}
               <div className="flex flex-1 flex-col p-5">
-                <h2 className="font-display text-xl font-semibold text-leaf-900">{store.name}</h2>
+                <h2 className="font-display text-2xl font-semibold tracking-tight text-[#f2f5dc]">{store.name}</h2>
                 {store.description && (
-                  <p className="mt-1 line-clamp-2 text-sm text-stone-500">{store.description}</p>
+                  <p className="mt-1 line-clamp-2 text-sm text-[#cfe3b8]">{store.description}</p>
                 )}
-                <ul className="mt-4 space-y-1.5 text-sm text-stone-600">
+                <ul className="mt-4 space-y-1.5 text-sm text-[#cfe3b8]">
                   {store.managerName && (
                     <li className="flex items-center gap-2">
-                      <UserRound className="h-4 w-4 shrink-0 text-leaf-600" />
+                      <UserRound className="h-4 w-4 shrink-0 text-[#f2c230]" />
                       Managed by {store.managerName}
                     </li>
                   )}
                   {store.address && (
                     <li className="flex items-center gap-2">
-                      <MapPin className="h-4 w-4 shrink-0 text-leaf-600" />{store.address}
+                      <MapPin className="h-4 w-4 shrink-0 text-[#f2c230]" />{store.address}
                     </li>
                   )}
                   {store.phone && (
                     <li className="flex items-center gap-2">
-                      <Phone className="h-4 w-4 shrink-0 text-leaf-600" />{store.phone}
+                      <Phone className="h-4 w-4 shrink-0 text-[#f2c230]" />{store.phone}
                     </li>
                   )}
-                  <li className="flex items-center gap-2 text-stone-400">
+                  <li className="flex items-center gap-2 text-[#b9d99a]">
                     <CalendarDays className="h-4 w-4 shrink-0" />
                     Opened {formatDate(store.createdAt)}
                   </li>
                 </ul>
               </div>
-            </article>
+            </motion.article>
           ))}
         </div>
       )}
-    </div>
+    </motion.div>
   );
 }

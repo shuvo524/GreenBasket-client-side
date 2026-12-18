@@ -1,5 +1,7 @@
 "use client";
 
+import { motion } from "motion/react";
+
 import { useEffect, useState } from "react";
 import { useForm } from "react-hook-form";
 import { zodResolver } from "@hookform/resolvers/zod";
@@ -9,7 +11,7 @@ import { toast } from "sonner";
 import { Pencil, TicketPercent, Trash2 } from "lucide-react";
 import { apiDelete, apiGet, apiPatch, apiPost } from "@/lib/api";
 import { formatDate, money } from "@/lib/format";
-import { Badge, Button, Card, EmptyState, Field, inputClass, LoadingBlock, Modal, PageHeader } from "@/components/ui";
+import { Badge, Button, Card, EmptyState, Field, inputClass, Modal, Skeleton, PageHeader } from "@/components/ui";
 
 /** Server coupon shape (admin.js): discountType / discountValue. */
 interface CouponRow {
@@ -98,8 +100,8 @@ function CouponFields({
       <Field label="Expiry date" error={errors.expiresAt?.message}>
         <input {...register("expiresAt")} type="date" className={inputClass} />
       </Field>
-      <label className="flex items-center gap-2 self-end pb-2 text-sm font-medium text-stone-700">
-        <input {...register("isActive")} type="checkbox" className="h-4 w-4 accent-leaf-600" />
+      <label className="flex items-center gap-2 self-end pb-2 text-sm font-medium text-[#cfe3b8]">
+        <input {...register("isActive")} type="checkbox" className="h-5 w-5 shrink-0 accent-[#0B3D2E]" />
         Active — customers can use it
       </label>
     </>
@@ -175,26 +177,31 @@ export default function AdminCouponsPage() {
   const now = Date.now();
 
   return (
-    <div>
+    <motion.div
+      initial={{ y: 20, scale: 0.995 }}
+      animate={{ y: 0, scale: 1 }}
+      transition={{ duration: 0.45, ease: [0.2, 0.8, 0.2, 1] }}
+      className="min-w-0"
+    >
       <PageHeader
         title="Coupons"
         subtitle="Discount codes customers can apply at checkout."
       />
 
-      <Card className="mb-6">
-        <h2 className="mb-4 flex items-center gap-2 font-display text-lg font-semibold text-leaf-900">
-          <TicketPercent className="h-5 w-5 text-leaf-600" /> Create a coupon
+      <Card className="bg-gradient-to-br! from-[#0d4a34]! via-[#14503a]! to-[#1a6b4a]! border-[#c9a227]/40! tilt-card mb-6 transition duration-500 hover:-translate-y-0.5 hover:glow-lime focus-within:glow-lime">
+        <h2 className="mb-4 flex items-center gap-2 font-display text-xl font-semibold tracking-tight text-[#f2f5dc]">
+          <TicketPercent className="h-5 w-5 text-[#f2c230]" /> Create a coupon
         </h2>
         <form
           onSubmit={createForm.handleSubmit((v) => createCoupon.mutate(v))}
-          className="grid gap-4 sm:grid-cols-2 lg:grid-cols-4"
+          className="grid gap-4 sm:grid-cols-2 xl:grid-cols-4"
         >
           <CouponFields
             register={createForm.register}
             errors={createForm.formState.errors}
             discountType={createForm.watch("discountType")}
           />
-          <div className="sm:col-span-2 lg:col-span-4">
+          <div className="sm:col-span-2 xl:col-span-4">
             <Button type="submit" disabled={createCoupon.isPending}>
               {createCoupon.isPending ? "Creating…" : "Create coupon"}
             </Button>
@@ -203,7 +210,7 @@ export default function AdminCouponsPage() {
       </Card>
 
       {couponsQuery.isLoading ? (
-        <LoadingBlock label="Loading coupons…" />
+        <div className="grid gap-4 sm:grid-cols-2 xl:grid-cols-3" role="status" aria-label="Loading coupons">{Array.from({ length: 6 }).map((_, i) => <Skeleton key={i} className="h-44" />)}</div>
       ) : couponsQuery.isError ? (
         <EmptyState
           title="Could not load coupons"
@@ -216,19 +223,20 @@ export default function AdminCouponsPage() {
         />
       ) : (
         <div className="grid gap-4 sm:grid-cols-2 xl:grid-cols-3">
-          {coupons.map((coupon) => {
+          {coupons.map((coupon, i) => {
             const expired = !!coupon.expiresAt && new Date(coupon.expiresAt).getTime() < now;
             const usedUp =
               !!coupon.usageLimit && (coupon.usedCount || 0) >= coupon.usageLimit;
             const live = coupon.isActive !== false && !expired && !usedUp;
             return (
-              <Card key={coupon._id} className="flex flex-col">
+              <motion.div key={coupon._id} initial={{ y: 24 }} whileInView={{ y: 0 }} viewport={{ once: true, margin: "-40px" }} transition={{ duration: 0.4, delay: (i % 3) * 0.07 }} className="flex min-w-0">
+              <Card className="bg-gradient-to-br! from-[#0d4a34]! via-[#14503a]! to-[#1a6b4a]! border-[#c9a227]/40! tilt-card flex w-full flex-col transition duration-300 hover:-translate-y-1.5 hover:rotate-[0.4deg] hover:glow-lime">
                 <div className="flex items-start justify-between gap-3">
                   <div>
-                    <p className="font-mono text-lg font-bold tracking-wide text-leaf-900">
+                    <p className="font-mono text-lg font-bold tracking-wide text-[#f2f5dc]">
                       {coupon.code}
                     </p>
-                    <p className="text-sm font-semibold text-leaf-700">
+                    <p className="text-sm font-semibold text-[#f2f5dc]">
                       {coupon.discountType === "percent"
                         ? `${coupon.discountValue}% off`
                         : `${money(coupon.discountValue)} off`}
@@ -239,7 +247,7 @@ export default function AdminCouponsPage() {
                     {live ? "Active" : expired ? "Expired" : usedUp ? "Used up" : "Inactive"}
                   </Badge>
                 </div>
-                <ul className="mt-3 flex-1 space-y-1 text-sm text-stone-500">
+                <ul className="mt-3 flex-1 space-y-1 text-sm text-[#cfe3b8]">
                   <li>
                     Minimum order: {coupon.minOrder ? money(coupon.minOrder) : "None"}
                   </li>
@@ -254,11 +262,11 @@ export default function AdminCouponsPage() {
                   </li>
                 </ul>
                 <div className="mt-4 flex gap-2">
-                  <Button variant="outline" className="!px-3.5 !py-1.5" onClick={() => setEditing(coupon)}>
+                  <Button variant="outline" className="!px-3.5 !min-h-11 !py-2" onClick={() => setEditing(coupon)}>
                     <Pencil className="h-3.5 w-3.5" /> Edit
                   </Button>
                   <Button
-                    variant="danger" className="!px-3.5 !py-1.5"
+                    variant="danger" className="!px-3.5 !min-h-11 !py-2"
                     disabled={deleteCoupon.isPending}
                     onClick={() => {
                       if (window.confirm(`Delete coupon ${coupon.code}? Customers will no longer be able to use it.`)) {
@@ -270,6 +278,7 @@ export default function AdminCouponsPage() {
                   </Button>
                 </div>
               </Card>
+              </motion.div>
             );
           })}
         </div>
@@ -299,6 +308,6 @@ export default function AdminCouponsPage() {
           </div>
         </form>
       </Modal>
-    </div>
+    </motion.div>
   );
 }

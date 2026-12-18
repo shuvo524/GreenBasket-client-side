@@ -1,6 +1,8 @@
 "use client";
 
-import Image from "next/image";
+import { motion } from "motion/react";
+
+import SafeImage from "@/components/safe-image";
 import Link from "next/link";
 import { useState } from "react";
 import { useMutation, useQuery, useQueryClient } from "@tanstack/react-query";
@@ -70,7 +72,12 @@ export default function WishlistPage() {
   }
 
   return (
-    <div>
+    <motion.div
+      initial={{ y: 20, scale: 0.995 }}
+      animate={{ y: 0, scale: 1 }}
+      transition={{ duration: 0.45, ease: [0.2, 0.8, 0.2, 1] }}
+      className="min-w-0"
+    >
       <PageHeader
         title="My Wishlist"
         subtitle="Groceries you saved for later. Move them to your cart whenever you are ready."
@@ -82,7 +89,7 @@ export default function WishlistPage() {
       />
 
       {isError && (
-        <p className="mb-6 rounded-2xl bg-red-50 px-4 py-3 text-sm font-medium text-red-700">
+        <p className="mb-6 rounded-2xl bg-[#450a0a] px-4 py-3 text-sm font-medium text-red-300">
           {error instanceof Error ? error.message : "Could not load your wishlist."}
         </p>
       )}
@@ -105,14 +112,15 @@ export default function WishlistPage() {
         />
       ) : (
         <div className="grid gap-4 sm:grid-cols-2 xl:grid-cols-3">
-          {items.map((product) => {
+          {items.map((product, i) => {
             const price = effectivePrice(product);
             const out = product.stock <= 0;
             const busy = busyId === product._id;
             return (
-              <Card key={product._id} className="flex flex-col overflow-hidden p-0">
-                <Link href={`/products/${product._id}`} className="relative block aspect-[4/3] bg-leaf-50">
-                  <Image
+              <motion.div key={product._id} initial={{ y: 26 }} whileInView={{ y: 0 }} viewport={{ once: true, margin: "-40px" }} transition={{ duration: 0.4, delay: (i % 3) * 0.07 }} className="flex min-w-0">
+              <Card className="bg-gradient-to-br! from-[#0d4a34]! via-[#14503a]! to-[#1a6b4a]! border-[#c9a227]/40! group flex w-full flex-col overflow-hidden rounded-[1.75rem] p-0 transition duration-300 hover:-translate-y-1.5 hover:rotate-[0.4deg] hover:border-[#C6A15B]/70 tilt-card hover:glow-lime">
+                <Link href={`/products/${product._id}`} className="relative block aspect-[4/3] overflow-hidden bg-gradient-to-br from-[#0d4a34] to-[#1a6b4a] [&_img]:transition [&_img]:duration-500 group-hover:[&_img]:scale-105">
+                  <SafeImage
                     src={product.image}
                     alt={product.name}
                     fill
@@ -124,35 +132,35 @@ export default function WishlistPage() {
                       Out of stock
                     </span>
                   )}
-                  <span className="absolute top-3 right-3 flex h-9 w-9 items-center justify-center rounded-full bg-white/95 shadow">
+                  <span className="glass-light animate-float-y absolute top-3 right-3 flex h-11 w-11 items-center justify-center rounded-full shadow-card">
                     <Heart className="h-4.5 w-4.5 fill-red-500 text-red-500" />
                   </span>
                 </Link>
                 <div className="flex flex-1 flex-col p-4">
-                  <p className="text-xs font-semibold tracking-wide text-leaf-600 uppercase">
+                  <p className="text-xs font-semibold tracking-wide text-[#f2c230] uppercase">
                     {product.category}
                   </p>
                   <Link href={`/products/${product._id}`}>
-                    <h3 className="mt-1 line-clamp-2 min-h-10 font-semibold text-stone-800 hover:text-leaf-700">
+                    <h3 className="mt-1 line-clamp-2 min-h-10 font-semibold text-[#f2f5dc] hover:text-[#f2f5dc]">
                       {product.name}
                     </h3>
                   </Link>
-                  <p className="mt-1 flex items-center gap-1 text-xs text-stone-500">
+                  <p className="mt-1 flex items-center gap-1 text-xs text-[#cfe3b8]">
                     <Store className="h-3.5 w-3.5" /> {product.storeName} · {product.unit}
                   </p>
-                  <p className="mt-1 flex items-center gap-1 text-xs text-stone-500">
+                  <p className="mt-1 flex items-center gap-1 text-xs text-[#cfe3b8]">
                     <Star className="h-3.5 w-3.5 fill-harvest text-harvest" />
                     {product.ratingAvg ? product.ratingAvg.toFixed(1) : "New"}
-                    <span className={out ? "text-red-600" : "text-leaf-600"}>
+                    <span className={out ? "text-red-300" : "text-[#f2c230]"}>
                       · {out ? "Unavailable" : product.stock <= 5 ? `Only ${product.stock} left` : "In stock"}
                     </span>
                   </p>
                   <p className="mt-3 flex items-baseline gap-2">
-                    <span className="text-lg font-bold text-leaf-800">{money(price)}</span>
+                    <span className="text-gradient-gold font-display text-xl font-semibold">{money(price)}</span>
                     {price < product.price && (
-                      <span className="text-sm text-stone-400 line-through">{money(product.price)}</span>
+                      <span className="text-sm text-[#b9d99a] line-through">{money(product.price)}</span>
                     )}
-                    <span className="text-xs text-stone-400">/ {product.unit}</span>
+                    <span className="text-xs text-[#b9d99a]">/ {product.unit}</span>
                   </p>
                   <div className="mt-auto flex gap-2 pt-4">
                     <Button
@@ -175,17 +183,18 @@ export default function WishlistPage() {
                         setBusyId(product._id);
                         removeItem.mutate(product._id);
                       }}
-                      className="border-red-200 text-red-600 hover:bg-red-50"
+                      className="border-red-200 text-red-300 hover:bg-[#450a0a]"
                     >
                       <Trash2 className="h-4.5 w-4.5" />
                     </Button>
                   </div>
                 </div>
               </Card>
+              </motion.div>
             );
           })}
         </div>
       )}
-    </div>
+    </motion.div>
   );
 }

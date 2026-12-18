@@ -1,6 +1,8 @@
 "use client";
 
-import Image from "next/image";
+import { motion } from "motion/react";
+
+import SafeImage from "@/components/safe-image";
 import { useState } from "react";
 import { useMutation, useQuery, useQueryClient } from "@tanstack/react-query";
 import { toast } from "sonner";
@@ -8,7 +10,7 @@ import { Search } from "lucide-react";
 import { apiGet, apiPatch } from "@/lib/api";
 import { formatDate } from "@/lib/format";
 import type { ManagerUser } from "@/lib/types";
-import { Badge, Button, Card, EmptyState, LoadingBlock, PageHeader } from "@/components/ui";
+import { Badge, Button, Card, EmptyState, PageHeader, Skeleton } from "@/components/ui";
 
 interface ManagerRow extends ManagerUser {
   storeName?: string;
@@ -49,24 +51,29 @@ export default function AdminManagersPage() {
     : managers;
 
   return (
-    <div>
+    <motion.div
+      initial={{ y: 20, scale: 0.995 }}
+      animate={{ y: 0, scale: 1 }}
+      transition={{ duration: 0.45, ease: [0.2, 0.8, 0.2, 1] }}
+      className="min-w-0"
+    >
       <PageHeader
         title="Store managers"
         subtitle="Everyone who registered to sell on GreenBasket. Deactivated managers cannot use manager tools."
       />
 
-      <div className="relative mb-5 max-w-md">
-        <Search className="pointer-events-none absolute top-1/2 left-4 h-4 w-4 -translate-y-1/2 text-stone-400" />
+      <div className="group relative mb-5 max-w-md">
+        <Search className="pointer-events-none absolute top-1/2 left-4 h-4 w-4 -translate-y-1/2 text-[#b9d99a] transition duration-300 group-focus-within:scale-125 group-focus-within:text-[#65a30d]" />
         <input
           value={search}
           onChange={(e) => setSearch(e.target.value)}
           placeholder="Search by name, email or store…"
-          className="w-full rounded-full border border-stone-300 bg-white py-2.5 pr-4 pl-11 text-sm outline-none transition focus:border-leaf-500 focus:ring-2 focus:ring-leaf-200"
+          className="min-h-12 w-full rounded-full border border-[#c9a227]/40 bg-[#0d4a34]/85 backdrop-blur py-3 pr-4 pl-11 transition duration-300 hover:border-[#a3e635] focus:-translate-y-px text-sm outline-none transition focus:border-[#a3e635] focus:ring-4 focus:ring-[#a3e635]/30"
         />
       </div>
 
       {managersQuery.isLoading ? (
-        <LoadingBlock label="Loading store managers…" />
+        <div className="grid gap-3" role="status" aria-label="Loading store managers">{Array.from({ length: 5 }).map((_, i) => <Skeleton key={i} className="h-[4.5rem]" />)}</div>
       ) : managersQuery.isError ? (
         <EmptyState
           title="Could not load store managers"
@@ -82,11 +89,11 @@ export default function AdminManagersPage() {
           }
         />
       ) : (
-        <Card className="!p-0">
-          <div className="overflow-x-auto">
+        <Card className="bg-gradient-to-br! from-[#0d4a34]! via-[#14503a]! to-[#1a6b4a]! border-[#c9a227]/40! p-0!">
+          <div tabIndex={0} aria-label="Scrollable table" className="glass-light ring-1 ring-[#c9a227]/40 max-w-full overflow-x-auto overscroll-x-contain rounded-[1.5rem] p-1 pb-2 [scrollbar-width:thin] [&::-webkit-scrollbar]:h-1.5 [&::-webkit-scrollbar-thumb]:rounded-full [&::-webkit-scrollbar-thumb]:bg-[#c9a227]/70 [&_tbody_tr]:transition [&_tbody_tr:hover]:bg-[#365314]/40 [&_thead_th]:bg-gradient-to-r [&_thead_th]:from-[#0d4a34] [&_thead_th]:via-[#14503a] [&_thead_th]:to-[#65a30d]/70">
             <table className="w-full min-w-[820px] text-left text-sm">
               <thead>
-                <tr className="border-b border-leaf-100 text-xs tracking-wide text-stone-400 uppercase">
+                <tr className="border-b border-[#c9a227]/35 bg-[#0d4a34] text-[11px] tracking-[0.16em] text-[#f2c230] uppercase">
                   <th className="px-5 py-3 font-semibold">Manager</th>
                   <th className="px-4 py-3 font-semibold">Store</th>
                   <th className="px-4 py-3 font-semibold">Status</th>
@@ -99,36 +106,36 @@ export default function AdminManagersPage() {
                   const id = String(manager.id || manager._id || "");
                   const isActive = manager.status !== "deactivated";
                   return (
-                    <tr key={id} className="border-b border-stone-100 last:border-0">
+                    <tr key={id} className="border-b border-[#c9a227]/20 transition-colors last:border-0 hover:bg-[#0d4a34]/80">
                       <td className="px-5 py-3">
                         <div className="flex items-center gap-3">
                           {manager.image ? (
-                            <Image src={manager.image} alt={manager.name} width={44} height={44} unoptimized
+                            <SafeImage src={manager.image} alt={manager.name} width={44} height={44} unoptimized
                               className="h-11 w-11 shrink-0 rounded-full object-cover" />
                           ) : (
-                            <span className="flex h-11 w-11 shrink-0 items-center justify-center rounded-full bg-leaf-600 font-bold text-white">
+                            <span className="flex h-11 w-11 shrink-0 items-center justify-center rounded-full bg-gradient-to-br from-[#14503A] to-[#65A30D] font-bold text-white shadow-card ring-1 ring-[#E3B341]/60">
                               {manager.name.charAt(0).toUpperCase()}
                             </span>
                           )}
                           <div>
-                            <p className="font-semibold text-leaf-900">{manager.name}</p>
-                            <p className="text-xs text-stone-400">{manager.email}</p>
+                            <p className="font-semibold text-[#f2f5dc]">{manager.name}</p>
+                            <p className="text-xs text-[#b9d99a]">{manager.email}</p>
                           </div>
                         </div>
                       </td>
-                      <td className="px-4 py-3 text-stone-600">
-                        {manager.storeName || <span className="text-stone-400">No store yet</span>}
+                      <td className="px-4 py-3 text-[#cfe3b8]">
+                        {manager.storeName || <span className="text-[#b9d99a]">No store yet</span>}
                       </td>
                       <td className="px-4 py-3">
                         <Badge tone={isActive ? "active" : "deactivated"}>
                           {isActive ? "Active" : "Deactivated"}
                         </Badge>
                       </td>
-                      <td className="px-4 py-3 text-stone-500">{formatDate(manager.createdAt)}</td>
+                      <td className="px-4 py-3 text-[#cfe3b8]">{formatDate(manager.createdAt)}</td>
                       <td className="px-5 py-3 text-right">
                         {isActive ? (
                           <Button
-                            variant="danger" className="!px-4 !py-1.5"
+                            variant="danger" className="!px-4 !min-h-11 !py-2"
                             disabled={toggleStatus.isPending}
                             onClick={() => {
                               if (window.confirm(
@@ -142,7 +149,7 @@ export default function AdminManagersPage() {
                           </Button>
                         ) : (
                           <Button
-                            variant="primary" className="!px-4 !py-1.5"
+                            variant="primary" className="!px-4 !min-h-11 !py-2"
                             disabled={toggleStatus.isPending}
                             onClick={() => {
                               if (window.confirm(`Activate ${manager.name} again?`)) {
@@ -162,6 +169,6 @@ export default function AdminManagersPage() {
           </div>
         </Card>
       )}
-    </div>
+    </motion.div>
   );
 }

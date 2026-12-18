@@ -1,6 +1,5 @@
 "use client";
 
-import Image from "next/image";
 import { useEffect } from "react";
 import { useForm } from "react-hook-form";
 import { zodResolver } from "@hookform/resolvers/zod";
@@ -10,6 +9,9 @@ import { toast } from "sonner";
 import { apiGet, apiPatch } from "@/lib/api";
 import type { SessionUser } from "@/lib/types";
 import { Button, Card, Field, inputClass, LoadingBlock, PageHeader } from "./ui";
+import SafeImage from "./safe-image";
+import { authClient } from "@/lib/auth-client";
+import { useRouter } from "next/navigation";
 
 const schema = z.object({
   name: z.string().min(2, "Name is required"),
@@ -21,6 +23,7 @@ type FormValues = z.infer<typeof schema>;
 
 export default function ProfileForm({ subtitle }: { subtitle: string }) {
   const qc = useQueryClient();
+  const router = useRouter();
   const { data: profile, isLoading, isError } = useQuery({
     queryKey: ["profile"],
     queryFn: () => apiGet<SessionUser>("/api/profile"),
@@ -50,9 +53,13 @@ export default function ProfileForm({ subtitle }: { subtitle: string }) {
 
   const mutation = useMutation({
     mutationFn: (values: FormValues) => apiPatch<SessionUser>("/api/profile", values),
-    onSuccess: () => {
+    onSuccess: async () => {
       toast.success("Profile updated");
       qc.invalidateQueries({ queryKey: ["profile"] });
+      // Refresh the Better Auth session so navbar/sidebar show the new
+      // name and photo immediately, without a manual reload.
+      await authClient.getSession().catch(() => undefined);
+      router.refresh();
     },
     onError: (e) => toast.error(e instanceof Error ? e.message : "Update failed"),
   });
@@ -65,33 +72,34 @@ export default function ProfileForm({ subtitle }: { subtitle: string }) {
     <div>
       <PageHeader title="My Profile" subtitle={subtitle} />
       {isError && (
-        <p className="mb-4 rounded-2xl bg-amber-50 px-4 py-3 text-sm text-amber-800">
+        <p className="glass-light mb-4 rounded-[1.25rem] border-[#e3b341]/70 px-4 py-3 text-sm text-[#f2c230]">
           We could not load your saved profile from the server. You can still
           fill the form and save.
         </p>
       )}
-      <Card className="max-w-2xl">
-        <div className="mb-6 flex items-center gap-4">
+      <Card className="bg-gradient-to-br! from-[#0d4a34]! via-[#14503a]! to-[#1a6b4a]! border-[#c9a227]/40! relative max-w-2xl overflow-hidden before:absolute before:inset-x-0 before:top-0 before:h-1.5 before:bg-gradient-to-r before:from-[#0b3d2e] before:via-[#e3b341] before:to-[#a3e635]">
+        <div aria-hidden className="animate-blob pointer-events-none absolute -top-16 -right-16 h-44 w-44 bg-[#a3e635]/25 blur-3xl" />
+        <div className="relative mb-6 flex flex-wrap items-center gap-4">
           {image ? (
-            <Image
+            <SafeImage
               src={image}
               alt="Profile photo"
               width={72}
               height={72}
-              className="h-18 w-18 rounded-full object-cover"
+              className="animate-float-y glow-lime relative h-18 w-18 rounded-full object-cover ring-2 ring-[#a3e635]"
               unoptimized
             />
           ) : (
-            <span className="flex h-18 w-18 items-center justify-center rounded-full bg-leaf-600 text-2xl font-bold text-white">
+            <span className="animate-float-y glow-lime relative flex h-18 w-18 items-center justify-center rounded-full bg-gradient-to-br from-[#14503a] via-[#1a6b4a] to-[#65a30d] font-display text-3xl font-semibold text-[#f6d365] ring-2 ring-[#e3b341]">
               {(profile?.name || "G").charAt(0).toUpperCase()}
             </span>
           )}
           <div>
-            <p className="font-display text-lg font-semibold text-leaf-900">
+            <p className="font-display text-2xl font-semibold tracking-tight text-[#f2f5dc]">
               {profile?.name || "GreenBasket user"}
             </p>
-            <p className="text-sm text-stone-500">{profile?.email}</p>
-            <p className="mt-0.5 text-xs font-semibold tracking-wide text-leaf-600 uppercase">
+            <p className="text-sm text-[#cfe3b8]">{profile?.email}</p>
+            <p className="glass-light mt-2 inline-flex rounded-full px-3 py-1 text-[11px] font-bold tracking-[0.22em] text-[#f2c230] uppercase">
               {profile?.role === "manager" ? "Store Manager" : profile?.role}
               {profile?.status && profile.status !== "active" ? ` · ${profile.status}` : ""}
             </p>
@@ -99,7 +107,7 @@ export default function ProfileForm({ subtitle }: { subtitle: string }) {
         </div>
         <form
           onSubmit={handleSubmit((v) => mutation.mutate(v))}
-          className="grid gap-4 sm:grid-cols-2"
+          className="relative grid gap-4 sm:grid-cols-2"
         >
           <Field label="Full name" error={errors.name?.message}>
             <input {...register("name")} className={inputClass} placeholder="Your name" />

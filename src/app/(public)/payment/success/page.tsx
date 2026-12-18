@@ -1,5 +1,7 @@
 "use client";
 
+import { motion } from "motion/react";
+
 import { Suspense, useEffect } from "react";
 import { useSearchParams } from "next/navigation";
 import { useQuery, useQueryClient } from "@tanstack/react-query";
@@ -7,7 +9,7 @@ import { CheckCircle2, Loader2, Package, ShoppingBasket, TriangleAlert } from "l
 import { apiGet } from "@/lib/api";
 import { money } from "@/lib/format";
 import type { Order } from "@/lib/types";
-import { Badge, Card, LinkButton, LoadingBlock } from "@/components/ui";
+import { Badge, LinkButton, LoadingBlock } from "@/components/ui";
 
 interface VerifyResult {
   order: Order;
@@ -38,43 +40,46 @@ function PaymentSuccess() {
   }, [data, qc]);
 
   return (
-    <section className="mx-auto w-full max-w-2xl px-4 py-12 sm:px-6 lg:py-20">
-      <Card className="p-8 text-center sm:p-12">
+    <section className="aurora-mesh relative flex w-full flex-1 items-center justify-center overflow-hidden px-3.5 py-10 min-[420px]:px-4 sm:px-6 sm:py-14 lg:py-20">
+      <div aria-hidden className="animate-blob pointer-events-none absolute -top-24 -left-24 h-80 w-80 bg-[#a3e635]/25 blur-3xl" />
+      <div aria-hidden className="animate-blob pointer-events-none absolute -right-24 -bottom-24 h-80 w-80 bg-[#e3b341]/25 blur-3xl [animation-delay:-6s]" />
+      <div aria-hidden className="grain-overlay pointer-events-none absolute inset-0 opacity-40" />
+      <motion.div initial={{ y: 28, scale: 0.98 }} animate={{ y: 0, scale: 1 }} transition={{ duration: 0.5, ease: [0.2, 0.8, 0.2, 1] }} className="glass-dark tilt-card relative w-full max-w-2xl overflow-hidden rounded-[2rem] p-6 text-center transition duration-500 before:absolute before:inset-x-0 before:top-0 before:h-1.5 before:animate-gradient-pan before:bg-gradient-to-r before:from-[#65a30d] before:via-[#e3b341] before:to-[#a3e635] before:bg-[length:200%_auto] hover:-translate-y-1 hover:glow-lime min-[420px]:p-8 sm:rounded-[2.5rem] sm:p-12">
         {!sessionId ? (
           <>
-            <span className="mx-auto flex h-20 w-20 items-center justify-center rounded-full bg-amber-100 text-amber-600">
+            <span className="animate-float-y glow-lime mx-auto flex h-16 w-16 items-center justify-center sm:h-20 sm:w-20 rounded-full glass-dark text-[#f6d365] ring-1 ring-[#C6A15B] ring-offset-4 ring-offset-[#06231b]">
               <TriangleAlert className="h-10 w-10" />
             </span>
-            <h1 className="font-display mt-6 text-3xl font-semibold text-leaf-900">
+            <h1 className="mt-7 font-display text-[2rem] leading-[1.1] font-semibold tracking-tight break-words text-[#faf6ee] min-[420px]:text-4xl sm:text-[2.75rem] sm:leading-[1.05]">
               No payment session found
             </h1>
-            <p className="mx-auto mt-3 max-w-md text-sm text-stone-500">
+            <p className="mx-auto mt-4 max-w-md text-sm leading-relaxed text-[#faf6ee]/75">
               This page is reached after an online payment. If you just paid,
               please check My Orders — your payment status will be shown there.
             </p>
           </>
         ) : isLoading ? (
           <>
-            <span className="mx-auto flex h-20 w-20 items-center justify-center rounded-full bg-leaf-50 text-leaf-600">
+            <span className="animate-float-y glow-lime mx-auto flex h-16 w-16 items-center justify-center sm:h-20 sm:w-20 rounded-full glass-dark text-[#faf6ee] ring-1 ring-[#C6A15B] ring-offset-4 ring-offset-[#06231b]">
               <Loader2 className="h-10 w-10 animate-spin" />
             </span>
-            <h1 className="font-display mt-6 text-3xl font-semibold text-leaf-900">
+            <h1 className="mt-7 font-display text-[2rem] leading-[1.1] font-semibold tracking-tight break-words text-[#faf6ee] min-[420px]:text-4xl sm:text-[2.75rem] sm:leading-[1.05]">
               Verifying your payment…
             </h1>
-            <p className="mx-auto mt-3 max-w-md text-sm text-stone-500">
+            <p className="mx-auto mt-4 max-w-md text-sm leading-relaxed text-[#faf6ee]/75">
               Please wait a moment while we confirm your payment with the bank.
               Do not close this page.
             </p>
           </>
         ) : isError ? (
           <>
-            <span className="mx-auto flex h-20 w-20 items-center justify-center rounded-full bg-amber-100 text-amber-600">
+            <span className="animate-float-y glow-lime mx-auto flex h-16 w-16 items-center justify-center sm:h-20 sm:w-20 rounded-full glass-dark text-[#f6d365] ring-1 ring-[#C6A15B] ring-offset-4 ring-offset-[#06231b]">
               <TriangleAlert className="h-10 w-10" />
             </span>
-            <h1 className="font-display mt-6 text-3xl font-semibold text-leaf-900">
+            <h1 className="mt-7 font-display text-[2rem] leading-[1.1] font-semibold tracking-tight break-words text-[#faf6ee] min-[420px]:text-4xl sm:text-[2.75rem] sm:leading-[1.05]">
               We could not verify it here
             </h1>
-            <p className="mx-auto mt-3 max-w-md text-sm text-stone-500">
+            <p className="mx-auto mt-4 max-w-md text-sm leading-relaxed text-[#faf6ee]/75">
               {error instanceof Error
                 ? error.message
                 : "Something went wrong while verifying your payment."}{" "}
@@ -84,53 +89,53 @@ function PaymentSuccess() {
           </>
         ) : (
           <>
-            <span className="mx-auto flex h-20 w-20 items-center justify-center rounded-full bg-emerald-100 text-emerald-600">
+            <span className="animate-float-y glow-lime mx-auto flex h-16 w-16 items-center justify-center sm:h-20 sm:w-20 rounded-full bg-gradient-to-br from-[#256b4c] via-[#0b3d2e] to-[#65a30d] text-[#f6d365] ring-1 ring-[#C6A15B] ring-offset-4 ring-offset-[#06231b]">
               <CheckCircle2 className="h-10 w-10" />
             </span>
-            <h1 className="font-display mt-6 text-3xl font-semibold text-leaf-900">
+            <h1 className="mt-7 font-display text-[2rem] leading-[1.1] font-semibold tracking-tight break-words text-[#faf6ee] min-[420px]:text-4xl sm:text-[2.75rem] sm:leading-[1.05]">
               {paid ? "Payment successful!" : "Order received!"}
             </h1>
-            <p className="mx-auto mt-3 max-w-md text-sm text-stone-500">
+            <p className="mx-auto mt-4 max-w-md text-sm leading-relaxed text-[#faf6ee]/75">
               {paid
                 ? "Thank you for shopping with GreenBasket. Your order is confirmed and the store will start preparing it soon."
                 : "Your payment is still being confirmed. Your order will update to Paid in My Orders as soon as the bank confirms it."}
             </p>
             {data?.order && (
-              <div className="mx-auto mt-6 grid max-w-md gap-3 rounded-2xl bg-leaf-50 px-5 py-4 text-left text-sm">
-                <p className="flex items-center justify-between">
-                  <span className="text-stone-500">Order number</span>
-                  <span className="font-bold text-leaf-900">{data.order.orderNumber}</span>
+              <motion.div initial={{ y: 16 }} animate={{ y: 0 }} transition={{ duration: 0.4, delay: 0.15 }} className="mx-auto mt-7 grid max-w-md gap-3 rounded-[1.5rem] glass-dark px-5 py-5 text-left text-sm transition duration-300 hover:glow-lime sm:px-6">
+                <p className="flex flex-wrap items-center justify-between gap-x-4 gap-y-1">
+                  <span className="text-[#faf6ee]/75">Order number</span>
+                  <span className="font-display text-base font-semibold break-all text-[#faf6ee]">{data.order.orderNumber}</span>
                 </p>
-                <p className="flex items-center justify-between">
-                  <span className="text-stone-500">Store</span>
-                  <span className="font-semibold text-stone-800">{data.order.storeName}</span>
+                <p className="flex flex-wrap items-center justify-between gap-x-4 gap-y-1">
+                  <span className="text-[#faf6ee]/75">Store</span>
+                  <span className="font-semibold text-[#faf6ee]">{data.order.storeName}</span>
                 </p>
-                <p className="flex items-center justify-between">
-                  <span className="text-stone-500">Amount</span>
-                  <span className="font-bold text-leaf-800">{money(data.order.total)}</span>
+                <p className="flex flex-wrap items-center justify-between gap-x-4 gap-y-1">
+                  <span className="text-[#faf6ee]/75">Amount</span>
+                  <span className="font-display text-lg font-semibold text-[#faf6ee]">{money(data.order.total)}</span>
                 </p>
-                <p className="flex items-center justify-between">
-                  <span className="text-stone-500">Payment status</span>
+                <p className="flex flex-wrap items-center justify-between gap-x-4 gap-y-1">
+                  <span className="text-[#faf6ee]/75">Payment status</span>
                   <Badge>{data.paymentStatus || data.order.paymentStatus}</Badge>
                 </p>
-                <p className="flex items-center justify-between">
-                  <span className="text-stone-500">Order status</span>
+                <p className="flex flex-wrap items-center justify-between gap-x-4 gap-y-1">
+                  <span className="text-[#faf6ee]/75">Order status</span>
                   <Badge>{data.order.status}</Badge>
                 </p>
-              </div>
+              </motion.div>
             )}
           </>
         )}
 
-        <div className="mt-8 flex flex-wrap justify-center gap-3">
-          <LinkButton href="/dashboard/customer/my-orders">
+        <div className="mt-8 flex flex-col flex-wrap justify-center gap-3 min-[560px]:flex-row [&>*]:min-h-12 [&>*]:w-full [&>*]:justify-center min-[560px]:[&>*]:w-auto">
+          <LinkButton href="/dashboard/customer/my-orders" variant="secondary">
             <Package className="h-4.5 w-4.5" /> My Orders
           </LinkButton>
           <LinkButton href="/shop" variant="outline">
             <ShoppingBasket className="h-4.5 w-4.5" /> Continue Shopping
           </LinkButton>
         </div>
-      </Card>
+      </motion.div>
     </section>
   );
 }

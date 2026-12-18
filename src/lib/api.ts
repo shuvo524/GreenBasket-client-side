@@ -1,5 +1,16 @@
-export const API_URL =
-  process.env.NEXT_PUBLIC_API_URL || "http://localhost:5000";
+/**
+ * Same-origin API access.
+ *
+ * Login happens through the /api/auth rewrite, so the Better Auth session
+ * cookie belongs to THIS (client) origin. Calling the Express server
+ * cross-origin would never send that cookie and every dashboard/cart call
+ * would 401. So all requests use relative paths and next.config.ts rewrites
+ * /api/:path* to the server (NEXT_PUBLIC_API_URL is used only there).
+ *
+ * This module is for client components/hooks. Relative fetch URLs do not
+ * work during server rendering, so server components must not call these
+ * helpers — fetch on the client (React Query) instead, as every page does.
+ */
 
 export class ApiError extends Error {
   status: number;
@@ -25,7 +36,13 @@ async function request<T>(
 ): Promise<{ data: T; meta?: unknown }> {
   let res: Response;
   try {
-    res = await fetch(`${API_URL}${path}`, {
+    if (typeof window === "undefined") {
+      throw new ApiError(
+        "GreenBasket API calls run in the browser so the session cookie is sent. Fetch this data from a client component.",
+        0,
+      );
+    }
+    res = await fetch(path.startsWith("/") ? path : `/${path}`, {
       ...options,
       credentials: "include",
       headers: {

@@ -17,15 +17,19 @@ const nextConfig: NextConfig = {
       { protocol: "https", hostname: "i.ibb.co" },
       { protocol: "https", hostname: "**.ibb.co" },
       { protocol: "https", hostname: "lh3.googleusercontent.com" },
+      { protocol: "https", hostname: "**" },
+      { protocol: "http", hostname: "**" },
     ],
   },
-  // Auth runs on the CLIENT url: /api/auth/* is rewritten to the Express server,
-  // so Better Auth cookies/callbacks belong to this origin.
+  // ALL API traffic runs on the CLIENT url: /api/* (auth + data) is rewritten
+  // to the Express server, so the Better Auth session cookie set on this
+  // origin is sent with every same-origin fetch. NEXT_PUBLIC_API_URL is only
+  // used here, for the rewrite destination.
   async rewrites() {
     return [
       {
-        source: "/api/auth/:path*",
-        destination: `${apiUrl}/api/auth/:path*`,
+        source: "/api/:path*",
+        destination: `${apiUrl}/api/:path*`,
       },
     ];
   },

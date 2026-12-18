@@ -1,11 +1,13 @@
 "use client";
 
+import { motion } from "motion/react";
+
 import { useState } from "react";
 import { useQuery } from "@tanstack/react-query";
 import { apiGet } from "@/lib/api";
 import { formatDateTime, money } from "@/lib/format";
 import type { Transaction } from "@/lib/types";
-import { Badge, Card, EmptyState, LoadingBlock, PageHeader } from "@/components/ui";
+import { Badge, Card, EmptyState, PageHeader, Skeleton } from "@/components/ui";
 
 const TABS = ["All", "Paid", "Unpaid"] as const;
 type Tab = (typeof TABS)[number];
@@ -25,7 +27,12 @@ export default function AdminTransactionsPage() {
   const totalShown = transactions.reduce((sum, t) => sum + (t.amount || 0), 0);
 
   return (
-    <div>
+    <motion.div
+      initial={{ y: 20, scale: 0.995 }}
+      animate={{ y: 0, scale: 1 }}
+      transition={{ duration: 0.45, ease: [0.2, 0.8, 0.2, 1] }}
+      className="min-w-0"
+    >
       <PageHeader
         title="Transactions"
         subtitle="Every payment recorded on GreenBasket — Stripe card payments and cash on delivery."
@@ -36,24 +43,24 @@ export default function AdminTransactionsPage() {
           <button
             key={value}
             onClick={() => setTab(value)}
-            className={`rounded-full px-4 py-2 text-sm font-semibold transition ${
+            className={`min-h-11 rounded-full px-4 py-2.5 text-sm font-semibold transition duration-300 hover:-translate-y-0.5 active:scale-95 ${
               tab === value
-                ? "bg-leaf-600 text-white shadow-sm"
-                : "border border-leaf-200 bg-white text-leaf-800 hover:bg-leaf-50"
+                ? "btn-shine relative overflow-hidden bg-gradient-to-r from-[#14503A] via-[#1A6B4A] to-[#2F7D5A] bg-[length:180%_auto] text-[#F7EBC8] shadow-[0_12px_28px_-12px_rgba(20,80,58,0.65),inset_0_1px_0_rgba(255,255,255,0.25)] ring-1 ring-[#C6A15B]/60 hover:bg-right"
+                : "border border-[#c9a227]/35 bg-[#0d4a34] text-[#f2f5dc] hover:border-[#C6A15B] hover:bg-[#0d4a34]"
             }`}
           >
             {value}
           </button>
         ))}
         {!transactionsQuery.isLoading && transactions.length > 0 && (
-          <span className="ml-auto text-sm text-stone-500">
+          <span className="ml-auto text-sm text-[#cfe3b8]">
             {transactions.length} shown · total {money(totalShown)}
           </span>
         )}
       </div>
 
       {transactionsQuery.isLoading ? (
-        <LoadingBlock label="Loading transactions…" />
+        <div className="grid gap-3" role="status" aria-label="Loading transactions">{Array.from({ length: 6 }).map((_, i) => <Skeleton key={i} className="h-16" />)}</div>
       ) : transactionsQuery.isError ? (
         <EmptyState
           title="Could not load transactions"
@@ -69,11 +76,11 @@ export default function AdminTransactionsPage() {
           }
         />
       ) : (
-        <Card className="!p-0">
-          <div className="overflow-x-auto">
+        <Card className="bg-gradient-to-br! from-[#0d4a34]! via-[#14503a]! to-[#1a6b4a]! border-[#c9a227]/40! p-0!">
+          <div tabIndex={0} aria-label="Scrollable table" className="glass-light ring-1 ring-[#c9a227]/40 max-w-full overflow-x-auto overscroll-x-contain rounded-[1.5rem] p-1 pb-2 [scrollbar-width:thin] [&::-webkit-scrollbar]:h-1.5 [&::-webkit-scrollbar-thumb]:rounded-full [&::-webkit-scrollbar-thumb]:bg-[#c9a227]/70 [&_tbody_tr]:transition [&_tbody_tr:hover]:bg-[#365314]/40 [&_thead_th]:bg-gradient-to-r [&_thead_th]:from-[#0d4a34] [&_thead_th]:via-[#14503a] [&_thead_th]:to-[#65a30d]/70">
             <table className="w-full min-w-[860px] text-left text-sm">
               <thead>
-                <tr className="border-b border-leaf-100 text-xs tracking-wide text-stone-400 uppercase">
+                <tr className="border-b border-[#c9a227]/35 bg-[#0d4a34] text-[11px] tracking-[0.16em] text-[#f2c230] uppercase">
                   <th className="px-5 py-3 font-semibold">Transaction ID</th>
                   <th className="px-4 py-3 font-semibold">Order</th>
                   <th className="px-4 py-3 font-semibold">Customer</th>
@@ -85,23 +92,23 @@ export default function AdminTransactionsPage() {
               </thead>
               <tbody>
                 {transactions.map((transaction) => (
-                  <tr key={transaction._id} className="border-b border-stone-100 last:border-0">
-                    <td className="max-w-52 truncate px-5 py-3 font-mono text-xs text-stone-600" title={transaction.transactionId}>
+                  <tr key={transaction._id} className="border-b border-[#c9a227]/20 transition-colors last:border-0 hover:bg-[#0d4a34]/80">
+                    <td className="max-w-52 truncate px-5 py-3 font-mono text-xs text-[#cfe3b8]" title={transaction.transactionId}>
                       {transaction.transactionId}
                     </td>
-                    <td className="px-4 py-3 font-semibold text-leaf-800">{transaction.orderNumber}</td>
+                    <td className="px-4 py-3 font-semibold text-[#f2f5dc]">{transaction.orderNumber}</td>
                     <td className="px-4 py-3">
-                      <p className="text-stone-700">{transaction.customerName || "—"}</p>
+                      <p className="text-[#cfe3b8]">{transaction.customerName || "—"}</p>
                       {transaction.customerEmail && (
-                        <p className="text-xs text-stone-400">{transaction.customerEmail}</p>
+                        <p className="text-xs text-[#b9d99a]">{transaction.customerEmail}</p>
                       )}
                     </td>
                     <td className="px-4 py-3 font-semibold">{money(transaction.amount)}</td>
-                    <td className="px-4 py-3 text-stone-600">
+                    <td className="px-4 py-3 text-[#cfe3b8]">
                       {transaction.method === "COD" ? "Cash on Delivery" : transaction.method}
                     </td>
                     <td className="px-4 py-3"><Badge tone={transaction.status}>{transaction.status}</Badge></td>
-                    <td className="px-5 py-3 whitespace-nowrap text-stone-500">
+                    <td className="px-5 py-3 whitespace-nowrap text-[#cfe3b8]">
                       {formatDateTime(transaction.createdAt)}
                     </td>
                   </tr>
@@ -111,6 +118,6 @@ export default function AdminTransactionsPage() {
           </div>
         </Card>
       )}
-    </div>
+    </motion.div>
   );
 }

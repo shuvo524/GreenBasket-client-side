@@ -35,21 +35,21 @@ export function statusClasses(status?: string): string {
     case "Delivered":
     case "Paid":
     case "active":
-      return "bg-emerald-100 text-emerald-800";
+      return "bg-[#0d4a34] text-[#a3e635]";
     case "Pending":
     case "Unpaid":
-      return "bg-amber-100 text-amber-800";
+      return "bg-[#0d4a34] text-[#f2c230]";
     case "Cancelled":
     case "deactivated":
     case "inactive":
-      return "bg-red-100 text-red-700";
+      return "bg-[#450a0a] text-red-300";
     case "Out for Delivery":
     case "Ready for Delivery":
-      return "bg-sky-100 text-sky-800";
+      return "bg-[#0d4a34] text-[#d9f99d]";
     case "Processing":
     case "Confirmed":
-      return "bg-lime-100 text-lime-800";
+      return "bg-[#0d4a34] text-[#a3e635]";
     default:
-      return "bg-stone-100 text-stone-700";
+      return "bg-[#0d4a34] text-[#cfe3b8]";
   }
 }

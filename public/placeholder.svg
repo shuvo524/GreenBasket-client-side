@@ -1,0 +1,15 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="800" height="600" viewBox="0 0 800 600">
+  <defs>
+    <linearGradient id="g" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0" stop-color="#dcf2c8"/>
+      <stop offset="0.55" stop-color="#8fce62"/>
+      <stop offset="1" stop-color="#2f6b1e"/>
+    </linearGradient>
+  </defs>
+  <rect width="800" height="600" fill="url(#g)"/>
+  <circle cx="400" cy="270" r="118" fill="#ffffff" opacity="0.22"/>
+  <path d="M400 185c58 8 96 48 96 108 0 66-52 112-118 112-14 0-28-2-41-7 10-70 38-128 63-213z" fill="#ffffff" opacity="0.92"/>
+  <path d="M352 388c22-58 58-112 108-158" fill="none" stroke="#2f6b1e" stroke-width="10" stroke-linecap="round"/>
+  <text x="400" y="492" text-anchor="middle" font-family="Georgia, serif" font-size="42" font-weight="700" fill="#ffffff">GreenBasket</text>
+  <text x="400" y="532" text-anchor="middle" font-family="Arial, sans-serif" font-size="22" fill="#eef9e4">Fresh groceries, delivered</text>
+</svg>

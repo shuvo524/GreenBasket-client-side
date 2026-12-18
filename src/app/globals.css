@@ -1,36 +1,466 @@
 @import "tailwindcss";
 
+/* ---------------------------------------------------------------------------
+   GreenBasket V6 — green theme only, yellow/gold accents inside. NO white/cream surfaces:
+   every surface is a green shade; cream is text-only. Legacy `leaf-*`, `cream` and
+   `harvest` class names are kept (every other page uses them) but remapped
+   onto the new palette so the whole app inherits the redesign.
+--------------------------------------------------------------------------- */
+
 @theme inline {
   --font-sans: var(--font-inter);
   --font-display: var(--font-fraunces);
-  --color-leaf-50: #f2f8ec;
-  --color-leaf-100: #e0f0d2;
-  --color-leaf-200: #c2e2a8;
-  --color-leaf-300: #98cc74;
-  --color-leaf-400: #6db244;
-  --color-leaf-500: #4c9327;
-  --color-leaf-600: #39731d;
-  --color-leaf-700: #2d5a1a;
-  --color-leaf-800: #26481a;
-  --color-leaf-900: #1e3a16;
-  --color-cream: #fbfaf3;
-  --color-harvest: #f59e0b;
 }
+
+@theme {
+  /* V4 breakpoints: xs for small phones, tablet range helpers via utilities */
+  --breakpoint-xs: 30rem;
+  --breakpoint-3xl: 120rem;
+
+  /* Emerald scale (legacy leaf-*) */
+  --color-leaf-50: #14503a;
+  --color-leaf-100: #0d4a34;
+  --color-leaf-200: #1e7a52;
+  --color-leaf-300: #2f7d5a;
+  --color-leaf-400: #6fae7d;
+  --color-leaf-500: #1e7a52;
+  --color-leaf-600: #146644;
+  --color-leaf-700: #0d4a34;
+  --color-leaf-800: #0a3d2c;
+  --color-leaf-900: #073023;
+  --color-leaf-950: #052419;
+
+  /* Warm neutrals + gold */
+  --color-cream: #f2f5dc;
+  --color-ivory: #eef3d3;
+  --color-parchment: #0d4a34;
+  --color-harvest: #e0aa12;
+  --color-gold: #e0aa12;
+  --color-gold-light: #f2c230;
+  --color-gold-deep: #9c7208;
+  --color-ink: #f2f5dc;
+  --color-lime-pop: #a3e635;
+  --color-lime-soft: #d9f99d;
+  --color-emerald-glow: #10b981;
+
+  --shadow-luxe: 0 28px 60px -28px rgb(7 48 35 / 0.38);
+  --shadow-card: 0 18px 45px -24px rgb(7 48 35 / 0.32);
+  --shadow-gold: 0 18px 42px -18px rgb(224 170 18 / 0.6);
+
+  --animate-marquee: marquee 34s linear infinite;
+  --animate-spin-slow: rotate-360 18s linear infinite;
+  --animate-float-y: float-y 5s ease-in-out infinite;
+  --animate-ken-burns: ken-burns 9s ease-in-out infinite alternate;
+  --animate-blob: blob 14s ease-in-out infinite;
+  --animate-shimmer: shimmer 1.5s linear infinite;
+  --animate-bounce-soft: bounce-soft 2s ease-in-out infinite;
+  --animate-gradient-pan: gradient-pan 6s ease infinite;
+  --animate-aurora: aurora 16s ease-in-out infinite alternate;
+  --animate-shine-sweep: shine-sweep 2.6s ease-in-out infinite;
+  --animate-badge-pulse: badge-pulse 1.8s ease-in-out infinite;
+  --animate-pulse-ring: pulse-ring 2.2s cubic-bezier(0.2, 0.6, 0.4, 1) infinite;
+  --animate-float-slow: float-y 7s ease-in-out infinite;
+  --animate-float-drift: float-drift 9s ease-in-out infinite;
+  --animate-float-sway: float-sway 6s ease-in-out infinite;
+  --animate-border-pan: border-pan 5s linear infinite;
+  --animate-ai-glow: ai-glow 2.8s ease-in-out infinite;
+  --animate-modal-in: modal-in 0.32s cubic-bezier(0.2, 0.9, 0.25, 1.15) both;
+  --animate-pop-in: pop-in 0.35s cubic-bezier(0.2, 0.9, 0.3, 1.4) both;
+
+  @keyframes marquee {
+    to {
+      transform: translateX(-50%);
+    }
+  }
+  @keyframes rotate-360 {
+    to {
+      transform: rotate(360deg);
+    }
+  }
+  @keyframes ken-burns { from { transform: scale(1) translateY(0); } to { transform: scale(1.14) translateY(-2%); } }
+  @keyframes blob { 0%,100% { transform: translate(0,0) scale(1); border-radius: 60% 40% 55% 45%/55% 60% 40% 45%; } 50% { transform: translate(24px,-18px) scale(1.12); border-radius: 45% 55% 40% 60%/60% 45% 55% 40%; } }
+  @keyframes shimmer { to { background-position: -200% 0; } }
+  @keyframes bounce-soft { 0%,100% { transform: translateY(0); } 50% { transform: translateY(8px); } }
+  @keyframes gradient-pan { 0%,100% { background-position: 0% 50%; } 50% { background-position: 100% 50%; } }
+  @keyframes float-y {
+    0%,
+    100% {
+      transform: translateY(0);
+    }
+    50% {
+      transform: translateY(-8px);
+    }
+  }
+  /* V4 keyframes — transform / background-position / shadow only (compositor-friendly) */
+  @keyframes aurora {
+    0% { background-position: 0% 50%, 100% 50%, 50% 0%; }
+    50% { background-position: 60% 20%, 30% 80%, 80% 60%; }
+    100% { background-position: 100% 50%, 0% 50%, 20% 100%; }
+  }
+  @keyframes shine-sweep {
+    0% { transform: translateX(-130%) skewX(-18deg); }
+    55%, 100% { transform: translateX(230%) skewX(-18deg); }
+  }
+  @keyframes badge-pulse {
+    0%, 100% { transform: scale(1); box-shadow: 0 0 0 0 rgb(163 230 53 / 0.55); }
+    50% { transform: scale(1.12); box-shadow: 0 0 0 6px rgb(163 230 53 / 0); }
+  }
+  @keyframes pulse-ring {
+    0% { transform: scale(1); opacity: 0.55; }
+    80%, 100% { transform: scale(1.45); opacity: 0; }
+  }
+  @keyframes float-drift {
+    0%, 100% { transform: translate(0, 0) rotate(0deg); }
+    33% { transform: translate(6px, -12px) rotate(2deg); }
+    66% { transform: translate(-6px, -5px) rotate(-2deg); }
+  }
+  @keyframes float-sway {
+    0%, 100% { transform: translateY(0) rotate(-2deg); }
+    50% { transform: translateY(-10px) rotate(2deg); }
+  }
+  @keyframes border-pan {
+    to { background-position: 200% 50%, 0 0; }
+  }
+  @keyframes ai-glow {
+    0%, 100% { box-shadow: 0 18px 42px -14px rgb(163 230 53 / 0.55), 0 0 0 0 rgb(224 170 18 / 0.5); }
+    50% { box-shadow: 0 22px 52px -14px rgb(163 230 53 / 0.8), 0 0 0 8px rgb(224 170 18 / 0); }
+  }
+  @keyframes modal-in {
+    from { transform: translateY(22px) scale(0.97); }
+    to { transform: translateY(0) scale(1); }
+  }
+  @keyframes pop-in {
+    from { transform: scale(0.4) rotate(-14deg); }
+    to { transform: scale(1) rotate(0deg); }
+  }
+}
+
+/* ------------------------------ Utilities ------------------------------ */
+
+/* Film-grain overlay — drop on an absolutely positioned, inset-0 element. */
+@utility grain-overlay {
+  background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='160' height='160'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.9' numOctaves='2' stitchTiles='stitch'/%3E%3CfeColorMatrix type='saturate' values='0'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)' opacity='0.55'/%3E%3C/svg%3E");
+  mix-blend-mode: overlay;
+}
+
+/* Sage green-yellow mesh: soft sage base lit by emerald + yellow-gold glows. */
+@utility mesh-ivory {
+  background-color: #0a3d2c;
+  background-image:
+    radial-gradient(900px 480px at 88% -8%, rgb(242 194 48 / 0.3), transparent 60%),
+    radial-gradient(760px 460px at -12% 12%, rgb(163 230 53 / 0.22), transparent 58%),
+    radial-gradient(620px 420px at 55% 110%, rgb(30 122 82 / 0.5), transparent 60%),
+    linear-gradient(160deg, #0d4a34 0%, #0a3d2c 45%, #073023 100%);
+}
+
+/* Rich mid-emerald gradient mesh for accent bands, footer and newsletter.
+   Deliberately lighter than V4's near-black green: cream/gold glows lift it
+   while cream text stays high-contrast. */
+@utility mesh-emerald {
+  background-color: #0d4a34;
+  background-image:
+    radial-gradient(820px 420px at 92% -10%, rgb(242 194 48 / 0.34), transparent 58%),
+    radial-gradient(700px 460px at -10% 110%, rgb(163 230 53 / 0.26), transparent 60%),
+    radial-gradient(620px 380px at 45% 0%, rgb(30 122 82 / 0.6), transparent 65%),
+    radial-gradient(520px 320px at 80% 115%, rgb(7 48 35 / 0.55), transparent 62%),
+    linear-gradient(155deg, #0d4a34 0%, #0a3d2c 55%, #073023 100%);
+}
+
+/* Hairline gold rule that fades out. */
+@utility gold-rule {
+  height: 2px;
+  width: 4rem;
+  border-radius: 999px;
+  background: linear-gradient(90deg, #e0aa12, rgb(224 170 18 / 0));
+}
+
+/* Uppercase micro-label used above every section heading. */
+@utility micro-label {
+  font-size: 0.7rem;
+  line-height: 1.2;
+  font-weight: 700;
+  letter-spacing: 0.28em;
+  text-transform: uppercase;
+}
+
+/* Giant outlined display word behind hero / bands. */
+@utility text-outline {
+  color: transparent;
+  -webkit-text-stroke: 1px rgb(13 74 52 / 0.22);
+}
+
+@utility text-outline-cream {
+  color: transparent;
+  -webkit-text-stroke: 1px rgb(242 245 220 / 0.2);
+}
+
+/* Pale green-yellow card surface with a gold hairline + luxe shadow. */
+@utility card-luxe {
+  background-color: #0d4a34;
+  background-image: linear-gradient(160deg, #14503a 0%, #0d4a34 55%, #0a3d2c 100%);
+  border: 1px solid rgb(224 170 18 / 0.4);
+  box-shadow: var(--shadow-card);
+}
+
+@utility glass-dark { background: rgb(7 48 35 / 0.55); backdrop-filter: blur(18px); border: 1px solid rgb(255 255 255 / 0.28); box-shadow: 0 24px 60px -24px rgb(5 36 25 / 0.55), inset 0 1px 0 rgb(242 194 48 / 0.25); }
+@utility glass-light { background: rgb(10 61 44 / 0.82); backdrop-filter: blur(18px); border: 1px solid rgb(224 170 18 / 0.45); box-shadow: 0 24px 55px -28px rgb(5 36 25 / 0.65), inset 0 1px 0 rgb(242 194 48 / 0.25); }
+@utility text-gradient-gold { background: linear-gradient(100deg,#f7d154,#e0aa12 35%,#84cc16 70%,#f2c230); background-size: 200% auto; -webkit-background-clip: text; background-clip: text; color: transparent; animation: gradient-pan 6s ease infinite; }
+@utility gradient-border { position: relative; background: linear-gradient(160deg,#14503a,#0d4a34) padding-box, linear-gradient(135deg,#a3e635,#e0aa12,#0d4a34) border-box; border: 1.5px solid transparent; }
+@utility glow-lime { box-shadow: 0 20px 50px -18px rgb(163 230 53 / 0.5), 0 12px 34px -16px rgb(13 74 52 / 0.45); }
+@utility tilt-card { transition: transform .45s cubic-bezier(.2,.8,.2,1), box-shadow .45s; transform-style: preserve-3d; }
+@utility no-scrollbar { scrollbar-width: none; &::-webkit-scrollbar { display: none; } }
+
+/* V4 — animated aurora mesh (emerald/gold/lime), for hero & dark bands. */
+@utility aurora-mesh {
+  background-color: #0a3d2c;
+  background-image:
+    radial-gradient(55% 70% at 18% 20%, rgb(163 230 53 / 0.3), transparent 65%),
+    radial-gradient(50% 65% at 82% 15%, rgb(242 194 48 / 0.36), transparent 65%),
+    radial-gradient(65% 80% at 55% 95%, rgb(30 122 82 / 0.55), transparent 68%);
+  background-size: 180% 180%, 170% 170%, 190% 190%;
+  animation: aurora 16s ease-in-out infinite alternate;
+}
+@utility aurora-ivory {
+  background-color: #0a3d2c;
+  background-image:
+    radial-gradient(50% 65% at 15% 10%, rgb(163 230 53 / 0.3), transparent 65%),
+    radial-gradient(45% 60% at 85% 8%, rgb(242 194 48 / 0.38), transparent 65%),
+    radial-gradient(60% 75% at 55% 100%, rgb(30 122 82 / 0.55), transparent 68%),
+    linear-gradient(150deg, #0d4a34 0%, #0a3d2c 50%, #14532d 100%);
+  background-size: 180% 180%, 170% 170%, 190% 190%;
+  animation: aurora 18s ease-in-out infinite alternate;
+}
+/* Diagonal glare that sweeps on hover — parent needs `group` + overflow-hidden. */
+@utility shine-sweep {
+  position: relative;
+  overflow: hidden;
+  &::after {
+    content: "";
+    position: absolute;
+    inset: 0;
+    width: 45%;
+    pointer-events: none;
+    background: linear-gradient(100deg, transparent, rgb(255 255 255 / 0.45), transparent);
+    transform: translateX(-160%) skewX(-18deg);
+    transition: transform 0.8s ease;
+  }
+  &:hover::after { transform: translateX(320%) skewX(-18deg); }
+}
+/* Shine sweep only (::after) — for CTAs that are already positioned
+   (relative/absolute) and overflow-hidden, so it never fights layout classes. */
+@utility btn-shine {
+  &::after {
+    content: "";
+    position: absolute;
+    inset: 0;
+    width: 45%;
+    pointer-events: none;
+    background: linear-gradient(100deg, transparent, rgb(255 255 255 / 0.5), transparent);
+    transform: translateX(-160%) skewX(-18deg);
+    transition: transform 0.8s ease;
+  }
+  &:hover::after { transform: translateX(320%) skewX(-18deg); }
+}
+/* Top-notch primary CTA: gradient pan + shine + layered shadow/glow +
+   hover lift/scale + active press + gold focus ring. */
+@utility btn-luxe {
+  position: relative;
+  overflow: hidden;
+  background-image: linear-gradient(100deg, #0d4a34, #146644 45%, #65a30d);
+  background-size: 180% auto;
+  color: #f2f5dc;
+  box-shadow: 0 16px 34px -14px rgb(13 74 52 / 0.6), 0 6px 18px -8px rgb(224 170 18 / 0.5), inset 0 1px 0 rgb(255 255 255 / 0.25);
+  transition: transform 0.3s ease, box-shadow 0.3s ease, background-position 0.5s ease;
+  &::after {
+    content: "";
+    position: absolute;
+    inset: 0;
+    width: 45%;
+    pointer-events: none;
+    background: linear-gradient(100deg, transparent, rgb(255 255 255 / 0.5), transparent);
+    transform: translateX(-160%) skewX(-18deg);
+    transition: transform 0.8s ease;
+  }
+  &:hover {
+    transform: translateY(-2px) scale(1.02);
+    background-position: right center;
+    box-shadow: 0 22px 44px -16px rgb(13 74 52 / 0.65), 0 10px 26px -10px rgb(224 170 18 / 0.65), inset 0 1px 0 rgb(255 255 255 / 0.3);
+  }
+  &:hover::after { transform: translateX(320%) skewX(-18deg); }
+  &:active { transform: translateY(0) scale(0.96); }
+  &:focus-visible { outline: none; box-shadow: 0 0 0 4px rgb(242 194 48 / 0.65), 0 16px 34px -14px rgb(13 74 52 / 0.6); }
+  &:disabled { opacity: 0.6; transform: none; }
+}
+/* Soft top-left glare for tilt cards; brightens with the group hover. */
+@utility tilt-glare {
+  background: radial-gradient(420px 240px at 18% 0%, rgb(255 255 255 / 0.35), transparent 60%);
+  opacity: 0;
+  transition: opacity 0.5s ease;
+  .group:hover & { opacity: 1; }
+}
+/* Animated gradient border (background-position pan, no @property needed). */
+@utility gradient-border-animated {
+  border: 1.5px solid transparent;
+  background:
+    linear-gradient(160deg, #14503a, #0d4a34) padding-box,
+    linear-gradient(110deg, #a3e635, #e0aa12, #146644, #f2c230, #a3e635) border-box;
+  background-size: 100% 100%, 220% 100%;
+  animation: border-pan 5s linear infinite;
+}
+@utility gradient-border-dark-animated {
+  border: 1.5px solid transparent;
+  background:
+    linear-gradient(160deg, #0d4a34, #073023) padding-box,
+    linear-gradient(110deg, #a3e635, #e0aa12, #10b981, #f2c230, #a3e635) border-box;
+  background-size: 100% 100%, 220% 100%;
+  animation: border-pan 5s linear infinite;
+}
+/* Stronger skeleton shimmer: brighter lime core, faster sweep. */
+@utility skeleton-shimmer {
+  background-image: linear-gradient(105deg, #0d4a34 30%, #14503a 44%, #1e7a52 52%, #65a30d 58%, #0d4a34 72%);
+  background-size: 220% 100%;
+  animation: shimmer 1.5s linear infinite;
+}
+/* Safe-area helpers for fixed bottom UI (AI widget, mobile bars). */
+@utility bottom-safe { bottom: max(1rem, env(safe-area-inset-bottom)); }
+@utility pb-safe { padding-bottom: max(1rem, env(safe-area-inset-bottom)); }
+@utility mb-safe { margin-bottom: env(safe-area-inset-bottom); }
+/* Minimum 44px touch target without forcing a visual size. */
+@utility touch-target { min-height: 2.75rem; min-width: 2.75rem; }
+/* Underline that grows from the centre — nav / footer links. */
+@utility link-underline {
+  position: relative;
+  &::after {
+    content: "";
+    position: absolute;
+    left: 50%;
+    bottom: -2px;
+    height: 2px;
+    width: 100%;
+    border-radius: 999px;
+    background: linear-gradient(90deg, #a3e635, #f2c230);
+    transform: translateX(-50%) scaleX(0);
+    transition: transform 0.35s cubic-bezier(0.2, 0.8, 0.2, 1);
+  }
+  &:hover::after, &:focus-visible::after { transform: translateX(-50%) scaleX(1); }
+}
+
+/* --------------------------------- Base --------------------------------- */
 
 html {
   scroll-behavior: smooth;
+  scroll-padding-top: 7.5rem;
 }
 
 body {
-  background: #fbfaf3;
-  color: #1c2a1a;
+  -webkit-tap-highlight-color: transparent;
+  text-rendering: optimizeLegibility;
+  background:
+    radial-gradient(1100px 520px at 88% -10%, rgb(242 194 48 / 0.3), transparent 60%),
+    radial-gradient(900px 480px at -12% 0%, rgb(163 230 53 / 0.16), transparent 55%),
+    #073023;
+  color: #f2f5dc;
   font-family: var(--font-inter), system-ui, sans-serif;
+  overflow-x: clip;
+  min-height: 100dvh;
+}
+
+/* V4 responsive safeguards */
+img, video, canvas, svg {
+  max-width: 100%;
+}
+img, video {
+  height: auto;
+}
+/* Next/Image `fill` images carry their own absolute sizing — never squash them. */
+img[data-nimg="fill"] {
+  height: 100%;
+}
+p, h1, h2, h3, h4, li, td, th {
+  overflow-wrap: break-word;
+}
+button, a, input, select, textarea {
+  touch-action: manipulation;
+}
+@media (hover: none) {
+  .tilt-card { transition: none; }
+  .shine-sweep::after, .btn-shine::after, .btn-luxe::after { display: none; }
+}
+/* Tablet band: tighter anchor offset + slightly denser display type. */
+@media (min-width: 640px) and (max-width: 1023.98px) {
+  html { scroll-padding-top: 6.5rem; }
+}
+@media (max-width: 639.98px) {
+  html { scroll-padding-top: 9.5rem; }
 }
 
 .font-display {
   font-family: var(--font-fraunces), Georgia, serif;
+  letter-spacing: -0.015em;
+  font-optical-sizing: auto;
 }
 
 ::selection {
-  background: #c2e2a8;
+  background: #f2c230;
+  color: #073023;
+}
+
+:focus-visible {
+  outline: 3px solid rgb(224 170 18 / 0.7);
+  outline-offset: 2px;
+}
+
+::-webkit-scrollbar {
+  width: 10px;
+}
+::-webkit-scrollbar-track {
+  background: #073023;
+}
+::-webkit-scrollbar-thumb {
+  background: #0d4a34;
+  border-radius: 999px;
+  border: 2px solid #073023;
+}
+
+table {
+  border-collapse: separate;
+  border-spacing: 0;
+}
+thead th {
+  background: #14503a;
+  color: #f2c230;
+  font-weight: 700;
+}
+tbody tr {
+  transition: background-color 0.15s ease;
+}
+tbody tr:hover {
+  background: #14503a;
+}
+
+.recharts-wrapper :focus {
+  outline: none;
+}
+.recharts-cartesian-axis-tick text {
+  fill: #b9d99a;
+  font-size: 12px;
+}
+.recharts-default-tooltip {
+  background-color: #0d4a34 !important;
+  color: #f2f5dc !important;
+  border-radius: 16px !important;
+  border: 1px solid rgb(224 170 18 / 0.45) !important;
+  box-shadow: 0 18px 40px -18px rgb(7 48 35 / 0.45) !important;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  html {
+    scroll-behavior: auto;
+  }
+  *,
+  *::before,
+  *::after {
+    animation: none !important;
+    transition: none !important;
+  }
 }

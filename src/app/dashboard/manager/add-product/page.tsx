@@ -1,6 +1,7 @@
 "use client";
 
-import Image from "next/image";
+import { motion } from "motion/react";
+
 import Link from "next/link";
 import { useRef, useState } from "react";
 import { useRouter } from "next/navigation";
@@ -12,7 +13,8 @@ import { toast } from "sonner";
 import { AlertTriangle, ImagePlus, Store, Upload } from "lucide-react";
 import { apiGet, apiPost } from "@/lib/api";
 import type { Category, Product, Store as StoreType } from "@/lib/types";
-import { Button, Card, Field, inputClass, LoadingBlock, PageHeader } from "@/components/ui";
+import { Button, Card, ErrorState, Field, inputClass, LoadingBlock, PageHeader } from "@/components/ui";
+import SafeImage from "@/components/safe-image";
 
 const UNIT_OPTIONS = [
   "1 kg", "500 g", "250 g", "100 g", "1 litre", "500 ml", "1 piece",
@@ -80,8 +82,12 @@ export default function AddProductPage() {
       toast.error("Please choose an image file");
       return;
     }
-    if (file.size > 10 * 1024 * 1024) {
-      toast.error("Image is too large (max 10 MB)");
+    if (file.size > 5 * 1024 * 1024) {
+      toast.error(
+        `Image is too large (${(file.size / (1024 * 1024)).toFixed(1)} MB). Please choose a photo under 5 MB.`,
+      );
+      setPreview("");
+      if (fileRef.current) fileRef.current.value = "";
       return;
     }
     const reader = new FileReader();
@@ -99,6 +105,8 @@ export default function AddProductPage() {
         setPreview(result.url);
         toast.success("Photo uploaded");
       } catch (e) {
+        setPreview("");
+        if (fileRef.current) fileRef.current.value = "";
         toast.error(
           e instanceof Error
             ? `${e.message} — you can paste an image URL instead.`
@@ -108,7 +116,10 @@ export default function AddProductPage() {
         setUploading(false);
       }
     };
-    reader.onerror = () => toast.error("Could not read that file");
+    reader.onerror = () => {
+      setPreview("");
+      toast.error("Could not read that file");
+    };
     reader.readAsDataURL(file);
   }
 
@@ -136,22 +147,44 @@ export default function AddProductPage() {
 
   if (storeQuery.isLoading) return <LoadingBlock label="Loading your store…" />;
 
+  if (storeQuery.isError) {
+    return (
+      <div>
+        <PageHeader title="Add product" subtitle="Add a new grocery item to your store." />
+        <ErrorState
+          title="We could not load your store"
+          message={
+            storeQuery.error instanceof Error
+              ? storeQuery.error.message
+              : "Your store could not be loaded, so products cannot be added right now. This is a loading problem — please try again."
+          }
+          onRetry={() => storeQuery.refetch()}
+        />
+      </div>
+    );
+  }
+
   const shownImage = preview || imageUrl;
 
   return (
-    <div>
+    <motion.div
+      initial={{ y: 20, scale: 0.995 }}
+      animate={{ y: 0, scale: 1 }}
+      transition={{ duration: 0.45, ease: [0.2, 0.8, 0.2, 1] }}
+      className="min-w-0"
+    >
       <PageHeader
         title="Add product"
         subtitle="Add a new grocery item to your store for customers to order."
       />
 
       {!store ? (
-        <div className="mb-6 flex flex-col items-start gap-4 rounded-3xl border border-amber-200 bg-amber-50 p-6 sm:flex-row sm:items-center sm:justify-between">
+        <div className="mb-6 flex flex-col items-start gap-4 rounded-3xl border border-[#c9a227]/50 bg-gradient-to-r from-[#0d4a34] to-[#1a6b4a] p-6 sm:flex-row sm:items-center sm:justify-between">
           <div className="flex items-start gap-3">
             <AlertTriangle className="mt-0.5 h-6 w-6 shrink-0 text-amber-600" />
             <div>
               <h2 className="font-display text-lg font-semibold text-amber-900">Create your store first</h2>
-              <p className="mt-1 max-w-xl text-sm text-amber-800">
+              <p className="mt-1 max-w-xl text-sm text-[#f2c230]">
                 Products belong to a store, and you do not have one yet. Create your store,
                 then come back here to add products.
               </p>
@@ -159,19 +192,19 @@ export default function AddProductPage() {
           </div>
           <Link
             href="/dashboard/manager/my-store"
-            className="shrink-0 rounded-full bg-leaf-600 px-5 py-2.5 text-sm font-semibold text-white transition hover:bg-leaf-700"
+            className="btn-luxe inline-flex min-h-11 shrink-0 items-center rounded-full px-5 py-3 text-sm font-bold"
           >
             Go to My Store
           </Link>
         </div>
       ) : (
-        <p className="mb-6 flex items-center gap-2 rounded-2xl bg-leaf-50 px-4 py-3 text-sm text-leaf-800">
+        <p className="glass-light mb-6 flex items-center gap-2 rounded-2xl px-4 py-3 text-sm text-[#f2f5dc]">
           <Store className="h-4 w-4 shrink-0" />
           This product will be sold from <strong>{store.name}</strong>.
         </p>
       )}
 
-      <Card className="max-w-3xl">
+      <Card className="bg-gradient-to-br! from-[#0d4a34]! via-[#14503a]! to-[#1a6b4a]! border-[#c9a227]/40! tilt-card max-w-3xl transition duration-500 hover:-translate-y-0.5 hover:glow-lime focus-within:glow-lime">
         <form
           onSubmit={handleSubmit((v) => createProduct.mutate(v))}
           className="grid gap-4 sm:grid-cols-2"
@@ -180,10 +213,10 @@ export default function AddProductPage() {
             <Field label="Product photo" error={errors.image?.message}>
               <div className="flex flex-col gap-3 sm:flex-row sm:items-center">
                 {shownImage ? (
-                  <Image src={shownImage} alt="Product preview" width={96} height={96} unoptimized
+                  <SafeImage src={shownImage} alt="Product preview" width={96} height={96} unoptimized
                     className="h-24 w-24 shrink-0 rounded-3xl object-cover" />
                 ) : (
-                  <span className="flex h-24 w-24 shrink-0 items-center justify-center rounded-3xl bg-leaf-50 text-leaf-500">
+                  <span className="flex h-24 w-24 shrink-0 items-center justify-center rounded-3xl bg-gradient-to-br from-[#0d4a34] to-[#1a6b4a] text-[#f2c230]">
                     <ImagePlus className="h-8 w-8" />
                   </span>
                 )}
@@ -200,8 +233,8 @@ export default function AddProductPage() {
                     <Upload className="h-4 w-4" />
                     {uploading ? "Uploading…" : "Upload photo"}
                   </Button>
-                  <p className="mt-2 text-xs text-stone-400">
-                    JPG or PNG, up to 10 MB. Or paste an image URL below.
+                  <p className="mt-2 text-xs text-[#b9d99a]">
+                    JPG or PNG, up to 5 MB. Or paste an image URL below.
                   </p>
                 </div>
               </div>
@@ -229,6 +262,14 @@ export default function AddProductPage() {
                 <option key={c._id} value={c.name}>{c.name}</option>
               ))}
             </select>
+            {categoriesQuery.isError && (
+              <span className="mt-1.5 flex items-center gap-2 text-xs font-medium text-red-300">
+                Categories could not be loaded.
+                <button type="button" onClick={() => categoriesQuery.refetch()} className="font-bold underline underline-offset-2">
+                  Retry
+                </button>
+              </span>
+            )}
           </Field>
 
           <div className="sm:col-span-2">
@@ -269,8 +310,8 @@ export default function AddProductPage() {
             </Field>
           )}
 
-          <label className="flex items-center gap-2 text-sm font-medium text-stone-700 sm:col-span-2">
-            <input {...register("isFeatured")} type="checkbox" className="h-4 w-4 accent-leaf-600" />
+          <label className="flex min-h-11 cursor-pointer items-center gap-2.5 rounded-2xl px-2 text-sm font-medium text-[#cfe3b8] transition hover:bg-[#365314]/40 sm:col-span-2">
+            <input {...register("isFeatured")} type="checkbox" className="h-5 w-5 shrink-0 accent-[#0B3D2E]" />
             Feature this product on the GreenBasket home page
           </label>
 
@@ -280,18 +321,18 @@ export default function AddProductPage() {
             </Button>
             <Link
               href="/dashboard/manager/my-store"
-              className="inline-flex items-center justify-center rounded-full border border-leaf-600 bg-white px-5 py-2.5 text-sm font-semibold text-leaf-700 transition hover:bg-leaf-50"
+              className="btn-shine glass-light relative inline-flex min-h-11 items-center justify-center overflow-hidden rounded-full px-5 py-3 text-sm font-bold text-[#d9f99d] shadow-card transition duration-300 outline-none hover:-translate-y-0.5 hover:scale-[1.02] hover:border-[#a3e635] hover:glow-lime focus-visible:ring-4 focus-visible:ring-[#e3b341]/60 active:scale-95"
             >
               Back to My Store
             </Link>
           </div>
           {!store && (
-            <p className="text-sm text-amber-700 sm:col-span-2">
+            <p className="text-sm text-[#f2c230] sm:col-span-2">
               The Add product button unlocks after you create your store.
             </p>
           )}
         </form>
       </Card>
-    </div>
+    </motion.div>
   );
 }
