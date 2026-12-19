@@ -43,7 +43,12 @@ function RegisterForm() {
   const searchParams = useSearchParams();
   const rawCallback = searchParams.get("callbackUrl");
   const callbackUrl =
-    rawCallback && rawCallback.startsWith("/") && !rawCallback.startsWith("//")
+    rawCallback &&
+    rawCallback.startsWith("/") &&
+    !rawCallback.startsWith("//") &&
+    !rawCallback.includes("\\") &&
+    !rawCallback.startsWith("/login") &&
+    !rawCallback.startsWith("/register")
       ? rawCallback
       : null;
   const qc = useQueryClient();
@@ -275,7 +280,7 @@ function RegisterForm() {
             <Button
               type="submit"
               variant="secondary"
-              disabled={isSubmitting || !passwordValid}
+              disabled={isSubmitting}
               className="glow-lime mt-1 min-h-[52px] w-full py-3.5 text-base font-black active:scale-[0.98]"
             >
               {isSubmitting ? (

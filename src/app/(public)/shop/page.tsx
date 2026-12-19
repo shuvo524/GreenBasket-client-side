@@ -283,6 +283,7 @@ function ShopContent() {
           <button
             type="button"
             onClick={() => setFiltersOpen((v) => !v)}
+            aria-label="Filters"
             aria-expanded={filtersOpen}
             className="btn-shine glass-light relative inline-flex min-h-[52px] shrink-0 items-center gap-2 overflow-hidden rounded-full px-4 text-sm font-black text-[#d9f99d] shadow-card transition duration-300 outline-none hover:-translate-y-0.5 hover:scale-[1.02] hover:glow-lime focus-visible:ring-4 focus-visible:ring-[#E3B341]/60 active:scale-95 lg:hidden"
           >
@@ -334,6 +335,7 @@ function ShopContent() {
         {/* Category pills */}
         <div className={`${filtersOpen ? "flex" : "hidden"} no-scrollbar mt-5 snap-x gap-2.5 overflow-x-auto overscroll-x-contain px-0.5 pt-1 pb-2 lg:flex`}>
           <button
+            aria-pressed={category === "All"}
             className={pillClass(category === "All")}
             onClick={() => {
               setCategory("All");
@@ -359,6 +361,7 @@ function ShopContent() {
             (categoriesQuery.data ?? []).map((cat, i) => (
               <button
                 key={cat._id}
+                aria-pressed={category === cat.name}
                 className={pillClass(category === cat.name, i + 1)}
                 onClick={() => {
                   setCategory(cat.name);
@@ -473,7 +476,7 @@ function ShopContent() {
         >
           {products.map((p, i) => (
             <motion.div key={p._id} initial={{ y: 26 }} whileInView={{ y: 0 }} viewport={{ once: true, margin: "-30px" }} transition={{ duration: 0.4, delay: (i % 4) * 0.06 }} className="min-w-0">
-              <ProductCard product={p} index={i} />
+              <ProductCard product={p} index={i} headingLevel={2} />
             </motion.div>
           ))}
         </div>

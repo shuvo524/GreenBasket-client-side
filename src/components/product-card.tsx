@@ -13,7 +13,8 @@ import { effectivePrice, type Product } from "@/lib/types";
 import { addToCartWithConfirm, useCurrentUser, useWishlist } from "@/hooks/use-shop";
 import SafeImage from "./safe-image";
 
-function ProductCard({ product, index = 0 }: { product: Product; index?: number }) {
+function ProductCard({ product, index = 0, headingLevel = 3 }: { product: Product; index?: number; headingLevel?: 2 | 3 }) {
+  const Heading = headingLevel === 2 ? "h2" : "h3";
   const router = useRouter();
   const qc = useQueryClient();
   const { user } = useCurrentUser();
@@ -99,7 +100,8 @@ function ProductCard({ product, index = 0 }: { product: Product; index?: number 
       className="tilt-card card-luxe group flex h-full flex-col overflow-hidden rounded-[1.9rem] shadow-[0_26px_55px_-28px_rgba(20,80,58,0.65),0_0_0_1px_rgba(201,162,39,0.35),0_18px_42px_-22px_rgba(201,162,39,0.55)] hover:glow-lime"
     >
       <div className="relative aspect-[4/5] overflow-hidden bg-leaf-100">
-        <Link href={`/products/${product._id}`} aria-label={product.name} className="block h-full">
+        <Link href={`/products/${product._id}`} className="block h-full">
+          <span className="sr-only">{product.name}</span>
           <SafeImage
             src={product.image}
             alt={product.name}
@@ -153,14 +155,12 @@ function ProductCard({ product, index = 0 }: { product: Product; index?: number 
             <Eye className="h-4.5 w-4.5" />
           </Link>
         </div>
-        <Link
-          href={`/products/${product._id}`}
-          tabIndex={-1}
+        <span
           aria-hidden
-          className="glass-dark absolute inset-x-4 bottom-14 z-10 hidden translate-y-[130%] items-center justify-center gap-2 rounded-full py-2.5 text-[11px] font-black tracking-[0.18em] text-[#D9F99D] uppercase transition-transform duration-500 ease-out group-hover:translate-y-0 lg:flex"
+          className="glass-dark pointer-events-none absolute inset-x-4 bottom-14 z-10 hidden translate-y-[130%] items-center justify-center gap-2 rounded-full py-2.5 text-[11px] font-black tracking-[0.18em] text-[#D9F99D] uppercase transition-transform duration-500 ease-out group-hover:translate-y-0 lg:flex"
         >
           <Eye className="h-4 w-4" /> Quick view
-        </Link>
+        </span>
       </div>
       <div className="relative flex flex-1 flex-col bg-gradient-to-b from-leaf-50 to-leaf-100 p-5 sm:p-6">
         <span className="pointer-events-none absolute -top-10 -right-10 h-28 w-28 rounded-full bg-[#A3E635]/20 blur-2xl transition duration-700 group-hover:scale-150" />
@@ -168,9 +168,9 @@ function ProductCard({ product, index = 0 }: { product: Product; index?: number 
           {product.category}
         </p>
         <Link href={`/products/${product._id}`} className="relative mt-1">
-          <h3 className="font-display line-clamp-2 min-h-12 text-[1.15rem] leading-snug font-semibold break-words text-[#f2f5dc] transition group-hover:text-[#f2f5dc]">
+          <Heading className="font-display line-clamp-2 min-h-12 text-[1.15rem] leading-snug font-semibold break-words text-[#f2f5dc] transition group-hover:text-[#f2f5dc]">
             {product.name}
-          </h3>
+          </Heading>
         </Link>
         <p className="relative mt-2 flex items-center gap-1.5 truncate text-[11px] font-semibold tracking-[0.08em] text-[#b9d99a] uppercase">
           <Store className="h-3.5 w-3.5 shrink-0 text-[#C9A227]" />

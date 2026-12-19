@@ -11,7 +11,7 @@ export function LogoMark({ className = "h-11 w-11" }: { className?: string }) {
   const goldId = `gb-gold-${uid}`;
 
   return (
-    <svg viewBox="0 0 64 64" className={className} role="img" aria-label="GreenBasket logo">
+    <svg viewBox="0 0 64 64" className={className} aria-hidden="true" focusable="false">
       <defs>
         <linearGradient id={emeraldId} x1="0" y1="0" x2="1" y2="1">
           <stop offset="0%" stopColor="#124e38" />

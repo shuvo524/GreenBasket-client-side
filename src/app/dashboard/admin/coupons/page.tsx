@@ -11,7 +11,7 @@ import { toast } from "sonner";
 import { Pencil, TicketPercent, Trash2 } from "lucide-react";
 import { apiDelete, apiGet, apiPatch, apiPost } from "@/lib/api";
 import { formatDate, money } from "@/lib/format";
-import { Badge, Button, Card, EmptyState, Field, inputClass, Modal, Skeleton, PageHeader } from "@/components/ui";
+import { Badge, Button, Card, EmptyState, ErrorState, Field, inputClass, Modal, Skeleton, PageHeader } from "@/components/ui";
 
 /** Server coupon shape (admin.js): discountType / discountValue. */
 interface CouponRow {
@@ -212,9 +212,10 @@ export default function AdminCouponsPage() {
       {couponsQuery.isLoading ? (
         <div className="grid gap-4 sm:grid-cols-2 xl:grid-cols-3" role="status" aria-label="Loading coupons">{Array.from({ length: 6 }).map((_, i) => <Skeleton key={i} className="h-44" />)}</div>
       ) : couponsQuery.isError ? (
-        <EmptyState
+        <ErrorState
           title="Could not load coupons"
           message={couponsQuery.error instanceof Error ? couponsQuery.error.message : "Please try again in a moment."}
+          onRetry={() => couponsQuery.refetch()}
         />
       ) : coupons.length === 0 ? (
         <EmptyState

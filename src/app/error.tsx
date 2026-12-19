@@ -11,7 +11,7 @@ export default function ErrorPage({
   reset: () => void;
 }) {
   return (
-    <main className="aurora-mesh relative flex w-full flex-1 flex-col items-center justify-center overflow-hidden px-3.5 py-10 text-center min-[420px]:px-4 sm:py-24">
+    <main id="main-content" className="aurora-mesh relative flex w-full flex-1 flex-col items-center justify-center overflow-hidden px-3.5 py-10 text-center min-[420px]:px-4 sm:py-24">
       <div aria-hidden className="animate-blob pointer-events-none absolute -top-24 -left-24 h-80 w-80 bg-[#a3e635]/25 blur-3xl" />
       <div aria-hidden className="animate-blob pointer-events-none absolute -right-24 -bottom-24 h-80 w-80 bg-[#e3b341]/25 blur-3xl [animation-delay:-6s]" />
       <div aria-hidden className="grain-overlay pointer-events-none absolute inset-0 opacity-40" />

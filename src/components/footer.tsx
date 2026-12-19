@@ -30,7 +30,7 @@ export default function Footer() {
   const wordmarkY = useTransform(scrollYProgress, [0, 1], [reduceMotion ? 0 : 56, 0]);
   const outlineX = useTransform(scrollYProgress, [0, 1], [reduceMotion ? 0 : -48, 0]);
   const linkCls =
-    "group link-underline inline-flex min-h-11 items-center gap-2 py-1 transition duration-300 hover:translate-x-1 hover:text-gold-light";
+    "group link-underline inline-flex min-h-11 items-center gap-2 px-1 py-1 transition duration-300 hover:translate-x-1 hover:text-gold-light";
   const headingCls = "micro-label text-gold-light";
 
   return (
@@ -61,7 +61,7 @@ export default function Footer() {
 
       <div className="relative mx-auto grid max-w-7xl gap-12 px-4 pt-16 pb-10 sm:px-6 md:grid-cols-2 lg:grid-cols-12">
         <motion.div {...fadeUp} transition={{ duration: 0.45, ease: "easeOut" }} className="lg:col-span-4">
-          <Link href="/" className="inline-block transition duration-300 hover:scale-[1.03]" aria-label="GreenBasket home">
+          <Link href="/" className="inline-block transition duration-300 hover:scale-[1.03]">
             <Logo variant="light" showTagline markClassName="h-12 w-12" />
           </Link>
           <p className="mt-5 max-w-sm text-sm leading-relaxed text-cream/75">
@@ -108,7 +108,7 @@ export default function Footer() {
         </motion.div>
 
         <motion.div {...fadeUp} transition={{ duration: 0.45, delay: 0.08, ease: "easeOut" }} className="lg:col-span-2">
-          <h3 className={headingCls}>Shop</h3>
+          <h2 className={headingCls}>Shop</h2>
           <motion.span initial={{ scaleX: 0 }} whileInView={{ scaleX: 1 }} viewport={{ once: true }} transition={{ duration: 0.55, ease: "easeOut" }} className="mt-3 block h-1 w-10 origin-left rounded-full bg-gradient-to-r from-lime-pop to-gold" aria-hidden />
           <ul className="mt-3 space-y-0.5 text-sm text-cream/75">
             <li><Link href="/shop" className={linkCls}>All products</Link></li>
@@ -120,7 +120,7 @@ export default function Footer() {
         </motion.div>
 
         <motion.div {...fadeUp} transition={{ duration: 0.45, delay: 0.16, ease: "easeOut" }} className="lg:col-span-3">
-          <h3 className={headingCls}>Your account</h3>
+          <h2 className={headingCls}>Your account</h2>
           <motion.span initial={{ scaleX: 0 }} whileInView={{ scaleX: 1 }} viewport={{ once: true }} transition={{ duration: 0.55, ease: "easeOut" }} className="mt-3 block h-1 w-10 origin-left rounded-full bg-gradient-to-r from-lime-pop to-gold" aria-hidden />
           <ul className="mt-3 space-y-0.5 text-sm text-cream/75">
             {isPending ? (
@@ -151,7 +151,7 @@ export default function Footer() {
         </motion.div>
 
         <motion.div {...fadeUp} transition={{ duration: 0.45, delay: 0.24, ease: "easeOut" }} className="lg:col-span-3">
-          <h3 className={headingCls}>Get in touch</h3>
+          <h2 className={headingCls}>Get in touch</h2>
           <motion.span initial={{ scaleX: 0 }} whileInView={{ scaleX: 1 }} viewport={{ once: true }} transition={{ duration: 0.55, ease: "easeOut" }} className="mt-3 block h-1 w-10 origin-left rounded-full bg-gradient-to-r from-lime-pop to-gold" aria-hidden />
           <ul className="mt-4 space-y-2.5 text-sm text-cream/75">
             <li className="flex gap-2.5">
@@ -164,7 +164,7 @@ export default function Footer() {
               <span className="flex h-7 w-7 shrink-0 items-center justify-center rounded-full bg-lime-pop/15">
                 <Mail className="h-3.5 w-3.5 text-lime-pop" />
               </span>
-              <a href="mailto:webdevelopmentlearner27@gmail.com" className="break-all transition hover:text-gold-light">
+              <a href="mailto:webdevelopmentlearner27@gmail.com" className="inline-flex min-h-11 items-center break-all transition hover:text-gold-light">
                 webdevelopmentlearner27@gmail.com
               </a>
             </li>
@@ -201,7 +201,7 @@ export default function Footer() {
       </motion.div>
 
       <div className="relative mt-8 border-t border-gold/35 bg-leaf-950/25">
-        <div className="mx-auto flex max-w-7xl flex-wrap items-center justify-between gap-3 px-4 py-5 pb-[max(1.25rem,env(safe-area-inset-bottom))] text-xs text-cream/55 sm:px-6">
+        <div className="mx-auto flex max-w-7xl flex-wrap items-center justify-between gap-3 px-4 pt-5 pb-[max(6rem,calc(env(safe-area-inset-bottom)+5rem))] text-xs text-cream/70 sm:px-6 sm:pb-[max(5.5rem,calc(env(safe-area-inset-bottom)+4.5rem))]">
           <p>© {new Date().getFullYear()} GreenBasket. Fresh food, fair prices, fast delivery.</p>
           <p className="hidden tracking-[0.18em] uppercase md:block">
             Smart Grocery Marketplace &amp; Delivery System
@@ -211,7 +211,7 @@ export default function Footer() {
             aria-label="Back to top"
             className="btn-shine group relative inline-flex min-h-11 items-center gap-2 overflow-hidden rounded-full border border-gold/45 bg-gradient-to-r from-leaf-950/35 to-gold/15 py-1.5 pr-4 pl-1.5 font-bold tracking-wide text-cream/85 uppercase shadow-card backdrop-blur transition duration-300 outline-none hover:-translate-y-0.5 hover:scale-[1.03] hover:border-gold hover:text-gold-light hover:glow-lime focus-visible:ring-4 focus-visible:ring-[#f2c230]/60 active:scale-95"
           >
-            <span className="animate-bounce-soft flex h-7 w-7 items-center justify-center rounded-full bg-gradient-to-br from-gold-light to-gold text-[#f2f5dc] shadow-gold">
+            <span className="animate-bounce-soft flex h-7 w-7 items-center justify-center rounded-full bg-gradient-to-br from-gold-light to-gold text-[#07271d] shadow-gold">
               <ArrowUp className="h-4 w-4" />
             </span>
             Back to top

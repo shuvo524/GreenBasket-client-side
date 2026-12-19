@@ -8,7 +8,7 @@ import { toast } from "sonner";
 import { apiGet, apiPatch } from "@/lib/api";
 import { formatDateTime, money } from "@/lib/format";
 import { ORDER_STATUSES, type Order, type OrderStatus } from "@/lib/types";
-import { Badge, Card, EmptyState, PageHeader, Skeleton } from "@/components/ui";
+import { Badge, Card, EmptyState, ErrorState, PageHeader, Skeleton } from "@/components/ui";
 
 export default function ManageOrdersPage() {
   const qc = useQueryClient();
@@ -51,6 +51,7 @@ export default function ManageOrdersPage() {
         {["All", ...ORDER_STATUSES].map((status) => (
           <button
             key={status}
+            aria-pressed={filter === status}
             onClick={() => setFilter(status)}
             className={`min-h-11 rounded-full px-4 py-2.5 text-sm font-semibold transition duration-300 hover:-translate-y-0.5 active:scale-95 ${
               filter === status
@@ -66,9 +67,10 @@ export default function ManageOrdersPage() {
       {ordersQuery.isLoading ? (
         <div className="grid gap-4" role="status" aria-label="Loading orders">{Array.from({ length: 3 }).map((_, i) => <Skeleton key={i} className="h-52" />)}</div>
       ) : ordersQuery.isError ? (
-        <EmptyState
+        <ErrorState
           title="Could not load orders"
           message={ordersQuery.error instanceof Error ? ordersQuery.error.message : "Please try again in a moment."}
+          onRetry={() => ordersQuery.refetch()}
         />
       ) : visible.length === 0 ? (
         <EmptyState
@@ -138,10 +140,11 @@ export default function ManageOrdersPage() {
                   </div>
 
                   <div className="w-full min-w-0 xl:min-w-52">
-                    <label className="mb-1.5 block text-sm font-medium text-[#cfe3b8]">
+                    <span className="mb-1.5 block text-sm font-medium text-[#cfe3b8]">
                       Update status
-                    </label>
+                    </span>
                     <select
+                      aria-label={`Update status for order ${order.orderNumber}`}
                       value={order.status}
                       disabled={closed || updateStatus.isPending}
                       onChange={(e) => {

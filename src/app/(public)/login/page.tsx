@@ -46,7 +46,11 @@ function GoogleIcon() {
 
 function safeCallback(raw: string | null): string | null {
   if (!raw) return null;
-  return raw.startsWith("/") && !raw.startsWith("//") ? raw : null;
+  // Same-site paths only: reject protocol-relative, backslash tricks and
+  // auth pages themselves (which would loop a signed-in user on /login).
+  if (!raw.startsWith("/") || raw.startsWith("//") || raw.includes("\\")) return null;
+  if (raw.startsWith("/login") || raw.startsWith("/register")) return null;
+  return raw;
 }
 
 function LoginForm() {

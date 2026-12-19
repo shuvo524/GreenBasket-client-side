@@ -86,10 +86,10 @@ export default function AiAssistant() {
     <>
       <button
         onClick={() => setOpen((v) => !v)}
-        aria-label={open ? "Close AI grocery assistant" : "Open AI grocery assistant"}
+        aria-label={open ? "AI Assistant — close grocery assistant" : "AI Assistant — open grocery assistant"}
         aria-expanded={open}
         aria-controls="ai-assistant-panel"
-        className="animate-ai-glow fixed right-4 bottom-[max(1rem,env(safe-area-inset-bottom))] z-50 flex h-14 w-14 items-center justify-center gap-2 rounded-full bg-gradient-to-r from-[#0e4231] via-[#14503a] to-[#65a30d] bg-[length:180%_auto] text-sm font-bold text-[#fdfaf2] shadow-[0_18px_38px_-14px_rgba(20,80,58,0.6),inset_0_1px_0_rgba(255,255,255,0.25)] ring-1 ring-[#a3e635]/70 transition duration-300 outline-none hover:-translate-y-1 hover:scale-105 hover:bg-right focus-visible:ring-4 focus-visible:ring-[#e3b341]/70 active:scale-95 sm:right-6 sm:bottom-[max(1.5rem,env(safe-area-inset-bottom))] sm:h-auto sm:w-auto sm:px-5 sm:py-3.5"
+        className="animate-ai-glow fixed right-3 bottom-[max(0.75rem,env(safe-area-inset-bottom))] z-50 flex h-12 w-12 items-center justify-center gap-2 rounded-full bg-gradient-to-r from-[#0e4231] via-[#14503a] to-[#65a30d] bg-[length:180%_auto] text-sm font-bold text-[#fdfaf2] shadow-[0_18px_38px_-14px_rgba(20,80,58,0.6),inset_0_1px_0_rgba(255,255,255,0.25)] ring-1 ring-[#a3e635]/70 transition duration-300 outline-none hover:-translate-y-1 hover:scale-105 hover:bg-right focus-visible:ring-4 focus-visible:ring-[#e3b341]/70 active:scale-95 sm:right-6 sm:bottom-[max(1.5rem,env(safe-area-inset-bottom))] sm:h-auto sm:w-auto sm:px-5 sm:py-3.5"
       >
         {!open && (
           <span aria-hidden className="animate-pulse-ring absolute inset-0 -z-10 rounded-full bg-[#a3e635]/40" />
@@ -117,7 +117,7 @@ export default function AiAssistant() {
           exit={{ y: 20, scale: 0.96, opacity: 0 }}
           transition={{ type: "spring", stiffness: 320, damping: 28 }}
           style={{ transformOrigin: "bottom right" }}
-          className="glass-light fixed right-4 bottom-[calc(max(1rem,env(safe-area-inset-bottom))+4.25rem)] z-50 flex h-[min(580px,calc(100dvh-8rem))] w-[min(410px,calc(100vw-2rem))] flex-col overflow-hidden rounded-[2rem] shadow-luxe sm:right-6 sm:bottom-[calc(max(1.5rem,env(safe-area-inset-bottom))+4.5rem)]"
+          className="glass-light fixed right-3 bottom-[calc(max(0.75rem,env(safe-area-inset-bottom))+3.75rem)] z-50 flex h-[min(580px,calc(100dvh-8rem))] w-[min(410px,calc(100vw-2rem))] flex-col overflow-hidden rounded-[2rem] shadow-luxe sm:right-6 sm:bottom-[calc(max(1.5rem,env(safe-area-inset-bottom))+4.5rem)]"
         >
           <div className="mesh-emerald relative flex items-center gap-3 overflow-hidden px-5 py-5 text-[#faf6ee]">
             <div aria-hidden className="animate-blob pointer-events-none absolute -top-14 right-6 h-32 w-32 bg-[#a3e635]/30 blur-2xl" />
@@ -203,6 +203,7 @@ export default function AiAssistant() {
               value={input}
               onChange={(e) => setInput(e.target.value)}
               placeholder="Ask about groceries…"
+              aria-label="Ask the AI grocery assistant"
               className="min-h-11 min-w-0 flex-1 rounded-full border border-[#c9a227]/40 bg-[#0d4a34]/85 px-4 py-2.5 text-base outline-none backdrop-blur transition duration-300 focus:border-[#a3e635] focus:ring-4 focus:ring-[#a3e635]/30 sm:text-sm"
             />
             <button

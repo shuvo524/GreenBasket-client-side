@@ -58,7 +58,7 @@ export default function DashboardShell({
   const deactivated = user.status && user.status !== "active";
 
   return (
-    <div className="mesh-ivory relative isolate mx-auto my-3 w-[calc(100%-1rem)] max-w-[1440px] flex-1 overflow-x-clip rounded-[2.5rem] border border-[#c9a227]/35 px-3 py-4 shadow-luxe sm:my-5 sm:w-[calc(100%-2rem)] sm:px-6 sm:py-6 lg:px-8 lg:py-8">
+    <div className={`mesh-ivory relative isolate mx-auto my-3 w-[calc(100%-1rem)] max-w-[1440px] flex-1 overflow-x-clip rounded-[2.5rem] border border-[#c9a227]/35 px-3 pt-4 shadow-luxe sm:my-5 sm:w-[calc(100%-2rem)] sm:px-6 sm:pt-6 lg:px-8 lg:pt-8 ${showAi ? "pb-24 sm:pb-24 lg:pb-24" : "pb-4 sm:pb-6 lg:pb-8"}`}>
       <div aria-hidden className="absolute inset-0 -z-10 rounded-[2.5rem] bg-gradient-to-br from-[#cfe3b8]/75 via-[#14503a]/65 to-[#1a6b4a]/75" />
       <div aria-hidden className="animate-blob pointer-events-none absolute top-24 -left-24 h-72 w-72 bg-[#a3e635]/20 blur-3xl" />
       <div aria-hidden className="animate-blob pointer-events-none absolute -right-24 bottom-24 h-72 w-72 bg-[#e3b341]/25 blur-3xl [animation-delay:-7s]" />

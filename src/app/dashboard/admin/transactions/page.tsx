@@ -7,7 +7,7 @@ import { useQuery } from "@tanstack/react-query";
 import { apiGet } from "@/lib/api";
 import { formatDateTime, money } from "@/lib/format";
 import type { Transaction } from "@/lib/types";
-import { Badge, Card, EmptyState, PageHeader, Skeleton } from "@/components/ui";
+import { Badge, Card, EmptyState, ErrorState, PageHeader, Skeleton } from "@/components/ui";
 
 const TABS = ["All", "Paid", "Unpaid"] as const;
 type Tab = (typeof TABS)[number];
@@ -42,6 +42,7 @@ export default function AdminTransactionsPage() {
         {TABS.map((value) => (
           <button
             key={value}
+            aria-pressed={tab === value}
             onClick={() => setTab(value)}
             className={`min-h-11 rounded-full px-4 py-2.5 text-sm font-semibold transition duration-300 hover:-translate-y-0.5 active:scale-95 ${
               tab === value
@@ -62,9 +63,10 @@ export default function AdminTransactionsPage() {
       {transactionsQuery.isLoading ? (
         <div className="grid gap-3" role="status" aria-label="Loading transactions">{Array.from({ length: 6 }).map((_, i) => <Skeleton key={i} className="h-16" />)}</div>
       ) : transactionsQuery.isError ? (
-        <EmptyState
+        <ErrorState
           title="Could not load transactions"
           message={transactionsQuery.error instanceof Error ? transactionsQuery.error.message : "Please try again in a moment."}
+          onRetry={() => transactionsQuery.refetch()}
         />
       ) : transactions.length === 0 ? (
         <EmptyState
@@ -81,13 +83,13 @@ export default function AdminTransactionsPage() {
             <table className="w-full min-w-[860px] text-left text-sm">
               <thead>
                 <tr className="border-b border-[#c9a227]/35 bg-[#0d4a34] text-[11px] tracking-[0.16em] text-[#f2c230] uppercase">
-                  <th className="px-5 py-3 font-semibold">Transaction ID</th>
-                  <th className="px-4 py-3 font-semibold">Order</th>
-                  <th className="px-4 py-3 font-semibold">Customer</th>
-                  <th className="px-4 py-3 font-semibold">Amount</th>
-                  <th className="px-4 py-3 font-semibold">Method</th>
-                  <th className="px-4 py-3 font-semibold">Status</th>
-                  <th className="px-5 py-3 font-semibold">Date &amp; time</th>
+                  <th scope="col" className="px-5 py-3 font-semibold">Transaction ID</th>
+                  <th scope="col" className="px-4 py-3 font-semibold">Order</th>
+                  <th scope="col" className="px-4 py-3 font-semibold">Customer</th>
+                  <th scope="col" className="px-4 py-3 font-semibold">Amount</th>
+                  <th scope="col" className="px-4 py-3 font-semibold">Method</th>
+                  <th scope="col" className="px-4 py-3 font-semibold">Status</th>
+                  <th scope="col" className="px-5 py-3 font-semibold">Date &amp; time</th>
                 </tr>
               </thead>
               <tbody>

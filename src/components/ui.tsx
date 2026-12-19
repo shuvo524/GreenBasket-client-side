@@ -1,6 +1,7 @@
 "use client";
 
 import Link from "next/link";
+import { useEffect, useRef } from "react";
 import { AlertTriangle, Loader2, PackageOpen, RotateCcw, Sparkles } from "lucide-react";
 import { statusClasses } from "@/lib/format";
 
@@ -23,6 +24,7 @@ export function Button({
   children,
   variant = "primary",
   className = "",
+  type = "button",
   ...props
 }: React.ButtonHTMLAttributes<HTMLButtonElement> & {
   variant?: "primary" | "secondary" | "outline" | "danger" | "ghost";
@@ -40,6 +42,7 @@ export function Button({
   }[variant];
   return (
     <button
+      type={type}
       className={`relative inline-flex min-h-11 items-center justify-center gap-2 overflow-hidden rounded-full px-6 py-2.5 text-sm font-bold tracking-[0.04em] transition duration-300 outline-none focus-visible:ring-4 focus-visible:ring-[#e3b341]/60 focus-visible:ring-offset-2 focus-visible:ring-offset-[#073023] ${shine} hover:-translate-y-0.5 hover:scale-[1.03] active:translate-y-0 active:scale-95 disabled:cursor-not-allowed disabled:opacity-60 disabled:hover:translate-y-0 disabled:hover:scale-100 ${styles} ${className}`}
       {...props}
     >
@@ -97,7 +100,7 @@ export function Field({
         {label}
       </span>
       {children}
-      {error && <span className="mt-1.5 block text-xs font-semibold text-[#fca5a5]">{error}</span>}
+      {error && <span role="alert" className="mt-1.5 block text-xs font-semibold text-[#fca5a5]">{error}</span>}
     </label>
   );
 }
@@ -193,9 +196,9 @@ export function EmptyState({
       <span className="animate-float-y glow-lime mb-5 flex h-16 w-16 items-center justify-center rounded-full bg-gradient-to-br from-[#0b3d2e] via-[#256b4c] to-[#a3e635] text-[#faf6ee] ring-4 ring-[#d9f99d]/70">
         <PackageOpen className="h-7 w-7" />
       </span>
-      <h3 className="font-display text-2xl font-semibold text-[#f2f5dc]">
+      <h2 className="font-display text-2xl font-semibold text-[#f2f5dc]">
         <GradientTitle title={title} />
-      </h3>
+      </h2>
       <span className="mt-3 h-0.5 w-14 rounded-full bg-gradient-to-r from-transparent via-[#c9a227] to-[#a3e635]" />
       <p className="mt-3 max-w-md text-sm leading-relaxed text-[#b9d99a]">{message}</p>
       {action && <div className="mt-5">{action}</div>}
@@ -221,7 +224,7 @@ export function ErrorState({
         <span className="animate-bounce-soft mb-5 flex h-16 w-16 items-center justify-center rounded-full bg-gradient-to-br from-[#7f1d1d] via-[#9b2c2c] to-[#e3b341] text-[#faf6ee] shadow-[0_20px_42px_-16px_rgba(155,44,44,0.8)] ring-4 ring-[#1e7a52]">
           <AlertTriangle className="h-7 w-7" />
         </span>
-        <h3 className="font-display text-2xl font-semibold text-[#7f1d1d]">{title}</h3>
+        <h2 className="font-display text-2xl font-semibold text-[#fca5a5]">{title}</h2>
         <p className="mt-3 max-w-md text-sm leading-relaxed text-[#b9d99a]">{message}</p>
         {(onRetry || action) && (
           <div className="mt-5 flex flex-wrap justify-center gap-3">
@@ -346,16 +349,59 @@ export function Modal({
   title: string;
   children: React.ReactNode;
 }) {
+  const closeRef = useRef<HTMLButtonElement>(null);
+  const panelRef = useRef<HTMLDivElement>(null);
+  useEffect(() => {
+    if (!open) return;
+    const previouslyFocused = document.activeElement as HTMLElement | null;
+    closeRef.current?.focus();
+    const onKey = (e: KeyboardEvent) => {
+      if (e.key === "Escape") onClose();
+      if (e.key === "Tab" && panelRef.current) {
+        const focusables = panelRef.current.querySelectorAll<HTMLElement>(
+          'a[href], button:not([disabled]), input:not([disabled]), select:not([disabled]), textarea:not([disabled]), [tabindex]:not([tabindex="-1"])',
+        );
+        if (focusables.length === 0) return;
+        const first = focusables[0];
+        const last = focusables[focusables.length - 1];
+        if (e.shiftKey && document.activeElement === first) {
+          e.preventDefault();
+          last.focus();
+        } else if (!e.shiftKey && document.activeElement === last) {
+          e.preventDefault();
+          first.focus();
+        }
+      }
+    };
+    document.addEventListener("keydown", onKey);
+    return () => {
+      document.removeEventListener("keydown", onKey);
+      previouslyFocused?.focus?.();
+    };
+  }, [open, onClose]);
   if (!open) return null;
   return (
-    <div className="fixed inset-0 z-50 flex items-end justify-center overflow-y-auto overscroll-contain bg-[#0a3527]/60 p-3 pb-[max(0.75rem,env(safe-area-inset-bottom))] backdrop-blur-md sm:items-center">
+    <div
+      className="fixed inset-0 z-50 flex items-end justify-center overflow-y-auto overscroll-contain bg-[#0a3527]/60 p-3 pb-[max(0.75rem,env(safe-area-inset-bottom))] backdrop-blur-md sm:items-center"
+      onMouseDown={(e) => {
+        if (e.target === e.currentTarget) onClose();
+      }}
+    >
       <div aria-hidden className="animate-blob pointer-events-none absolute top-1/4 left-1/4 h-56 w-56 bg-[#a3e635]/20 blur-3xl" />
-      <div className="card-luxe animate-modal-in relative max-h-[90dvh] w-full max-w-lg overflow-y-auto overscroll-contain rounded-[2rem] p-6 shadow-luxe sm:p-8">
+      <div
+        ref={panelRef}
+        role="dialog"
+        aria-modal="true"
+        aria-label={title}
+        className="card-luxe animate-modal-in relative max-h-[90dvh] w-full max-w-lg overflow-y-auto overscroll-contain rounded-[2rem] p-6 shadow-luxe sm:p-8"
+      >
         <div className="mb-4 flex items-center justify-between gap-3">
-          <h3 className="font-display text-2xl font-semibold text-[#f2f5dc]">
+          <h2 className="font-display text-2xl font-semibold text-[#f2f5dc]">
             <GradientTitle title={title} />
-          </h3>
+          </h2>
           <button
+            ref={closeRef}
+            type="button"
             onClick={onClose}
             className="btn-shine glass-light relative flex h-11 w-11 shrink-0 items-center justify-center overflow-hidden rounded-full text-sm font-semibold text-[#b9d99a] shadow-card transition duration-300 outline-none hover:-translate-y-0.5 hover:rotate-90 hover:scale-110 hover:border-[#a3e635] hover:text-[#d9f99d] hover:glow-lime focus-visible:ring-4 focus-visible:ring-[#e3b341]/60 active:scale-90"
             aria-label="Close"

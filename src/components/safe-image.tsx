@@ -22,7 +22,12 @@ function sized(src: string, width?: number): string {
 
 export default function SafeImage({ src, alt, width, sizes, ...props }: Omit<ImageProps, "src"> & { src?: string | null }) {
   const [failedFor, setFailedFor] = useState<string | null>(null);
-  const usable = typeof src === "string" && src.trim().length > 0 ? src : null;
+  const trimmed = typeof src === "string" ? src.trim() : "";
+  // next/image throws on a src that is neither an absolute URL nor a
+  // root-relative path (e.g. a half-typed image URL in a form preview),
+  // which crashed the whole page. Treat those as missing instead.
+  const usable =
+    /^(https?:\/\/|\/|data:image\/)/.test(trimmed) ? trimmed : null;
   const showPlaceholder = !usable || failedFor === usable;
   const finalSrc = showPlaceholder ? PLACEHOLDER_IMAGE : sized(usable as string, typeof width === "number" ? width : undefined);
   const optimizable = !showPlaceholder && OPTIMIZABLE.some((h) => finalSrc.includes(h));

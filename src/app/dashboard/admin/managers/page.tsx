@@ -10,7 +10,7 @@ import { Search } from "lucide-react";
 import { apiGet, apiPatch } from "@/lib/api";
 import { formatDate } from "@/lib/format";
 import type { ManagerUser } from "@/lib/types";
-import { Badge, Button, Card, EmptyState, PageHeader, Skeleton } from "@/components/ui";
+import { Badge, Button, Card, EmptyState, ErrorState, PageHeader, Skeleton } from "@/components/ui";
 
 interface ManagerRow extends ManagerUser {
   storeName?: string;
@@ -75,9 +75,10 @@ export default function AdminManagersPage() {
       {managersQuery.isLoading ? (
         <div className="grid gap-3" role="status" aria-label="Loading store managers">{Array.from({ length: 5 }).map((_, i) => <Skeleton key={i} className="h-[4.5rem]" />)}</div>
       ) : managersQuery.isError ? (
-        <EmptyState
+        <ErrorState
           title="Could not load store managers"
           message={managersQuery.error instanceof Error ? managersQuery.error.message : "Please try again in a moment."}
+          onRetry={() => managersQuery.refetch()}
         />
       ) : visible.length === 0 ? (
         <EmptyState
@@ -94,11 +95,11 @@ export default function AdminManagersPage() {
             <table className="w-full min-w-[820px] text-left text-sm">
               <thead>
                 <tr className="border-b border-[#c9a227]/35 bg-[#0d4a34] text-[11px] tracking-[0.16em] text-[#f2c230] uppercase">
-                  <th className="px-5 py-3 font-semibold">Manager</th>
-                  <th className="px-4 py-3 font-semibold">Store</th>
-                  <th className="px-4 py-3 font-semibold">Status</th>
-                  <th className="px-4 py-3 font-semibold">Joined</th>
-                  <th className="px-5 py-3 text-right font-semibold">Action</th>
+                  <th scope="col" className="px-5 py-3 font-semibold">Manager</th>
+                  <th scope="col" className="px-4 py-3 font-semibold">Store</th>
+                  <th scope="col" className="px-4 py-3 font-semibold">Status</th>
+                  <th scope="col" className="px-4 py-3 font-semibold">Joined</th>
+                  <th scope="col" className="px-5 py-3 text-right font-semibold">Action</th>
                 </tr>
               </thead>
               <tbody>

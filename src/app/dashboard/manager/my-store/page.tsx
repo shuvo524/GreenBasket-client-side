@@ -94,7 +94,7 @@ const productSchema = z
     name: z.string().min(2, "Product name is required"),
     description: z.string().optional(),
     category: z.string().min(1, "Choose a category"),
-    image: z.string().min(1, "Image URL is required"),
+    image: z.string().url("Enter a valid image URL (starting with https://)"),
     unit: z.string().min(1, "Unit is required (e.g. 1 kg)"),
     price: z.string().refine((v) => Number(v) > 0, "Price must be greater than 0"),
     discountedPrice: z.string().optional(),
@@ -397,12 +397,12 @@ export default function MyStorePage() {
             <table className="w-full min-w-[760px] text-left text-sm">
               <thead>
                 <tr className="border-b border-[#c9a227]/35 bg-[#0d4a34] text-[11px] tracking-[0.16em] text-[#f2c230] uppercase">
-                  <th className="px-5 py-3 font-semibold">Product</th>
-                  <th className="px-4 py-3 font-semibold">Category</th>
-                  <th className="px-4 py-3 font-semibold">Price</th>
-                  <th className="px-4 py-3 font-semibold">Stock</th>
-                  <th className="px-4 py-3 font-semibold">Status</th>
-                  <th className="px-5 py-3 text-right font-semibold">Actions</th>
+                  <th scope="col" className="px-5 py-3 font-semibold">Product</th>
+                  <th scope="col" className="px-4 py-3 font-semibold">Category</th>
+                  <th scope="col" className="px-4 py-3 font-semibold">Price</th>
+                  <th scope="col" className="px-4 py-3 font-semibold">Stock</th>
+                  <th scope="col" className="px-4 py-3 font-semibold">Status</th>
+                  <th scope="col" className="px-5 py-3 text-right font-semibold">Actions</th>
                 </tr>
               </thead>
               <tbody>

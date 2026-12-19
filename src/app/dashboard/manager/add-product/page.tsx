@@ -26,7 +26,7 @@ const schema = z
     name: z.string().min(2, "Product name is required"),
     description: z.string().optional(),
     category: z.string().min(1, "Choose a category"),
-    image: z.string().min(1, "Upload a photo or paste an image URL"),
+    image: z.string().url("Enter a valid image URL (starting with https://)"),
     unit: z.string().min(1, "Choose a unit"),
     customUnit: z.string().optional(),
     price: z.string().refine((v) => Number(v) > 0, "Price must be greater than 0"),

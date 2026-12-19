@@ -8,7 +8,7 @@ import { CalendarDays, MapPin, Phone, Store, UserRound } from "lucide-react";
 import { apiGet } from "@/lib/api";
 import { formatDate } from "@/lib/format";
 import type { Store as StoreType } from "@/lib/types";
-import { EmptyState, PageHeader, Skeleton } from "@/components/ui";
+import { EmptyState, ErrorState, PageHeader, Skeleton } from "@/components/ui";
 
 export default function AdminStoresPage() {
   const storesQuery = useQuery({
@@ -39,9 +39,10 @@ export default function AdminStoresPage() {
           {Array.from({ length: 6 }).map((_, i) => <Skeleton key={i} className="h-72" />)}
         </div>
       ) : storesQuery.isError ? (
-        <EmptyState
+        <ErrorState
           title="Could not load stores"
           message={storesQuery.error instanceof Error ? storesQuery.error.message : "Please try again in a moment."}
+          onRetry={() => storesQuery.refetch()}
         />
       ) : stores.length === 0 ? (
         <EmptyState

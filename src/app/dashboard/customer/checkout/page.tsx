@@ -21,8 +21,14 @@ const schema = z.object({
   customerName: z.string().min(2, "Please enter the delivery name"),
   phone: z
     .string()
-    .min(11, "Enter a valid phone number")
-    .regex(/^[0-9+\-\s]+$/, "Phone number can only contain digits"),
+    .regex(/^[0-9+\-\s]+$/, "Phone number can only contain digits")
+    .refine(
+      (v) => {
+        const digits = v.replace(/\D/g, "");
+        return digits.length >= 11 && digits.length <= 15;
+      },
+      "Enter a valid phone number (at least 11 digits)",
+    ),
   address: z.string().min(10, "Please enter your full delivery address"),
   paymentMethod: z.enum(["COD", "Stripe"]),
 });
@@ -315,6 +321,7 @@ export default function CheckoutPage() {
                   value={couponInput}
                   onChange={(e) => setCouponInput(e.target.value.toUpperCase())}
                   placeholder="Enter coupon code (e.g. WELCOME10)"
+                  aria-label="Coupon code"
                   className={`${inputClass} flex-1 uppercase`}
                   onKeyDown={(e) => {
                     if (e.key === "Enter") {

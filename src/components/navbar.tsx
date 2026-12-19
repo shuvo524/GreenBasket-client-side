@@ -95,7 +95,7 @@ export default function Navbar() {
   const linkClass = (href: string) =>
     `group/nav relative inline-flex min-h-11 items-center rounded-full px-4 py-2 text-[13px] font-semibold tracking-wide transition duration-300 ${
       pathname === href
-        ? "bg-gradient-to-r from-gold-light to-gold font-bold text-[#f2f5dc] shadow-gold"
+        ? "bg-gradient-to-r from-gold-light to-gold font-bold text-[#07271d] shadow-gold"
         : "text-cream/80 hover:-translate-y-0.5 hover:bg-[#0d4a34]/10 hover:text-gold-light"
     }`;
 
@@ -119,20 +119,20 @@ export default function Navbar() {
     </Link>
   );
 
-  const searchForm = (className: string) => (
-    <form onSubmit={submitSearch} className={className} role="search">
+  const searchForm = (className: string, label: string) => (
+    <form onSubmit={submitSearch} className={className} role="search" aria-label={label}>
       <label className="relative block w-full">
         <Search className="pointer-events-none absolute top-1/2 left-4 h-4.5 w-4.5 -translate-y-1/2 text-gold-light" />
         <input
           value={query}
           onChange={(e) => setQuery(e.target.value)}
           placeholder="Search rice, eggs, mangoes, a store…"
-          aria-label="Search products"
+          aria-label={label}
           className="min-h-11 w-full rounded-full border border-gold/30 bg-leaf-950/30 py-2.5 pr-24 pl-11 text-base text-cream sm:text-sm shadow-[inset_0_1px_3px_rgb(0_0_0/0.3)] backdrop-blur outline-none transition duration-300 placeholder:text-cream/50 focus:border-gold/80 focus:bg-leaf-950/45 focus:ring-4 focus:ring-gold/30"
         />
         <button
           type="submit"
-          className="btn-shine absolute top-1/2 right-1.5 min-h-9 -translate-y-1/2 overflow-hidden rounded-full bg-gradient-to-r from-gold-light via-gold to-lime-pop bg-[length:180%_auto] px-4 py-1.5 text-sm font-bold text-[#f2f5dc] shadow-[0_12px_26px_-10px_rgba(224,170,18,0.7),inset_0_1px_0_rgba(255,255,255,0.5)] ring-1 ring-[#f7d154]/70 transition duration-300 outline-none hover:scale-[1.04] hover:bg-right hover:glow-lime focus-visible:ring-4 focus-visible:ring-[#f2c230]/70 active:scale-95"
+          className="btn-shine absolute top-1/2 right-1.5 min-h-11 -translate-y-1/2 overflow-hidden rounded-full bg-gradient-to-r from-gold-light via-gold to-lime-pop bg-[length:180%_auto] px-4 py-1.5 text-sm font-bold text-[#07271d] shadow-[0_12px_26px_-10px_rgba(224,170,18,0.7),inset_0_1px_0_rgba(255,255,255,0.5)] ring-1 ring-[#f7d154]/70 transition duration-300 outline-none hover:scale-[1.04] hover:bg-right hover:glow-lime focus-visible:ring-4 focus-visible:ring-[#f2c230]/70 active:scale-95"
         >
           Search
         </button>
@@ -177,12 +177,11 @@ export default function Navbar() {
             className={`shrink-0 origin-left rounded-full transition duration-500 hover:scale-[1.03] ${
               scrolled ? "scale-[0.92]" : "scale-100"
             }`}
-            aria-label="GreenBasket home"
           >
             <Logo variant="light" showTagline />
           </Link>
 
-          {searchForm("mx-2 hidden min-w-0 flex-1 transition-[max-width] duration-500 lg:focus-within:max-w-2xl lg:block lg:max-w-xl")}
+          {searchForm("mx-2 hidden min-w-0 flex-1 transition-[max-width] duration-500 lg:focus-within:max-w-2xl lg:block lg:max-w-xl", "Site search")}
 
           <nav className="hidden items-center gap-1 md:flex" aria-label="Main">
             {navLink("/", "Home")}
@@ -233,11 +232,11 @@ export default function Navbar() {
                   )}
                   <AnimatedBadge
                     count={count}
-                    className="bg-gradient-to-r from-lime-pop to-gold-light text-[#f2f5dc] shadow-lime-pop/40"
+                    className="bg-gradient-to-r from-lime-pop to-gold-light text-[#07271d] shadow-lime-pop/40"
                   />
                 </>
               ) : (
-                <span className="absolute -top-1.5 -right-1.5 flex h-5 min-w-5 items-center justify-center rounded-full bg-gradient-to-r from-lime-pop to-gold-light px-1 text-[11px] font-extrabold text-[#f2f5dc] shadow-lg shadow-lime-pop/40">
+                <span className="absolute -top-1.5 -right-1.5 flex h-5 min-w-5 items-center justify-center rounded-full bg-gradient-to-r from-lime-pop to-gold-light px-1 text-[11px] font-extrabold text-[#07271d] shadow-lg shadow-lime-pop/40">
                   0
                 </span>
               )}
@@ -280,7 +279,7 @@ export default function Navbar() {
                         />
                         <p className="font-display truncate text-base font-semibold text-cream">{user.name}</p>
                         <p className="truncate text-xs text-cream/70">{user.email}</p>
-                        <p className="mt-2 inline-block rounded-full bg-gradient-to-r from-gold-light to-gold px-2.5 py-0.5 text-[10px] font-bold tracking-[0.14em] text-[#f2f5dc] uppercase">
+                        <p className="mt-2 inline-block rounded-full bg-gradient-to-r from-gold-light to-gold px-2.5 py-0.5 text-[10px] font-bold tracking-[0.14em] text-[#07271d] uppercase">
                           {user.role === "manager" ? "Store Manager" : user.role}
                         </p>
                       </div>
@@ -308,7 +307,7 @@ export default function Navbar() {
                 <Link href="/login" className="btn-shine relative inline-flex min-h-11 items-center overflow-hidden rounded-full px-4 py-2.5 text-sm font-semibold text-cream/85 transition duration-300 outline-none hover:-translate-y-0.5 hover:bg-[#0d4a34]/10 hover:text-gold-light focus-visible:ring-4 focus-visible:ring-[#f2c230]/60 active:scale-95">
                   Login
                 </Link>
-                <Link href="/register" className="btn-shine relative glow-lime inline-flex min-h-11 items-center overflow-hidden rounded-full bg-gradient-to-r from-gold-light via-gold to-gold-light bg-[length:200%_auto] px-5 py-2.5 text-sm font-bold text-[#f2f5dc] shadow-[0_16px_34px_-14px_rgba(224,170,18,0.65),inset_0_1px_0_rgba(255,255,255,0.5)] ring-1 ring-[#f7d154]/70 transition duration-500 outline-none hover:-translate-y-0.5 hover:scale-[1.03] hover:bg-right focus-visible:ring-4 focus-visible:ring-[#f2c230]/70 active:scale-95">
+                <Link href="/register" className="btn-shine relative glow-lime inline-flex min-h-11 items-center overflow-hidden rounded-full bg-gradient-to-r from-gold-light via-gold to-gold-light bg-[length:200%_auto] px-5 py-2.5 text-sm font-bold text-[#07271d] shadow-[0_16px_34px_-14px_rgba(224,170,18,0.65),inset_0_1px_0_rgba(255,255,255,0.5)] ring-1 ring-[#f7d154]/70 transition duration-500 outline-none hover:-translate-y-0.5 hover:scale-[1.03] hover:bg-right focus-visible:ring-4 focus-visible:ring-[#f2c230]/70 active:scale-95">
                   Register
                 </Link>
               </div>
@@ -333,7 +332,7 @@ export default function Navbar() {
           </div>
         </div>
 
-        <div className="px-3 pb-3 lg:hidden">{searchForm("w-full")}</div>
+        <div className="px-3 pb-3 lg:hidden">{searchForm("w-full", "Site search (mobile)")}</div>
 
         <AnimatePresence>
           {menuOpen && (
@@ -359,7 +358,7 @@ export default function Navbar() {
                     href={item.href}
                     className={`flex min-h-12 items-center gap-3 rounded-2xl px-4 py-3 font-semibold transition active:scale-[0.98] ${
                       pathname === item.href
-                        ? "bg-gradient-to-r from-gold-light to-gold font-bold text-[#f2f5dc]"
+                        ? "bg-gradient-to-r from-gold-light to-gold font-bold text-[#07271d]"
                         : "text-cream/85 hover:bg-[#0d4a34]/10 hover:text-gold-light"
                     }`}
                   >
@@ -390,7 +389,7 @@ export default function Navbar() {
                   <Link href="/login" className="btn-shine relative flex min-h-12 items-center justify-center overflow-hidden rounded-full border border-gold/40 bg-gradient-to-r from-leaf-950/30 to-gold/15 px-4 py-3 text-center font-semibold text-cream shadow-card transition duration-300 outline-none hover:-translate-y-0.5 hover:border-gold hover:text-gold-light hover:glow-lime focus-visible:ring-4 focus-visible:ring-[#f2c230]/60 active:scale-95">
                     Login
                   </Link>
-                  <Link href="/register" className="btn-shine relative flex min-h-12 items-center justify-center overflow-hidden rounded-full bg-gradient-to-r from-gold-light via-gold to-lime-pop bg-[length:180%_auto] px-4 py-3 text-center font-bold text-[#f2f5dc] shadow-[0_16px_34px_-14px_rgba(224,170,18,0.65),inset_0_1px_0_rgba(255,255,255,0.5)] ring-1 ring-[#f7d154]/70 transition duration-300 outline-none hover:-translate-y-0.5 hover:scale-[1.02] hover:bg-right hover:glow-lime focus-visible:ring-4 focus-visible:ring-[#f2c230]/70 active:scale-95">
+                  <Link href="/register" className="btn-shine relative flex min-h-12 items-center justify-center overflow-hidden rounded-full bg-gradient-to-r from-gold-light via-gold to-lime-pop bg-[length:180%_auto] px-4 py-3 text-center font-bold text-[#07271d] shadow-[0_16px_34px_-14px_rgba(224,170,18,0.65),inset_0_1px_0_rgba(255,255,255,0.5)] ring-1 ring-[#f7d154]/70 transition duration-300 outline-none hover:-translate-y-0.5 hover:scale-[1.02] hover:bg-right hover:glow-lime focus-visible:ring-4 focus-visible:ring-[#f2c230]/70 active:scale-95">
                     Register
                   </Link>
                 </div>

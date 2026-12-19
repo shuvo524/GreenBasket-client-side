@@ -191,12 +191,12 @@ export default function ManagerOverviewPage() {
             <table className="w-full min-w-[640px] text-left text-sm">
               <thead>
                 <tr className="border-b border-[#c9a227]/35 bg-[#0d4a34] text-[11px] tracking-[0.16em] text-[#f2c230] uppercase">
-                  <th className="py-2 pr-4 font-semibold">Order</th>
-                  <th className="py-2 pr-4 font-semibold">Customer</th>
-                  <th className="py-2 pr-4 font-semibold">Date</th>
-                  <th className="py-2 pr-4 font-semibold">Items</th>
-                  <th className="py-2 pr-4 font-semibold">Total</th>
-                  <th className="py-2 font-semibold">Status</th>
+                  <th scope="col" className="py-2 pr-4 font-semibold">Order</th>
+                  <th scope="col" className="py-2 pr-4 font-semibold">Customer</th>
+                  <th scope="col" className="py-2 pr-4 font-semibold">Date</th>
+                  <th scope="col" className="py-2 pr-4 font-semibold">Items</th>
+                  <th scope="col" className="py-2 pr-4 font-semibold">Total</th>
+                  <th scope="col" className="py-2 font-semibold">Status</th>
                 </tr>
               </thead>
               <tbody>
