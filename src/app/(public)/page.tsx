@@ -867,7 +867,7 @@ function Hero() {
             ))}
           </div>
 
-          <div className="mt-8 flex flex-wrap items-center gap-4">
+          <div className="mt-8 flex flex-wrap items-center gap-4 sm:max-lg:pr-44">
             <button
               onClick={() => go(-1)}
               aria-label="Previous slide"
@@ -1261,6 +1261,7 @@ function SpecialOffers() {
                   />
                   <div className="relative aspect-[4/3] overflow-hidden bg-[#0d4a34]">
                     <Link href={`/products/${p._id}`}>
+                      <span className="sr-only">{p.name}</span>
                       <ParallaxImage
                         src={p.image}
                         alt=""
