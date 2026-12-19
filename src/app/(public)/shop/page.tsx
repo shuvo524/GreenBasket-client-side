@@ -258,7 +258,7 @@ function ShopContent() {
       </motion.div>
 
       {/* Filter panel */}
-      <motion.div initial={{ y: 22 }} animate={{ y: 0 }} transition={{ duration: 0.45, delay: 0.08 }} className="glass-light sticky top-[5.75rem] z-30 mb-8 rounded-[1.75rem] p-3.5 shadow-luxe sm:top-24 sm:mb-10 sm:rounded-[2rem] sm:p-6 lg:top-28">
+      <motion.div initial={{ y: 22 }} animate={{ y: 0 }} transition={{ duration: 0.45, delay: 0.08 }} style={{ backgroundColor: "#0a3d2c" }} className="glass-light relative z-10 mb-8 rounded-[1.75rem] p-3.5 shadow-luxe sm:mb-10 sm:rounded-[2rem] sm:p-6">
         <div className="flex flex-col gap-3 lg:flex-row lg:items-center">
           <div className="flex items-center gap-2 lg:flex-1">
           <label className="group relative min-w-0 flex-1">
