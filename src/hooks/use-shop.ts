@@ -4,7 +4,6 @@ import { useMutation, useQuery, useQueryClient } from "@tanstack/react-query";
 import { toast } from "sonner";
 import { apiDelete, apiGet, apiPatch, apiPost, ApiError } from "@/lib/api";
 import { useSession } from "@/lib/auth-client";
-import { confirmDialog } from "@/components/confirm-dialog";
 import type { Cart, Product, WishlistItem } from "@/lib/types";
 
 export function useCurrentUser() {
@@ -51,20 +50,13 @@ export async function addToCartWithConfirm(
     return true;
   } catch (err) {
     if (err instanceof ApiError && err.code === "DIFFERENT_STORE") {
-      const ok = await confirmDialog({
-        title: "Different store",
-        message: `${err.message}\n\nClear the current cart and add this item instead?`,
-        confirmText: "Clear cart & add",
-        cancelText: "Keep my cart",
-      });
-      if (!ok) return false;
       try {
         await apiPost<Cart>("/api/cart", {
           productId: product._id,
           qty,
           replaceStore: true,
         });
-        toast.success(`${product.name} added to your cart`);
+        toast.success(`Cart switched to the new store — ${product.name} added`);
         return true;
       } catch (err2) {
         toast.error(err2 instanceof Error ? err2.message : "Could not add to cart");

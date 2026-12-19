@@ -1,7 +1,6 @@
 "use client";
 
 import { motion } from "motion/react";
-import { confirmDialog } from "@/components/confirm-dialog";
 
 import { useEffect, useState } from "react";
 import { useForm } from "react-hook-form";
@@ -270,11 +269,7 @@ export default function AdminCouponsPage() {
                   <Button
                     variant="danger" className="!px-3.5 !min-h-11 !py-2"
                     disabled={deleteCoupon.isPending}
-                    onClick={async () => {
-                      if (await confirmDialog({ title: "Delete coupon", message: `Delete coupon ${coupon.code}? Customers will no longer be able to use it.`, confirmText: "Yes, delete", danger: true })) {
-                        deleteCoupon.mutate(coupon._id);
-                      }
-                    }}
+                    onClick={() => deleteCoupon.mutate(coupon._id)}
                   >
                     <Trash2 className="h-3.5 w-3.5" /> Delete
                   </Button>

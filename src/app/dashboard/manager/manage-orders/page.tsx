@@ -1,7 +1,6 @@
 "use client";
 
 import { motion } from "motion/react";
-import { confirmDialog } from "@/components/confirm-dialog";
 
 import { useState } from "react";
 import { useMutation, useQuery, useQueryClient } from "@tanstack/react-query";
@@ -148,12 +147,8 @@ export default function ManageOrdersPage() {
                       aria-label={`Update status for order ${order.orderNumber}`}
                       value={order.status}
                       disabled={closed || updateStatus.isPending}
-                      onChange={async (e) => {
+                      onChange={(e) => {
                         const status = e.target.value as OrderStatus;
-                        if (status === "Cancelled" &&
-                          !(await confirmDialog({ title: "Cancel order", message: `Cancel order ${order.orderNumber}? The items will go back into stock.`, confirmText: "Yes, cancel order", danger: true }))) {
-                          return;
-                        }
                         updateStatus.mutate({ id: order._id, status });
                       }}
                       className="min-h-12 w-full rounded-xl border border-[#c9a227]/40 bg-[#0d4a34]/85 backdrop-blur px-4 py-3 text-sm outline-none transition focus:border-[#a3e635] focus:ring-4 focus:ring-[#a3e635]/30 disabled:bg-[#0d4a34] disabled:text-[#b9d99a]"

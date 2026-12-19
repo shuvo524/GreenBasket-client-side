@@ -1,7 +1,6 @@
 "use client";
 
 import { motion } from "motion/react";
-import { confirmDialog } from "@/components/confirm-dialog";
 
 import SafeImage from "@/components/safe-image";
 import Link from "next/link";
@@ -47,25 +46,14 @@ export default function WishlistPage() {
       invalidate();
     } catch (err) {
       if (err instanceof ApiError && err.code === "DIFFERENT_STORE") {
-        // The move-to-cart endpoint has no replaceStore option, so offer to
-        // clear the current cart first and then retry the move.
-        const ok = await confirmDialog({
-          title: "Different store",
-          message: `${err.message}\n\nClear the current cart and move this item instead?`,
-          confirmText: "Clear cart & move",
-          cancelText: "Keep my cart",
-        });
-        if (ok) {
-          try {
-            await apiPost("/api/cart/clear");
-            await apiPost(`/api/wishlist/${product._id}/move-to-cart`);
-            toast.success(`${product.name} moved to your cart`);
-            invalidate();
-          } catch (err2) {
-            toast.error(err2 instanceof Error ? err2.message : "Could not move item to cart");
-          }
-        } else {
-          toast.info(err.message);
+        // Single-store cart: clear the old store's items and move this one.
+        try {
+          await apiPost("/api/cart/clear");
+          await apiPost(`/api/wishlist/${product._id}/move-to-cart`);
+          toast.success(`Cart switched to the new store — ${product.name} moved to your cart`);
+          invalidate();
+        } catch (err2) {
+          toast.error(err2 instanceof Error ? err2.message : "Could not move item to cart");
         }
       } else {
         toast.error(err instanceof Error ? err.message : "Could not move item to cart");

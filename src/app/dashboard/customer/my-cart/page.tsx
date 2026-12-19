@@ -1,7 +1,6 @@
 "use client";
 
 import { motion } from "motion/react";
-import { confirmDialog } from "@/components/confirm-dialog";
 
 import SafeImage from "@/components/safe-image";
 import Link from "next/link";
@@ -177,9 +176,7 @@ export default function MyCartPage() {
               <Button
                 variant="ghost"
                 disabled={clearCart.isPending}
-                onClick={async () => {
-                  if (await confirmDialog({ title: "Clear cart", message: "Clear all items from your cart?", confirmText: "Yes, clear cart", danger: true })) clearCart.mutate();
-                }}
+                onClick={() => clearCart.mutate()}
               >
                 <Trash2 className="h-4.5 w-4.5" /> Clear cart
               </Button>

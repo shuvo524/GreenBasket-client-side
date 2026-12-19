@@ -28,7 +28,6 @@ export function Button({
   ...props
 }: React.ButtonHTMLAttributes<HTMLButtonElement> & {
   variant?: "primary" | "secondary" | "outline" | "danger" | "ghost";
-  ref?: React.Ref<HTMLButtonElement>;
 }) {
   const styles = {
     primary:

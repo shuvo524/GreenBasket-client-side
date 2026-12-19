@@ -1,7 +1,6 @@
 "use client";
 
 import { motion } from "motion/react";
-import { confirmDialog } from "@/components/confirm-dialog";
 
 import SafeImage from "@/components/safe-image";
 import { useState } from "react";
@@ -139,11 +138,7 @@ export default function AdminManagersPage() {
                           <Button
                             variant="danger" className="!px-4 !min-h-11 !py-2"
                             disabled={toggleStatus.isPending}
-                            onClick={async () => {
-                              if (await confirmDialog({ title: "Deactivate manager", message: `Deactivate ${manager.name}? They will immediately lose access to manager tools.`, confirmText: "Yes, deactivate", danger: true })) {
-                                toggleStatus.mutate({ id, status: "deactivated" });
-                              }
-                            }}
+                            onClick={() => toggleStatus.mutate({ id, status: "deactivated" })}
                           >
                             Deactivate
                           </Button>
@@ -151,11 +146,7 @@ export default function AdminManagersPage() {
                           <Button
                             variant="primary" className="!px-4 !min-h-11 !py-2"
                             disabled={toggleStatus.isPending}
-                            onClick={async () => {
-                              if (await confirmDialog({ title: "Activate manager", message: `Activate ${manager.name} again?`, confirmText: "Yes, activate" })) {
-                                toggleStatus.mutate({ id, status: "active" });
-                              }
-                            }}
+                            onClick={() => toggleStatus.mutate({ id, status: "active" })}
                           >
                             Activate
                           </Button>
