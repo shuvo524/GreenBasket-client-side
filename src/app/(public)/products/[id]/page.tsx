@@ -93,7 +93,7 @@ export default function ProductDetailsPage() {
 function ProductDetails({ id }: { id: string }) {
   const router = useRouter();
   const qc = useQueryClient();
-  const { user } = useCurrentUser();
+  const { user, isPending: sessionPending } = useCurrentUser();
   const { ids: wishlistIds } = useWishlist();
 
   const [qty, setQty] = useState(1);
@@ -107,11 +107,21 @@ function ProductDetails({ id }: { id: string }) {
   const [prefilledFor, setPrefilledFor] = useState<string | null>(null);
   const [galleryView, setGalleryView] = useState(0);
 
-  // Product details are public: guests can browse freely. Only cart,
-  // wishlist and reviews ask them to log in (and return here afterwards).
+  // Requirement: guests are redirected to Login first when opening a
+  // product, then returned to this exact Product Details page after
+  // successful login (callbackUrl). Home and Shop stay public.
+  useEffect(() => {
+    if (!sessionPending && !user) {
+      router.replace(
+        `/login?callbackUrl=${encodeURIComponent(`/products/${id}`)}`,
+      );
+    }
+  }, [sessionPending, user, id, router]);
+
   const productQuery = useQuery({
     queryKey: ["product", id],
     queryFn: () => apiGet<ProductDetails>(`/api/products/${id}`),
+    enabled: !!user,
   });
   const product = productQuery.data;
 
@@ -159,7 +169,10 @@ function ProductDetails({ id }: { id: string }) {
     },
   });
 
-  if (productQuery.isPending) return <DetailsSkeleton />;
+  // Never flash product details to a guest while the session resolves
+  // or the login redirect is in flight.
+  if (sessionPending || !user || productQuery.isPending)
+    return <DetailsSkeleton />;
 
   if (productQuery.isError || !product) {
     return (
