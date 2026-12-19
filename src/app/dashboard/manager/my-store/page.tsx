@@ -410,7 +410,7 @@ export default function MyStorePage() {
                   <tr key={product._id} className="border-b border-[#c9a227]/20 transition-colors last:border-0 hover:bg-[#0d4a34]/80">
                     <td className="px-5 py-3">
                       <div className="flex items-center gap-3">
-                        <SafeImage src={product.image} alt={product.name} width={52} height={52} unoptimized
+                        <SafeImage src={product.image} alt="" width={52} height={52} unoptimized
                           className="h-13 w-13 shrink-0 rounded-2xl object-cover" />
                         <div>
                           <p className="font-semibold text-[#f2f5dc]">{product.name}</p>

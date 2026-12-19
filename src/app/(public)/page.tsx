@@ -653,7 +653,7 @@ function Hero() {
 
       <motion.div
         style={{ y: contentY, opacity: contentOpacity }}
-        className="relative mx-auto flex min-h-[88svh] w-full max-w-7xl flex-col justify-center px-4 pt-14 pb-28 will-change-transform sm:px-6 sm:pb-12 lg:min-h-[calc(100svh-7.25rem)] lg:pt-16"
+        className="relative mx-auto flex min-h-[88svh] w-full max-w-7xl flex-col justify-center px-4 pt-14 pb-28 will-change-transform sm:px-6 lg:min-h-[calc(100svh-7.25rem)] lg:pt-16"
       >
         <div className="max-w-3xl">
           <AnimatePresence mode="wait" initial={false}>
@@ -1263,7 +1263,7 @@ function SpecialOffers() {
                     <Link href={`/products/${p._id}`}>
                       <ParallaxImage
                         src={p.image}
-                        alt={p.name}
+                        alt=""
                         sizes="(max-width: 640px) 100vw, (max-width: 1280px) 50vw, 25vw"
                         className="transition duration-700 group-hover:scale-110"
                       />

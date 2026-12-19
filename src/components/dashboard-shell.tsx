@@ -79,7 +79,7 @@ export default function DashboardShell({
             </p>
             <div className="mt-5 flex items-center gap-3.5">
               {user.image ? (
-                <SafeImage src={user.image} alt={user.name} width={52} height={52} className="animate-float-y glow-lime h-[52px] w-[52px] shrink-0 rounded-full object-cover ring-2 ring-[#a3e635]" />
+                <SafeImage src={user.image} alt="" width={52} height={52} className="animate-float-y glow-lime h-[52px] w-[52px] shrink-0 rounded-full object-cover ring-2 ring-[#a3e635]" />
               ) : (
                 <span className="animate-float-y glow-lime flex h-[52px] w-[52px] shrink-0 items-center justify-center rounded-full bg-gradient-to-br from-[#f6d365] via-[#e3b341] to-[#a3e635] text-[#04170f] ring-1 ring-[#f6d365]">
                   <Sprout className="h-6 w-6" />

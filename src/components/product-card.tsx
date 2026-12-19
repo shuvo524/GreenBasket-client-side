@@ -104,7 +104,7 @@ function ProductCard({ product, index = 0, headingLevel = 3 }: { product: Produc
           <span className="sr-only">{product.name}</span>
           <SafeImage
             src={product.image}
-            alt={product.name}
+            alt=""
             fill
             sizes="(max-width: 768px) 50vw, (max-width: 1280px) 33vw, 25vw"
             className="object-cover transition duration-[1100ms] ease-out group-hover:scale-110 group-hover:rotate-1"

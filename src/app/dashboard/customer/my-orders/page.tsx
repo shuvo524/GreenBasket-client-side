@@ -169,7 +169,7 @@ function OrderCard({
             {order.items.map((item) => (
               <li key={item.productId} className="flex items-center gap-3">
                 <span className="relative h-14 w-14 shrink-0 overflow-hidden rounded-2xl bg-gradient-to-br from-[#0d4a34] to-[#1a6b4a]">
-                  <SafeImage src={item.image} alt={item.name} fill sizes="56px" className="object-cover" />
+                  <SafeImage src={item.image} alt="" fill sizes="56px" className="object-cover" />
                 </span>
                 <span className="min-w-0 flex-1">
                   <span className="block truncate text-sm font-semibold text-[#f2f5dc]">{item.name}</span>

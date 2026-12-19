@@ -122,7 +122,7 @@ export default function WishlistPage() {
                 <Link href={`/products/${product._id}`} className="relative block aspect-[4/3] overflow-hidden bg-gradient-to-br from-[#0d4a34] to-[#1a6b4a] [&_img]:transition [&_img]:duration-500 group-hover:[&_img]:scale-105">
                   <SafeImage
                     src={product.image}
-                    alt={product.name}
+                    alt=""
                     fill
                     sizes="(max-width: 640px) 100vw, (max-width: 1280px) 50vw, 33vw"
                     className="object-cover"

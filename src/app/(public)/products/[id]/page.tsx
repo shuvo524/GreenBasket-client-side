@@ -542,7 +542,7 @@ function ProductDetails({ id }: { id: string }) {
                       {review.userImage ? (
                         <SafeImage
                           src={review.userImage}
-                          alt={review.userName}
+                          alt=""
                           width={40}
                           height={40}
                           className="h-11 w-11 rounded-full object-cover ring-2 ring-[#E3B341]"

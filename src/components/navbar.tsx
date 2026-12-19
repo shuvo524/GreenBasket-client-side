@@ -252,7 +252,7 @@ export default function Navbar() {
                   className="flex min-h-11 items-center gap-2 rounded-full border border-gold/35 bg-leaf-950/25 py-1 pr-3 pl-1 backdrop-blur transition duration-300 hover:border-gold hover:bg-leaf-950/40 active:scale-95"
                 >
                   {user.image ? (
-                    <SafeImage src={user.image} alt={user.name} width={36} height={36} className="h-9 w-9 rounded-full object-cover ring-2 ring-gold/60" />
+                    <SafeImage src={user.image} alt="" width={36} height={36} className="h-9 w-9 rounded-full object-cover ring-2 ring-gold/60" />
                   ) : (
                     <span className="flex h-9 w-9 items-center justify-center rounded-full bg-gradient-to-br from-lime-pop to-leaf-600 text-sm font-bold text-[#f2f5dc] ring-2 ring-gold/60">
                       {user.name?.charAt(0).toUpperCase() || "G"}
