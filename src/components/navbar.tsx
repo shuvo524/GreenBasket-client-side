@@ -192,21 +192,39 @@ export default function Navbar() {
 
           <div className="flex shrink-0 items-center gap-1.5">
             {user?.role === "customer" && (
-              <>
-                <Link
-                  href="/dashboard/customer/wishlist"
-                  aria-label="Wishlist"
-                  className={`${iconButtonClass} hover:text-red-300`}
-                >
-                  <Heart className="h-5 w-5" />
-                  <AnimatedBadge count={ids.size} className="bg-red-500 text-white shadow-red-500/40" />
-                </Link>
-                <Link
-                  href="/dashboard/customer/my-cart"
-                  aria-label="My cart"
-                  className={`${iconButtonClass} hover:text-lime-pop`}
-                >
-                  <ShoppingBasket className="h-5 w-5" />
+              <Link
+                href="/dashboard/customer/wishlist"
+                aria-label="Wishlist"
+                className={`${iconButtonClass} hover:text-red-300`}
+              >
+                <Heart className="h-5 w-5" />
+                <AnimatedBadge count={ids.size} className="bg-red-500 text-white shadow-red-500/40" />
+              </Link>
+            )}
+
+            {/* Cart icon is always visible: guests see a 0 count and are sent
+                to login (returning to the cart afterwards); customers get the
+                live dynamic count; admin/manager go to their dashboard. */}
+            <Link
+              href={
+                user?.role === "customer"
+                  ? "/dashboard/customer/my-cart"
+                  : user
+                    ? dashboardPath(user.role)
+                    : "/login?callbackUrl=%2Fdashboard%2Fcustomer%2Fmy-cart"
+              }
+              aria-label={
+                user?.role === "customer"
+                  ? `My cart, ${count} item${count === 1 ? "" : "s"}`
+                  : user
+                    ? "Cart is available on customer accounts"
+                    : "My cart, 0 items — log in to view your cart"
+              }
+              className={`${iconButtonClass} hover:text-lime-pop`}
+            >
+              <ShoppingBasket className="h-5 w-5" />
+              {user?.role === "customer" ? (
+                <>
                   {count > 0 && (
                     <span
                       className="absolute -top-1.5 -right-1.5 h-5 min-w-5 animate-ping rounded-full bg-lime-pop/50"
@@ -217,9 +235,13 @@ export default function Navbar() {
                     count={count}
                     className="bg-gradient-to-r from-lime-pop to-gold-light text-[#f2f5dc] shadow-lime-pop/40"
                   />
-                </Link>
-              </>
-            )}
+                </>
+              ) : (
+                <span className="absolute -top-1.5 -right-1.5 flex h-5 min-w-5 items-center justify-center rounded-full bg-gradient-to-r from-lime-pop to-gold-light px-1 text-[11px] font-extrabold text-[#f2f5dc] shadow-lg shadow-lime-pop/40">
+                  0
+                </span>
+              )}
+            </Link>
 
             {isPending ? (
               <div className="h-11 w-24 animate-pulse rounded-full bg-[#0d4a34]/15" />
