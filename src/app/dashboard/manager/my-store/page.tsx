@@ -1,6 +1,7 @@
 "use client";
 
 import { motion } from "motion/react";
+import { confirmDialog } from "@/components/confirm-dialog";
 
 import { useEffect, useState } from "react";
 import { useForm } from "react-hook-form";
@@ -447,8 +448,8 @@ export default function MyStorePage() {
                         <Button
                           variant="danger" className="!px-3.5 !min-h-11 !py-2"
                           disabled={deleteProduct.isPending}
-                          onClick={() => {
-                            if (window.confirm(`Delete "${product.name}" from your store? This cannot be undone.`)) {
+                          onClick={async () => {
+                            if (await confirmDialog({ title: "Delete product", message: `Delete "${product.name}" from your store? This cannot be undone.`, confirmText: "Yes, delete", danger: true })) {
                               deleteProduct.mutate(product._id);
                             }
                           }}

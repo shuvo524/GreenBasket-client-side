@@ -1,6 +1,7 @@
 "use client";
 
 import { motion } from "motion/react";
+import { confirmDialog } from "@/components/confirm-dialog";
 
 import SafeImage from "@/components/safe-image";
 import Link from "next/link";
@@ -48,9 +49,12 @@ export default function WishlistPage() {
       if (err instanceof ApiError && err.code === "DIFFERENT_STORE") {
         // The move-to-cart endpoint has no replaceStore option, so offer to
         // clear the current cart first and then retry the move.
-        const ok = window.confirm(
-          `${err.message}\n\nClear the current cart and move this item instead?`,
-        );
+        const ok = await confirmDialog({
+          title: "Different store",
+          message: `${err.message}\n\nClear the current cart and move this item instead?`,
+          confirmText: "Clear cart & move",
+          cancelText: "Keep my cart",
+        });
         if (ok) {
           try {
             await apiPost("/api/cart/clear");
