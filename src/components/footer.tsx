@@ -59,7 +59,7 @@ export default function Footer() {
         fresh
       </motion.p>
 
-      <div className="relative mx-auto grid max-w-7xl gap-12 px-4 pt-16 pb-10 sm:px-6 md:grid-cols-2 lg:grid-cols-12">
+      <div className="relative mx-auto grid max-w-7xl gap-10 px-4 pt-12 pb-8 sm:px-6 md:grid-cols-2 lg:grid-cols-12">
         <motion.div {...fadeUp} transition={{ duration: 0.45, ease: "easeOut" }} className="lg:col-span-4">
           <Link href="/" className="inline-block transition duration-300 hover:scale-[1.03]">
             <Logo variant="light" showTagline markClassName="h-12 w-12" />
@@ -201,7 +201,7 @@ export default function Footer() {
       </motion.div>
 
       <div className="relative mt-8 border-t border-gold/35 bg-leaf-950/25">
-        <div className="mx-auto flex max-w-7xl flex-wrap items-center justify-between gap-3 px-4 pt-5 pb-[max(6rem,calc(env(safe-area-inset-bottom)+5rem))] text-xs text-cream/70 sm:px-6 sm:pb-[max(5.5rem,calc(env(safe-area-inset-bottom)+4.5rem))]">
+        <div className="mx-auto flex max-w-7xl flex-wrap items-center justify-between gap-3 px-4 pt-5 pb-[max(5rem,calc(env(safe-area-inset-bottom)+4.25rem))] text-xs text-cream/70 sm:px-6 sm:pb-[max(5rem,calc(env(safe-area-inset-bottom)+4.25rem))]">
           <p>© {new Date().getFullYear()} GreenBasket. Fresh food, fair prices, fast delivery.</p>
           <p className="hidden tracking-[0.18em] uppercase md:block">
             Smart Grocery Marketplace &amp; Delivery System

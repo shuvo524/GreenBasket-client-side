@@ -118,12 +118,12 @@ function ProductCard({ product, index = 0, headingLevel = 3 }: { product: Produc
             <span className="absolute top-5 -left-11 z-10 w-36 -rotate-45 bg-gradient-to-r from-[#9A7B14] via-[#E3B341] to-[#A3E635] py-1.5 text-center text-[11px] font-black tracking-[0.16em] text-[#06231B] uppercase shadow-[0_14px_28px_-12px_rgba(201,162,39,0.95)]">
               -{discountPct}% OFF
             </span>
-            <span className="glass-dark animate-badge-pulse absolute right-4 bottom-4 z-10 inline-flex items-center gap-1 rounded-full px-2.5 py-1 text-[10px] font-black tracking-[0.1em] text-[#D9F99D] uppercase">
+            <span className="glass-dark animate-badge-pulse absolute right-3 bottom-14 z-10 inline-flex sm:right-4 sm:bottom-4 items-center gap-1 rounded-full px-2.5 py-1 text-[10px] font-black tracking-[0.1em] text-[#D9F99D] uppercase">
               <Sparkles className="h-3 w-3 text-[#E3B341]" /> Deal
             </span>
           </>
         )}
-        <span className="glass-dark absolute bottom-4 left-4 z-10 inline-flex items-center gap-1.5 rounded-full px-3 py-1.5 text-xs font-black text-[#FAF6EE]">
+        <span className="glass-dark absolute bottom-3 left-3 z-10 inline-flex items-center gap-1.5 rounded-full px-2.5 sm:bottom-4 sm:left-4 sm:px-3 py-1.5 text-xs font-black text-[#FAF6EE]">
           <Star className="h-3.5 w-3.5 fill-[#E3B341] text-[#E3B341]" />
           {product.ratingAvg ? product.ratingAvg.toFixed(1) : "New"}
           {product.ratingCount ? <span className="font-semibold text-[#D9F99D]">({product.ratingCount})</span> : null}
@@ -155,12 +155,6 @@ function ProductCard({ product, index = 0, headingLevel = 3 }: { product: Produc
             <Eye className="h-4.5 w-4.5" />
           </Link>
         </div>
-        <span
-          aria-hidden
-          className="glass-dark pointer-events-none absolute inset-x-4 bottom-14 z-10 hidden translate-y-[130%] items-center justify-center gap-2 rounded-full py-2.5 text-[11px] font-black tracking-[0.18em] text-[#D9F99D] uppercase transition-transform duration-500 ease-out group-hover:translate-y-0 lg:flex"
-        >
-          <Eye className="h-4 w-4" /> Quick view
-        </span>
       </div>
       <div className="relative flex flex-1 flex-col bg-gradient-to-b from-leaf-50 to-leaf-100 p-5 sm:p-6">
         <span className="pointer-events-none absolute -top-10 -right-10 h-28 w-28 rounded-full bg-[#A3E635]/20 blur-2xl transition duration-700 group-hover:scale-150" />
@@ -172,9 +166,9 @@ function ProductCard({ product, index = 0, headingLevel = 3 }: { product: Produc
             {product.name}
           </Heading>
         </Link>
-        <p className="relative mt-2 flex items-center gap-1.5 truncate text-[11px] font-semibold tracking-[0.08em] text-[#b9d99a] uppercase">
+        <p className="relative mt-2 flex flex-wrap items-center gap-x-1.5 gap-y-0.5 text-[11px] leading-relaxed font-semibold tracking-[0.08em] text-[#b9d99a] uppercase">
           <Store className="h-3.5 w-3.5 shrink-0 text-[#C9A227]" />
-          <span className="truncate">{product.storeName}</span> · {product.unit}
+          <span className="break-words">{product.storeName}</span><span aria-hidden>·</span><span>{product.unit}</span>
         </p>
         <p className="relative mt-2.5 flex items-center gap-2 text-[11px] font-bold tracking-[0.06em] uppercase">
           <span className="relative flex h-2 w-2 shrink-0">

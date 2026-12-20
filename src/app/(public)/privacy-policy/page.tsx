@@ -1,7 +1,7 @@
 import type { Metadata } from "next";
 
 export const metadata: Metadata = {
-  title: "Privacy Policy | GreenBasket",
+  title: "Privacy Policy",
   description:
     "How GreenBasket collects, uses and protects your personal information, including Google sign-in and payments.",
 };

@@ -79,7 +79,7 @@ export default function Logo({
       {showWordmark && (
         <span className="leading-none">
           <span
-            className={`font-display block text-[1.45rem] font-semibold tracking-tight ${
+            className={`font-display block text-[1.12rem] min-[420px]:text-[1.45rem] font-semibold tracking-tight ${
               light ? "text-cream" : "text-[#f2f5dc]"
             }`}
           >
@@ -88,7 +88,7 @@ export default function Logo({
           </span>
           {showTagline && (
             <span
-              className={`mt-1 block text-[9px] font-bold tracking-[0.3em] uppercase ${
+              className={`mt-1 hidden text-[9px] min-[420px]:block font-bold tracking-[0.3em] uppercase ${
                 light ? "text-cream/60" : "text-[#cfe3b8]"
               }`}
             >

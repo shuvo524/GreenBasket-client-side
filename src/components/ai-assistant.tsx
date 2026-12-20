@@ -89,7 +89,7 @@ export default function AiAssistant() {
         aria-label={open ? "AI Assistant — close grocery assistant" : "AI Assistant — open grocery assistant"}
         aria-expanded={open}
         aria-controls="ai-assistant-panel"
-        className="animate-ai-glow fixed right-3 bottom-[max(0.75rem,env(safe-area-inset-bottom))] z-50 flex h-12 w-12 items-center justify-center gap-2 rounded-full bg-gradient-to-r from-[#0e4231] via-[#14503a] to-[#65a30d] bg-[length:180%_auto] text-sm font-bold text-[#fdfaf2] shadow-[0_18px_38px_-14px_rgba(20,80,58,0.6),inset_0_1px_0_rgba(255,255,255,0.25)] ring-1 ring-[#a3e635]/70 transition duration-300 outline-none hover:-translate-y-1 hover:scale-105 hover:bg-right focus-visible:ring-4 focus-visible:ring-[#e3b341]/70 active:scale-95 sm:right-6 sm:bottom-[max(1.5rem,env(safe-area-inset-bottom))] sm:h-auto sm:w-auto sm:px-5 sm:py-3.5"
+        className="animate-ai-glow fixed right-3 bottom-[max(0.75rem,env(safe-area-inset-bottom))] z-50 flex h-11 w-11 items-center justify-center gap-2 rounded-full bg-gradient-to-r from-[#0e4231] via-[#14503a] to-[#65a30d] bg-[length:180%_auto] text-sm font-bold text-[#fdfaf2] shadow-[0_18px_38px_-14px_rgba(20,80,58,0.6),inset_0_1px_0_rgba(255,255,255,0.25)] ring-1 ring-[#a3e635]/70 transition duration-300 outline-none hover:-translate-y-1 hover:scale-105 hover:bg-right focus-visible:ring-4 focus-visible:ring-[#e3b341]/70 active:scale-95 sm:right-6 sm:bottom-[max(1.5rem,env(safe-area-inset-bottom))] sm:h-auto sm:w-auto sm:px-5 sm:py-3.5"
       >
         {!open && (
           <span aria-hidden className="animate-pulse-ring absolute inset-0 -z-10 rounded-full bg-[#a3e635]/40" />

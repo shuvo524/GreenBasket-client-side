@@ -323,14 +323,14 @@ export function StatCard({
     <Card className="group tilt-card relative flex items-start justify-between gap-3 overflow-hidden before:absolute before:inset-x-0 before:top-0 before:h-1 before:bg-gradient-to-r before:from-[#0b3d2e] before:via-[#c9a227] before:to-[#a3e635] hover:-translate-y-1.5 hover:glow-lime">
       <div aria-hidden className="animate-blob pointer-events-none absolute -right-10 -bottom-14 h-32 w-32 bg-[#a3e635]/20 blur-2xl transition duration-500 group-hover:bg-[#e3b341]/30" />
       <div className="relative min-w-0">
-        <p className="text-[11px] font-bold tracking-[0.18em] text-[#f2c230] uppercase">{label}</p>
+        <p className="text-[11px] leading-relaxed font-bold tracking-[0.14em] break-normal text-[#f2c230] uppercase">{label}</p>
         <p className="font-display mt-2 text-[2rem] leading-none font-semibold break-words text-[#f2f5dc] transition duration-300 group-hover:scale-[1.03] group-hover:text-[#a3e635]">
           {value}
         </p>
         {hint && <p className="mt-2 text-xs text-[#b9d99a]">{hint}</p>}
       </div>
       {icon && (
-        <span className="animate-float-y glow-lime relative flex h-12 w-12 shrink-0 items-center justify-center rounded-2xl bg-gradient-to-br from-[#14503a] via-[#1a6b4a] to-[#a3e635] text-[#faf6ee] ring-1 ring-[#e3b341]/60 transition duration-500 group-hover:scale-110 group-hover:rotate-6">
+        <span className="animate-float-y glow-lime relative hidden h-12 w-12 shrink-0 min-[420px]:flex items-center justify-center rounded-2xl bg-gradient-to-br from-[#14503a] via-[#1a6b4a] to-[#a3e635] text-[#faf6ee] ring-1 ring-[#e3b341]/60 transition duration-500 group-hover:scale-110 group-hover:rotate-6">
           {icon}
         </span>
       )}

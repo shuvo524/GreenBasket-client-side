@@ -93,7 +93,7 @@ export default function Navbar() {
   }
 
   const linkClass = (href: string) =>
-    `group/nav relative inline-flex min-h-11 items-center rounded-full px-4 py-2 text-[13px] font-semibold tracking-wide transition duration-300 ${
+    `group/nav relative inline-flex min-h-11 items-center rounded-full px-3 py-2 text-[13px] lg:px-4 font-semibold tracking-wide transition duration-300 ${
       pathname === href
         ? "bg-gradient-to-r from-gold-light to-gold font-bold text-[#07271d] shadow-gold"
         : "text-cream/80 hover:-translate-y-0.5 hover:bg-[#0d4a34]/10 hover:text-gold-light"
@@ -168,7 +168,7 @@ export default function Navbar() {
           aria-hidden
         />
         <div
-          className={`flex items-center justify-between gap-3 px-3 transition-[transform,background-color,border-color,box-shadow,width] duration-500 sm:px-4 ${
+          className={`flex items-center justify-between gap-2 px-2.5 transition-[transform,background-color,border-color,box-shadow,width] duration-500 sm:px-4 ${
             scrolled ? "py-1.5" : "py-2.5"
           }`}
         >
@@ -178,7 +178,7 @@ export default function Navbar() {
               scrolled ? "scale-[0.92]" : "scale-100"
             }`}
           >
-            <Logo variant="light" showTagline />
+            <Logo variant="light" showTagline markClassName="h-9 w-9 min-[420px]:h-11 min-[420px]:w-11" />
           </Link>
 
           {searchForm("mx-2 hidden min-w-0 flex-1 transition-[max-width] duration-500 lg:focus-within:max-w-2xl lg:block lg:max-w-xl", "Site search")}
@@ -194,7 +194,7 @@ export default function Navbar() {
               <Link
                 href="/dashboard/customer/wishlist"
                 aria-label="Wishlist"
-                className={`${iconButtonClass} hover:text-red-300`}
+                className={`${iconButtonClass} hidden hover:text-red-300 min-[420px]:flex`}
               >
                 <Heart className="h-5 w-5" />
                 <AnimatedBadge count={ids.size} className="bg-red-500 text-white shadow-red-500/40" />
@@ -243,13 +243,13 @@ export default function Navbar() {
             </Link>
 
             {isPending ? (
-              <div className="h-11 w-24 animate-pulse rounded-full bg-[#0d4a34]/15" />
+              <div className="h-11 w-11 animate-pulse sm:w-24 rounded-full bg-[#0d4a34]/15" />
             ) : user ? (
               <div className="relative" ref={menuRef}>
                 <button
                   onClick={() => setOpen((v) => !v)}
                   aria-expanded={open}
-                  className="flex min-h-11 items-center gap-2 rounded-full border border-gold/35 bg-leaf-950/25 py-1 pr-3 pl-1 backdrop-blur transition duration-300 hover:border-gold hover:bg-leaf-950/40 active:scale-95"
+                  className="flex min-h-11 items-center gap-2 rounded-full border border-gold/35 bg-leaf-950/25 py-1 pr-1.5 pl-1 sm:pr-3 backdrop-blur transition duration-300 hover:border-gold hover:bg-leaf-950/40 active:scale-95"
                 >
                   {user.image ? (
                     <SafeImage src={user.image} alt="" width={36} height={36} className="h-9 w-9 rounded-full object-cover ring-2 ring-gold/60" />
@@ -258,7 +258,7 @@ export default function Navbar() {
                       {user.name?.charAt(0).toUpperCase() || "G"}
                     </span>
                   )}
-                  <span className="hidden max-w-28 truncate text-sm font-semibold text-cream sm:block">
+                  <span className="hidden max-w-28 truncate text-sm font-semibold text-cream lg:block">
                     {user.name}
                   </span>
                   <ChevronDown className={`h-4 w-4 text-cream/60 transition duration-300 ${open ? "rotate-180" : ""}`} />
@@ -368,6 +368,7 @@ export default function Navbar() {
               ))}
               {user ? (
                 <>
+                  {user.role === "customer" && (<motion.div initial={{ x: -14 }} animate={{ x: 0 }} transition={{ duration: 0.25, delay: 0.09 }}><Link href="/dashboard/customer/wishlist" className="flex min-h-12 items-center gap-3 rounded-2xl px-4 py-3 font-semibold text-cream/85 transition hover:bg-[#0d4a34]/10 hover:text-gold-light active:scale-[0.98]"><Heart className="h-5 w-5 text-gold-light" /> Wishlist{ids.size ? ` (${ids.size})` : ""}</Link></motion.div>)}
                   <motion.div initial={{ x: -14 }} animate={{ x: 0 }} transition={{ duration: 0.25, delay: 0.12 }}>
                   <Link href={dashboardPath(user.role)} className="flex min-h-12 items-center gap-3 rounded-2xl px-4 py-3 font-semibold text-cream/85 transition hover:bg-[#0d4a34]/10 hover:text-gold-light active:scale-[0.98]">
                     <LayoutDashboard className="h-5 w-5 text-gold-light" /> Dashboard

@@ -88,7 +88,7 @@ export default function DashboardShell({
               <div className="min-w-0 flex-1">
                 <p className="text-gradient-gold font-display text-[1.35rem] leading-tight font-semibold tracking-tight break-words">{title}</p>
                 <p className="mt-0.5 text-xs font-semibold break-words text-[#EDE3CB]" title={user.name}>{user.name}</p>
-                <p className="text-xs break-all text-[#EDE3CB]/80" title={user.email}>{user.email}</p>
+                <p className="truncate text-xs text-[#EDE3CB]/80" title={user.email}>{user.email}</p>
               </div>
             </div>
             <span aria-hidden className="mt-6 block h-px bg-gradient-to-r from-[#C6A15B] via-[#E8C87E]/60 to-transparent" />
@@ -108,7 +108,7 @@ export default function DashboardShell({
                   <Link
                     href={item.href}
                     aria-current={active ? "page" : undefined}
-                    className={`btn-shine group relative flex min-h-11 items-center gap-2.5 overflow-hidden rounded-full px-4 py-2.5 text-sm whitespace-nowrap shadow-[inset_0_1px_0_rgba(255,255,255,0.15)] transition duration-300 outline-none hover:-translate-y-0.5 hover:scale-[1.02] focus-visible:ring-4 focus-visible:ring-[#e3b341]/60 active:scale-[0.98] lg:rounded-2xl ${
+                    className={`btn-shine group relative flex min-h-11 items-center gap-2.5 overflow-hidden rounded-full px-3.5 py-2.5 text-sm whitespace-nowrap sm:px-4 shadow-[inset_0_1px_0_rgba(255,255,255,0.15)] transition duration-300 outline-none hover:-translate-y-0.5 hover:scale-[1.02] focus-visible:ring-4 focus-visible:ring-[#e3b341]/60 active:scale-[0.98] lg:rounded-2xl ${
                       active
                         ? "font-bold text-[#04170f]"
                         : "glass-dark font-medium text-[#f5f1d6]/80 hover:text-white hover:ring-1 hover:ring-[#a3e635]/50 lg:hover:translate-x-1.5"
