@@ -160,11 +160,11 @@ export default function Footer() {
               </span>
               GreenBasket Marketplace, Dhaka, Bangladesh
             </li>
-            <li className="flex gap-2.5">
+            <li className="flex min-w-0 gap-2.5">
               <span className="flex h-7 w-7 shrink-0 items-center justify-center rounded-full bg-lime-pop/15">
                 <Mail className="h-3.5 w-3.5 text-lime-pop" />
               </span>
-              <a href="mailto:webdevelopmentlearner27@gmail.com" className="inline-flex min-h-11 items-center break-all transition hover:text-gold-light">
+              <a href="mailto:webdevelopmentlearner27@gmail.com" className="inline-flex min-h-11 min-w-0 items-center text-[13px] break-all transition hover:text-gold-light min-[420px]:whitespace-nowrap">
                 webdevelopmentlearner27@gmail.com
               </a>
             </li>

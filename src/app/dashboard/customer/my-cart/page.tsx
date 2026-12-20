@@ -68,7 +68,8 @@ export default function MyCartPage() {
               <Info className="mt-0.5 h-4.5 w-4.5 shrink-0" />
               <span>
                 Ordering from <strong>{cart?.storeName}</strong>. Adding a product
-                from another store will ask you to clear this cart first.
+                from another store will switch your cart to that store and
+                replace these items.
               </span>
             </p>
 

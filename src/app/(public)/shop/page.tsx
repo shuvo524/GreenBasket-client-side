@@ -205,7 +205,7 @@ function ShopContent() {
     }`;
 
   return (
-    <div className="relative mx-auto max-w-7xl overflow-x-clip px-4 py-8 sm:px-6 lg:py-14">
+    <div className="relative mx-auto max-w-7xl overflow-x-clip px-4 pt-8 pb-[calc(6rem+env(safe-area-inset-bottom))] sm:px-6 sm:pb-14 lg:py-14">
       <motion.div
         initial={{ y: 28, scale: 0.99 }}
         animate={{ y: 0, scale: 1 }}
@@ -294,7 +294,7 @@ function ShopContent() {
           </button>
           </div>
 
-          <div className={`${filtersOpen ? "flex" : "hidden"} flex-wrap items-center gap-3 lg:flex`}>
+          <div className={`${filtersOpen ? "flex" : "hidden"} flex-wrap items-center gap-3 pr-14 sm:pr-0 lg:flex`}>
             <label className="flex min-w-0 flex-1 items-center gap-2 text-sm font-medium text-[#cfe3b8] sm:flex-none">
               <SlidersHorizontal className="h-4 w-4 text-[#f2c230]" />
               <span className="sr-only">Sort products</span>

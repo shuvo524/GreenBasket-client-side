@@ -472,8 +472,17 @@ const SLIDES = [
 
 const SLIDE_MS = 6000;
 
+/** Live catalogue size so the stats never disagree with the shop (27 today). */
+function useProductCount() {
+  const { data } = useQuery({
+    queryKey: ["product-count"],
+    queryFn: () => apiGet<Product[]>("/api/products?limit=50"),
+  });
+  return data?.length ?? 27;
+}
+
 const HERO_STATS = [
-  { value: 24, suffix: "+", label: "Fresh products" },
+  { value: 27, suffix: "+", label: "Fresh products" },
   { value: 8, suffix: "", label: "Grocery categories" },
   { value: 4.9, suffix: "", decimals: 1, label: "Customer rating" },
   { value: 1000, prefix: "৳", suffix: "+", label: "Free delivery over" },
@@ -520,6 +529,7 @@ function WordReveal({
 }
 
 function Hero() {
+  const productCount = useProductCount();
   const router = useRouter();
   const [index, setIndex] = useState(0);
   const [paused, setPaused] = useState(false);
@@ -851,12 +861,12 @@ function Hero() {
           className="mt-12 lg:mt-16"
         >
           <div className="glass-dark grid max-w-3xl grid-cols-2 gap-x-4 gap-y-6 rounded-[1.75rem] px-6 py-5 sm:grid-cols-4">
-            {HERO_STATS.map((s) => (
+            {HERO_STATS.map((s, i) => (
               <div key={s.label}>
                 <CountUp
-                  value={s.value}
+                  value={i === 0 ? productCount : s.value}
                   prefix={s.prefix ?? ""}
-                  suffix={s.suffix}
+                  suffix={i === 0 ? "" : s.suffix}
                   decimals={s.decimals ?? 0}
                   className="font-display text-3xl font-semibold text-gold-light tabular-nums sm:text-4xl"
                 />
@@ -1626,7 +1636,7 @@ function Stores() {
 }
 
 const STATS = [
-  { value: 24, suffix: "+", label: "Fresh products in catalogue" },
+  { value: 27, suffix: "+", label: "Fresh products in catalogue" },
   { value: 8, suffix: "", label: "Grocery categories" },
   { value: 60, prefix: "৳", suffix: "", label: "Flat delivery charge" },
   { value: 1000, prefix: "৳", suffix: "+", label: "Free delivery over" },
@@ -1660,6 +1670,7 @@ const TESTIMONIALS = [
 ];
 
 function StatsAndTestimonials() {
+  const productCount = useProductCount();
   const [carouselRef, carouselProgress, carouselScroll, carouselHandlers] = useCarousel();
   return (
     <section className="mesh-ivory relative overflow-hidden">
@@ -1691,9 +1702,9 @@ function StatsAndTestimonials() {
                 transition={{ duration: 0.4, delay: i * 0.1, ease: "easeOut" }}
               >
                 <CountUp
-                  value={s.value}
+                  value={i === 0 ? productCount : s.value}
                   prefix={s.prefix ?? ""}
-                  suffix={s.suffix}
+                  suffix={i === 0 ? "" : s.suffix}
                   className="font-display text-gradient-gold inline-block text-[2.6rem] font-semibold tabular-nums italic transition duration-300 hover:scale-110 sm:text-6xl"
                 />
                 <span className="mx-auto mt-3 block h-1 w-12 rounded-full bg-gradient-to-r from-lime-pop to-gold" aria-hidden />

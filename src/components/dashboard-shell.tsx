@@ -85,14 +85,15 @@ export default function DashboardShell({
                   <Sprout className="h-6 w-6" />
                 </span>
               )}
-              <div className="min-w-0">
-                <p className="text-gradient-gold truncate font-display text-[1.35rem] leading-tight font-semibold tracking-tight">{title}</p>
-                <p className="mt-0.5 truncate text-xs text-[#EDE3CB]/80">{user.name} · {user.email}</p>
+              <div className="min-w-0 flex-1">
+                <p className="text-gradient-gold font-display text-[1.35rem] leading-tight font-semibold tracking-tight break-words">{title}</p>
+                <p className="mt-0.5 text-xs font-semibold break-words text-[#EDE3CB]" title={user.name}>{user.name}</p>
+                <p className="text-xs break-all text-[#EDE3CB]/80" title={user.email}>{user.email}</p>
               </div>
             </div>
             <span aria-hidden className="mt-6 block h-px bg-gradient-to-r from-[#C6A15B] via-[#E8C87E]/60 to-transparent" />
           </div>
-          <nav className="no-scrollbar relative flex gap-1.5 overflow-x-auto p-3.5 pb-2 lg:flex-col lg:overflow-visible" aria-label="Dashboard">
+          <nav className="relative flex flex-wrap gap-1.5 p-3.5 pb-2 lg:flex-col lg:flex-nowrap" aria-label="Dashboard">
             {nav.map((item, i) => {
               // Exact matching only, so nested routes never double-highlight.
               const active = pathname === item.href;

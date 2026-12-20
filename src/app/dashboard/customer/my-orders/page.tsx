@@ -88,7 +88,9 @@ function OrderCard({
           <p className="flex flex-wrap items-center gap-2">
             <span className="font-display text-xl font-semibold tracking-tight text-[#f2f5dc]">{order.orderNumber}</span>
             <Badge>{order.status}</Badge>
-            <Badge>{order.paymentStatus}</Badge>
+            {order.paymentStatus.toLowerCase() !== order.status.toLowerCase() && (
+              <Badge>{order.paymentStatus}</Badge>
+            )}
             {unpaidStripe && (
               <span className="inline-flex items-center rounded-full bg-[#0d4a34] px-2.5 py-1 text-xs font-bold text-[#f2c230] ring-1 ring-[#E8C87E]/70">
                 Card payment pending

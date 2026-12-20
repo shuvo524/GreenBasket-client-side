@@ -110,7 +110,7 @@ function LoginForm() {
   if (isPending || session?.user) return <LoadingBlock label="Checking your session…" />;
 
   return (
-    <section className="relative isolate overflow-hidden px-3.5 py-8 min-[420px]:px-4 sm:px-6 sm:py-12 lg:py-20">
+    <section className="relative isolate overflow-hidden px-3.5 pt-8 pb-[calc(6rem+env(safe-area-inset-bottom))] min-[420px]:px-4 sm:px-6 sm:py-12 lg:py-20">
       <Image
         src="https://images.unsplash.com/photo-1542838132-92c53300491e?q=70&w=1200&auto=format&fit=crop"
         alt="Fresh groceries at a market stall"
@@ -196,7 +196,7 @@ function LoginForm() {
               </div>
             </Field>
 
-            <div className="flex justify-end">
+            <div className="flex justify-end pr-14 sm:pr-0">
               <button
                 type="button"
                 onClick={() =>

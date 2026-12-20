@@ -8,7 +8,7 @@ export default function PublicLayout({ children }: { children: React.ReactNode }
     <>
       <ScrollProgress />
       <Navbar />
-      <main id="main-content" className="min-w-0 flex-1 bg-[#0d4a34]">
+      <main id="main-content" className="min-w-0 flex-1 bg-[#0d4a34] pb-[calc(5rem+env(safe-area-inset-bottom))] sm:pb-0">
         <PageTransition>{children}</PageTransition>
       </main>
       <Footer />

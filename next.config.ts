@@ -25,6 +25,13 @@ const nextConfig: NextConfig = {
   // to the Express server, so the Better Auth session cookie set on this
   // origin is sent with every same-origin fetch. NEXT_PUBLIC_API_URL is only
   // used here, for the rewrite destination.
+  async redirects() {
+    return [
+      { source: "/cart", destination: "/dashboard/customer/my-cart", permanent: false },
+      { source: "/wishlist", destination: "/dashboard/customer/wishlist", permanent: false },
+      { source: "/checkout", destination: "/dashboard/customer/checkout", permanent: false },
+    ];
+  },
   async rewrites() {
     return [
       {

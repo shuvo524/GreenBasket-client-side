@@ -103,7 +103,7 @@ export default function WishlistPage() {
           }
         />
       ) : (
-        <div className="grid gap-4 sm:grid-cols-2 xl:grid-cols-3">
+        <div className="grid gap-4 pb-[calc(4rem+env(safe-area-inset-bottom))] sm:grid-cols-2 sm:pb-0 xl:grid-cols-3">
           {items.map((product, i) => {
             const price = effectivePrice(product);
             const out = product.stock <= 0;

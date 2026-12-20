@@ -44,7 +44,11 @@ export default function CustomerOverviewPage() {
     queryFn: () => apiGet<CustomerStats>("/api/customer/stats"),
   });
 
-  const firstName = user?.name?.split(" ")[0];
+  const rawFirstName = user?.name?.trim().split(/\s+/)[0];
+  // Demo/seed accounts may carry the brand as their name ("GreenBasket ...");
+  // never greet the shop itself — fall back to the generic heading.
+  const firstName =
+    rawFirstName && rawFirstName.toLowerCase() !== "greenbasket" ? rawFirstName : undefined;
 
   return (
     <motion.div
@@ -122,7 +126,9 @@ export default function CustomerOverviewPage() {
                   <div className="flex flex-col items-end gap-1.5">
                     <p className="font-bold text-[#f2f5dc]">{money(order.total)}</p>
                     <div className="flex gap-1.5">
-                      <Badge>{order.paymentStatus}</Badge>
+                      {order.paymentStatus.toLowerCase() !== order.status.toLowerCase() && (
+                        <Badge>{order.paymentStatus}</Badge>
+                      )}
                       <Badge>{order.status}</Badge>
                     </div>
                   </div>

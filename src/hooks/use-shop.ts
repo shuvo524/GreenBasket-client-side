@@ -39,7 +39,7 @@ export function useWishlist() {
   return { ...query, ids, enabled };
 }
 
-/** Add to cart with single-store conflict confirmation. Returns true on success. */
+/** Add to cart; a different-store product switches (replaces) the cart. Returns true on success. */
 export async function addToCartWithConfirm(
   product: Pick<Product, "_id" | "name">,
   qty = 1,
