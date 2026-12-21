@@ -294,8 +294,8 @@ function ShopContent() {
           </button>
           </div>
 
-          <div className={`${filtersOpen ? "flex" : "hidden"} flex-wrap items-center gap-3 pr-14 sm:pr-0 lg:flex`}>
-            <label className="flex min-w-0 flex-1 items-center gap-2 text-sm font-medium text-[#cfe3b8] sm:flex-none">
+          <div className={`${filtersOpen ? "flex" : "hidden"} flex-wrap items-center gap-3 lg:flex`}>
+            <label className="flex min-w-[190px] flex-1 items-center gap-2 text-sm font-medium text-[#cfe3b8] sm:flex-none">
               <SlidersHorizontal className="h-4 w-4 text-[#f2c230]" />
               <span className="sr-only">Sort products</span>
               <select

@@ -141,7 +141,7 @@ export default function Navbar() {
   );
 
   const iconButtonClass =
-    "btn-shine relative flex h-11 w-11 items-center justify-center overflow-hidden rounded-full border border-gold/35 bg-gradient-to-br from-[#0d4a34]/15 via-lime-pop/10 to-gold/15 text-cream shadow-card backdrop-blur transition duration-300 outline-none hover:-translate-y-0.5 hover:scale-105 hover:border-gold hover:text-gold-light hover:glow-lime focus-visible:ring-4 focus-visible:ring-[#f2c230]/60 active:scale-95";
+    "btn-shine relative flex h-11 w-11 items-center justify-center overflow-visible rounded-full border border-gold/35 bg-gradient-to-br from-[#0d4a34]/15 via-lime-pop/10 to-gold/15 text-cream shadow-card backdrop-blur transition duration-300 outline-none hover:-translate-y-0.5 hover:scale-105 hover:border-gold hover:text-gold-light hover:glow-lime focus-visible:ring-4 focus-visible:ring-[#f2c230]/60 active:scale-95";
 
   return (
     <header
@@ -178,7 +178,7 @@ export default function Navbar() {
               scrolled ? "scale-[0.92]" : "scale-100"
             }`}
           >
-            <Logo variant="light" showTagline markClassName="h-9 w-9 min-[420px]:h-11 min-[420px]:w-11" />
+            <Logo variant="light" showTagline markClassName="h-8 w-8 min-[420px]:h-11 min-[420px]:w-11" />
           </Link>
 
           {searchForm("mx-2 hidden min-w-0 flex-1 transition-[max-width] duration-500 lg:focus-within:max-w-2xl lg:block lg:max-w-xl", "Site search")}
@@ -249,7 +249,7 @@ export default function Navbar() {
                 <button
                   onClick={() => setOpen((v) => !v)}
                   aria-expanded={open}
-                  className="flex min-h-11 items-center gap-2 rounded-full border border-gold/35 bg-leaf-950/25 py-1 pr-1.5 pl-1 sm:pr-3 backdrop-blur transition duration-300 hover:border-gold hover:bg-leaf-950/40 active:scale-95"
+                  className="flex min-h-11 items-center gap-1 rounded-full border border-gold/35 bg-leaf-950/25 py-1 pr-1.5 pl-1 sm:pr-3 backdrop-blur transition duration-300 hover:border-gold hover:bg-leaf-950/40 active:scale-95"
                 >
                   {user.image ? (
                     <SafeImage src={user.image} alt="" width={36} height={36} className="h-9 w-9 rounded-full object-cover ring-2 ring-gold/60" />

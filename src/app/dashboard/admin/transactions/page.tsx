@@ -9,7 +9,7 @@ import { formatDateTime, money } from "@/lib/format";
 import type { Transaction } from "@/lib/types";
 import { Badge, Card, EmptyState, ErrorState, PageHeader, Skeleton } from "@/components/ui";
 
-const TABS = ["All", "Paid", "Unpaid"] as const;
+const TABS = ["All", "Paid", "Unpaid", "Cancelled"] as const;
 type Tab = (typeof TABS)[number];
 
 export default function AdminTransactionsPage() {
@@ -24,7 +24,7 @@ export default function AdminTransactionsPage() {
   });
 
   const transactions = transactionsQuery.data ?? [];
-  const totalShown = transactions.reduce((sum, t) => sum + (t.amount || 0), 0);
+  const totalShown = transactions.filter((t) => t.status === "Paid").reduce((sum, t) => sum + (t.amount || 0), 0);
 
   return (
     <motion.div
@@ -55,7 +55,7 @@ export default function AdminTransactionsPage() {
         ))}
         {!transactionsQuery.isLoading && transactions.length > 0 && (
           <span className="ml-auto text-sm text-[#cfe3b8]">
-            {transactions.length} shown · total {money(totalShown)}
+            {transactions.length} shown · paid total {money(totalShown)}
           </span>
         )}
       </div>

@@ -74,12 +74,12 @@ export default function Logo({
 }) {
   const light = variant === "light";
   return (
-    <span className={`inline-flex items-center gap-2.5 ${className}`}>
+    <span className={`inline-flex items-center gap-1.5 min-[420px]:gap-2.5 ${className}`}>
       <LogoMark className={`${markClassName} shrink-0 drop-shadow-[0_10px_20px_rgba(6,35,27,0.35)]`} />
       {showWordmark && (
         <span className="leading-none">
           <span
-            className={`font-display block text-[1.12rem] min-[420px]:text-[1.45rem] font-semibold tracking-tight ${
+            className={`font-display block text-[0.98rem] min-[420px]:text-[1.45rem] font-semibold tracking-tight ${
               light ? "text-cream" : "text-[#f2f5dc]"
             }`}
           >

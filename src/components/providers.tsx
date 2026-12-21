@@ -18,7 +18,7 @@ export default function Providers({ children }: { children: React.ReactNode }) {
     <QueryClientProvider client={client}>
       <RouteEffects />
       {children}
-      <Toaster richColors={false} theme="dark" position="top-right" closeButton toastOptions={{ style: { background: "#0b3d2e", color: "#f2f5dc", border: "1px solid rgba(227,179,65,0.55)" } }} />
+      <Toaster richColors={false} theme="dark" position="bottom-right" closeButton toastOptions={{ style: { background: "#0b3d2e", color: "#f2f5dc", border: "1px solid rgba(227,179,65,0.55)" } }} />
     </QueryClientProvider>
   );
 }
