@@ -126,9 +126,9 @@ export default function Navbar() {
         <input
           value={query}
           onChange={(e) => setQuery(e.target.value)}
-          placeholder="Search rice, eggs, mangoes, a store…"
+          placeholder="Search groceries…"
           aria-label={label}
-          className="min-h-12 w-full rounded-full border border-gold/30 bg-leaf-950/30 py-2.5 pr-24 pl-11 text-base text-cream sm:text-sm shadow-[inset_0_1px_3px_rgb(0_0_0/0.3)] backdrop-blur outline-none transition duration-300 placeholder:text-cream/50 focus:border-gold/80 focus:bg-leaf-950/45 focus:ring-4 focus:ring-gold/30"
+          className="min-h-12 w-full rounded-full border border-gold/30 bg-leaf-950/30 py-2.5 pr-24 pl-11 text-base text-cream sm:text-sm shadow-[inset_0_1px_3px_rgb(0_0_0/0.3)] outline-none transition duration-300 placeholder:text-cream/50 [text-overflow:ellipsis] focus:border-gold/80 focus:bg-leaf-950/45 focus:ring-4 focus:ring-gold/30"
         />
         <button
           type="submit"
@@ -141,7 +141,7 @@ export default function Navbar() {
   );
 
   const iconButtonClass =
-    "btn-shine relative flex h-11 w-11 items-center justify-center overflow-visible rounded-full border border-gold/35 bg-gradient-to-br from-[#0d4a34]/15 via-lime-pop/10 to-gold/15 text-cream shadow-card backdrop-blur transition duration-300 outline-none hover:-translate-y-0.5 hover:scale-105 hover:border-gold hover:text-gold-light hover:glow-lime focus-visible:ring-4 focus-visible:ring-[#f2c230]/60 active:scale-95";
+    "btn-shine relative flex h-11 w-11 items-center justify-center overflow-visible rounded-full border border-gold/35 bg-gradient-to-br from-[#0d4a34]/15 via-lime-pop/10 to-gold/15 text-cream shadow-card transition duration-300 outline-none hover:-translate-y-0.5 hover:scale-105 hover:border-gold hover:text-gold-light hover:glow-lime focus-visible:ring-4 focus-visible:ring-[#f2c230]/60 active:scale-95";
 
   return (
     <header
@@ -154,7 +154,7 @@ export default function Navbar() {
         initial={{ y: -18 }}
         animate={{ y: 0 }}
         transition={{ duration: 0.5, ease: "easeOut" }}
-        className={`relative mx-auto overflow-visible rounded-[1.9rem] border backdrop-blur-xl transition-[transform,background-color,border-color,box-shadow,width] duration-500 lg:rounded-full ${
+        className={`relative mx-auto overflow-visible rounded-[1.9rem] border transition-[transform,background-color,border-color,box-shadow,width] duration-500 lg:rounded-full ${
           scrolled ? "max-w-6xl" : "max-w-7xl"
         } ${
           scrolled
@@ -201,9 +201,8 @@ export default function Navbar() {
               </Link>
             )}
 
-            {/* Cart icon is always visible: guests see a 0 count and are sent
-                to login (returning to the cart afterwards); customers get the
-                live dynamic count; admin/manager go to their dashboard. */}
+            {/* Cart icon always visible; badge only when count > 0.
+                Guests go to login; admin/manager go to their dashboard. */}
             <Link
               href={
                 user?.role === "customer"
@@ -232,15 +231,10 @@ export default function Navbar() {
                   )}
                   <AnimatedBadge
                     count={count}
-                    showZero
                     className="bg-gradient-to-r from-lime-pop to-gold-light text-[#07271d] shadow-lime-pop/40"
                   />
                 </>
-              ) : (
-                <span className="absolute -top-1.5 -right-1.5 flex h-5 min-w-5 items-center justify-center rounded-full bg-gradient-to-r from-lime-pop to-gold-light px-1 text-[11px] font-extrabold text-[#07271d] shadow-lg shadow-lime-pop/40">
-                  0
-                </span>
-              )}
+              ) : null}
             </Link>
 
             {isPending ? (
@@ -250,7 +244,7 @@ export default function Navbar() {
                 <button type="button"
                   onClick={() => setOpen((v) => !v)}
                   aria-expanded={open}
-                  className="flex min-h-11 items-center gap-1 rounded-full border border-gold/35 bg-leaf-950/25 py-1 pr-1.5 pl-1 sm:pr-3 backdrop-blur transition duration-300 hover:border-gold hover:bg-leaf-950/40 active:scale-95"
+                  className="flex min-h-11 items-center gap-1 rounded-full border border-gold/35 bg-leaf-950/25 py-1 pr-1.5 pl-1 sm:pr-3 transition duration-300 hover:border-gold hover:bg-leaf-950/40 active:scale-95"
                 >
                   {user.image ? (
                     <SafeImage src={user.image} alt={user.name} width={36} height={36} className="h-9 w-9 rounded-full object-cover ring-2 ring-gold/60" />
@@ -271,7 +265,7 @@ export default function Navbar() {
                       animate={{ y: 0, scale: 1 }}
                       exit={{ y: 6, scale: 0.98 }}
                       transition={{ duration: 0.2, ease: "easeOut" }}
-                      className="absolute right-0 mt-3 w-60 origin-top-right overflow-hidden rounded-3xl border border-gold/50 bg-gradient-to-b from-leaf-800/97 to-leaf-900/97 shadow-luxe backdrop-blur-xl"
+                      className="absolute right-0 mt-3 w-60 origin-top-right overflow-hidden rounded-3xl border border-gold/50 bg-gradient-to-b from-leaf-800/97 to-leaf-900/97 shadow-luxe"
                     >
                       <div className="mesh-emerald relative px-4 py-3.5">
                         <span

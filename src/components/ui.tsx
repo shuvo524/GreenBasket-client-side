@@ -82,7 +82,7 @@ export function LinkButton({
 }
 
 export const inputClass =
-  "min-h-12 w-full rounded-2xl border border-[#c9a227]/40 bg-[#0d4a34]/75 px-4 py-3.5 text-base sm:text-sm text-[#f2f5dc] shadow-[inset_0_1px_3px_rgba(11,61,46,0.06)] backdrop-blur outline-none transition duration-300 placeholder:text-[#b9d99a] hover:border-[#a3e635] hover:bg-leaf-50 focus:border-[#c9a227] focus:bg-leaf-50 focus:ring-4 focus:ring-[#a3e635]/30 focus:glow-lime disabled:bg-leaf-100/70";
+  "min-h-12 w-full rounded-2xl border border-[#c9a227]/40 bg-[#0d4a34]/75 px-4 py-3.5 text-base sm:text-sm text-[#f2f5dc] shadow-[inset_0_1px_3px_rgba(11,61,46,0.06)] outline-none transition duration-300 placeholder:text-[#b9d99a] hover:border-[#a3e635] hover:bg-leaf-50 focus:border-[#c9a227] focus:bg-leaf-50 focus:ring-4 focus:ring-[#a3e635]/30 focus:glow-lime disabled:bg-leaf-100/70";
 
 export function Field({
   label,
@@ -114,7 +114,7 @@ export function Card({
 }) {
   return (
     <div
-      className={`card-luxe rounded-[1.75rem] p-5 shadow-card backdrop-blur transition duration-500 hover:-translate-y-0.5 hover:shadow-luxe ${className}`}
+      className={`card-luxe rounded-[1.75rem] p-5 shadow-card transition duration-500 hover:-translate-y-0.5 hover:shadow-luxe ${className}`}
     >
       {children}
     </div>
@@ -142,17 +142,20 @@ export function Skeleton({ className = "" }: { className?: string }) {
 
 export function ProductGridSkeleton({ count = 8 }: { count?: number }) {
   return (
-    <div className="grid grid-cols-2 gap-5 sm:gap-7 md:grid-cols-3 xl:grid-cols-4">
+    <div className="grid grid-cols-2 gap-3.5 sm:gap-5 lg:grid-cols-3 xl:grid-cols-4" aria-hidden>
       {Array.from({ length: count }).map((_, i) => (
         <div
           key={i}
           className="card-luxe tilt-card rounded-[1.75rem] p-3 shadow-card hover:-translate-y-1.5 hover:glow-lime"
           style={{ transitionDelay: `${i * 40}ms` }}
         >
-          <Skeleton className="aspect-[4/5] w-full rounded-[1.35rem]" />
-          <Skeleton className="mt-3 h-4 w-3/4" />
-          <Skeleton className="mt-2 h-4 w-1/2" />
-          <Skeleton className="mt-3 h-9 w-full rounded-full" />
+          <Skeleton className="aspect-[4/3] w-full rounded-[1.35rem]" />
+          <Skeleton className="mt-4 h-3 w-1/3" />
+          <Skeleton className="mt-2 h-10 w-4/5" />
+          <Skeleton className="mt-2 h-3 w-2/3" />
+          <Skeleton className="mt-2 h-3 w-1/2" />
+          <Skeleton className="mt-4 h-7 w-1/2" />
+          <Skeleton className="mt-3 h-11 w-full rounded-full" />
         </div>
       ))}
     </div>
@@ -382,7 +385,7 @@ export function Modal({
   if (!open) return null;
   return (
     <div
-      className="fixed inset-0 z-50 flex items-end justify-center overflow-y-auto overscroll-contain bg-[#0a3527]/60 p-3 pb-[max(0.75rem,env(safe-area-inset-bottom))] backdrop-blur-md sm:items-center"
+      className="fixed inset-0 z-50 flex items-end justify-center overflow-y-auto overscroll-contain bg-[#0a3527]/60 p-3 pb-[max(0.75rem,env(safe-area-inset-bottom))] sm:items-center"
       onMouseDown={(e) => {
         if (e.target === e.currentTarget) onClose();
       }}

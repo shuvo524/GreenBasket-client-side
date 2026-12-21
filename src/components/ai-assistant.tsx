@@ -114,7 +114,7 @@ export default function AiAssistant() {
           exit={{ y: 20, scale: 0.96, opacity: 0 }}
           transition={{ type: "spring", stiffness: 320, damping: 28 }}
           style={{ transformOrigin: "bottom right" }}
-          className="glass-light fixed right-3 bottom-[calc(max(0.75rem,env(safe-area-inset-bottom))+3.5rem)] z-50 flex h-[min(580px,calc(100dvh-8rem))] w-[min(410px,calc(100vw-2rem))] flex-col overflow-hidden rounded-[2rem] shadow-luxe sm:right-6 sm:bottom-[calc(max(1.25rem,env(safe-area-inset-bottom))+3.75rem)]"
+          className="glass-light fixed right-3 bottom-[calc(max(0.75rem,env(safe-area-inset-bottom))+3.5rem)] z-50 flex h-[min(560px,calc(100dvh-7.5rem))] w-[min(400px,calc(100vw-1.5rem))] flex-col overflow-hidden rounded-[1.75rem] shadow-luxe sm:right-5 sm:bottom-[calc(max(1.25rem,env(safe-area-inset-bottom))+3.75rem)]"
         >
           <div className="mesh-emerald relative flex items-center gap-3 overflow-hidden px-5 py-5 text-[#faf6ee]">
             <div aria-hidden className="animate-blob pointer-events-none absolute -top-14 right-6 h-32 w-32 bg-[#a3e635]/30 blur-2xl" />
@@ -138,6 +138,14 @@ export default function AiAssistant() {
               className="glass-dark relative flex h-11 w-11 shrink-0 items-center justify-center rounded-full text-[#faf6ee] transition duration-300 hover:scale-110 hover:rotate-6 active:scale-90 disabled:cursor-not-allowed disabled:opacity-40"
             >
               <Trash2 className="h-4.5 w-4.5" />
+            </button>
+            <button
+              type="button"
+              onClick={() => setOpen(false)}
+              aria-label="Close AI assistant"
+              className="glass-dark relative flex h-11 w-11 shrink-0 items-center justify-center rounded-full text-[#faf6ee] transition duration-300 hover:scale-110 active:scale-90"
+            >
+              <X className="h-5 w-5" />
             </button>
           </div>
 
@@ -201,7 +209,7 @@ export default function AiAssistant() {
               onChange={(e) => setInput(e.target.value)}
               placeholder="Ask about groceries…"
               aria-label="Ask the AI grocery assistant"
-              className="min-h-11 min-w-0 flex-1 rounded-full border border-[#c9a227]/40 bg-[#0d4a34]/85 px-4 py-2.5 text-base outline-none backdrop-blur transition duration-300 focus:border-[#a3e635] focus:ring-4 focus:ring-[#a3e635]/30 sm:text-sm"
+              className="min-h-11 min-w-0 flex-1 rounded-full border border-[#c9a227]/40 bg-[#0d4a34]/85 px-4 py-2.5 text-base outline-none transition duration-300 focus:border-[#a3e635] focus:ring-4 focus:ring-[#a3e635]/30 sm:text-sm"
             />
             <button
               type="submit"

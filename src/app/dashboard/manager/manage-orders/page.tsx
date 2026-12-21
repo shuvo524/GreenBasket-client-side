@@ -10,6 +10,17 @@ import { formatDateTime, money } from "@/lib/format";
 import { ORDER_STATUSES, type Order, type OrderStatus } from "@/lib/types";
 import { Badge, Card, EmptyState, ErrorState, PageHeader, Skeleton } from "@/components/ui";
 
+/** Forward-only flow; Cancelled is reachable until dispatch. */
+const NEXT_STATUSES: Record<OrderStatus, OrderStatus[]> = {
+  Pending: ["Confirmed", "Cancelled"],
+  Confirmed: ["Processing", "Cancelled"],
+  Processing: ["Ready for Delivery", "Cancelled"],
+  "Ready for Delivery": ["Out for Delivery", "Cancelled"],
+  "Out for Delivery": ["Delivered"],
+  Delivered: [],
+  Cancelled: [],
+};
+
 export default function ManageOrdersPage() {
   const qc = useQueryClient();
   const [filter, setFilter] = useState<string>("All");
@@ -152,17 +163,23 @@ export default function ManageOrdersPage() {
                       disabled={closed || updateStatus.isPending}
                       onChange={(e) => {
                         const status = e.target.value as OrderStatus;
+                        if (status === order.status) return;
                         updateStatus.mutate({ id: order._id, status });
                       }}
-                      className="min-h-12 w-full rounded-xl border border-[#c9a227]/40 bg-[#0d4a34]/85 backdrop-blur px-4 py-3 text-sm outline-none transition focus:border-[#a3e635] focus:ring-4 focus:ring-[#a3e635]/30 disabled:bg-[#0d4a34] disabled:text-[#b9d99a]"
+                      className="min-h-12 w-full rounded-xl border border-[#c9a227]/40 bg-[#0d4a34]/85 px-4 py-3 text-sm outline-none transition focus:border-[#a3e635] focus:ring-4 focus:ring-[#a3e635]/30 disabled:bg-[#0d4a34] disabled:text-[#b9d99a]"
                     >
-                      {ORDER_STATUSES.map((status) => (
-                        <option key={status} value={status}>{status}</option>
+                      <option value={order.status}>{order.status} (current)</option>
+                      {NEXT_STATUSES[order.status].map((status) => (
+                        <option key={status} value={status}>Move to {status}</option>
                       ))}
                     </select>
-                    {closed && (
+                    {closed ? (
                       <p className="mt-1.5 text-xs text-[#b9d99a]">
                         {order.status} orders can no longer be changed.
+                      </p>
+                    ) : (
+                      <p className="mt-1.5 text-xs text-[#b9d99a]">
+                        Next: {NEXT_STATUSES[order.status].join(" or ")}
                       </p>
                     )}
                   </div>

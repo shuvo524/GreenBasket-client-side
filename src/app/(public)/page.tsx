@@ -288,7 +288,7 @@ function CarouselArrows({
 }) {
   const btn = dark
     ? "glass-dark text-cream hover:border-gold/70 hover:text-gold-light"
-    : "border border-gold/60 bg-[#0d4a34]/85 text-[#f2f5dc] shadow-sm backdrop-blur hover:border-gold hover:bg-gold hover:text-[#07271d]";
+    : "border border-gold/60 bg-[#0d4a34]/85 text-[#f2f5dc] shadow-sm hover:border-gold hover:bg-gold hover:text-[#07271d]";
   return (
     <div className="flex items-center gap-2.5">
       <button
@@ -471,7 +471,7 @@ const SLIDES = [
     description:
       "Vegetables, fruits, dairy and daily essentials picked from trusted local stores — ordered in minutes, delivered the same day.",
     image:
-      "https://images.unsplash.com/photo-1542838132-92c53300491e?q=70&w=1400&auto=format&fit=crop",
+      "https://images.unsplash.com/photo-1542838132-92c53300491e?q=60&w=1080&auto=format&fit=crop",
     alt: "Fresh vegetables arranged at a grocery market",
   },
   {
@@ -482,7 +482,7 @@ const SLIDES = [
     description:
       "Weekly special offers, clear prices on every item and free delivery on orders of ৳1,000 or more. No hidden charges, ever.",
     image:
-      "https://images.unsplash.com/photo-1540420773420-3366772f4999?q=70&w=1400&auto=format&fit=crop",
+      "https://images.unsplash.com/photo-1540420773420-3366772f4999?q=60&w=1080&auto=format&fit=crop",
     alt: "A colourful bowl of fresh salad and vegetables",
   },
   {
@@ -493,7 +493,7 @@ const SLIDES = [
     description:
       "GreenBasket brings your nearby grocery stores online, so the shop you trust is now just a few taps away.",
     image:
-      "https://images.unsplash.com/photo-1488459716781-31db52582fe9?q=70&w=1400&auto=format&fit=crop",
+      "https://images.unsplash.com/photo-1488459716781-31db52582fe9?q=60&w=1080&auto=format&fit=crop",
     alt: "Crates of fresh produce at a local market stall",
   },
 ];
@@ -776,7 +776,7 @@ function Hero() {
                 <Search className="pointer-events-none absolute top-1/2 left-4 h-5 w-5 -translate-y-1/2 text-gold-deep" />
                 <input
                   name="q"
-                  placeholder="Search fresh vegetables, rice, eggs, fish…"
+                  placeholder="Search groceries…"
                   aria-label="Search groceries"
                   className="min-h-12 w-full rounded-full bg-transparent py-3 pr-28 pl-12 text-sm text-[#f2f5dc] outline-none placeholder:text-[#f2f5dc]/60 sm:pr-32"
                 />
@@ -794,7 +794,7 @@ function Hero() {
                 <Link
                   key={term}
                   href={`/shop?search=${encodeURIComponent(term)}`}
-                  className="inline-flex min-h-11 items-center rounded-full border border-[#c9a227]/25 bg-[#0d4a34]/5 px-3.5 py-1 font-medium text-cream/85 backdrop-blur transition duration-300 hover:-translate-y-0.5 hover:scale-105 hover:border-gold/70 hover:bg-gold/20 hover:text-gold-light active:scale-95"
+                  className="inline-flex min-h-11 items-center rounded-full border border-[#c9a227]/25 bg-[#0d4a34]/5 px-3.5 py-1 font-medium text-cream/85 transition duration-300 hover:-translate-y-0.5 hover:scale-105 hover:border-gold/70 hover:bg-gold/20 hover:text-gold-light active:scale-95"
                 >
                   {term}
                 </Link>
@@ -961,7 +961,7 @@ function Hero() {
               className="group ml-auto hidden min-h-11 items-center gap-2.5 text-[11px] font-bold tracking-[0.24em] text-cream/70 uppercase transition hover:text-gold-light sm:inline-flex"
             >
               Scroll to explore
-              <span className="animate-bounce-soft flex h-11 w-11 items-center justify-center rounded-full border border-[#c9a227]/30 bg-[#0d4a34]/5 backdrop-blur transition group-hover:scale-110 group-hover:border-gold/70">
+              <span className="animate-bounce-soft flex h-11 w-11 items-center justify-center rounded-full border border-[#c9a227]/30 bg-[#0d4a34]/5 transition group-hover:scale-110 group-hover:border-gold/70">
                 <ChevronDown className="h-4.5 w-4.5" />
               </span>
             </a>
@@ -1134,7 +1134,7 @@ function Categories() {
                   <span className="glass-dark font-display absolute top-4 left-4 rounded-full px-2.5 py-0.5 text-xs font-semibold text-gold-light italic">
                     {String(i + 1).padStart(2, "0")}
                   </span>
-                  <span className="absolute top-4 right-4 flex h-9 w-9 items-center justify-center rounded-full bg-[#0d4a34]/15 text-cream ring-1 ring-[#c9a227]/30 backdrop-blur transition duration-300 group-hover:rotate-45 group-hover:bg-gold group-hover:text-[#07271d]">
+                  <span className="absolute top-4 right-4 flex h-9 w-9 items-center justify-center rounded-full bg-[#0d4a34]/15 text-cream ring-1 ring-[#c9a227]/30 transition duration-300 group-hover:rotate-45 group-hover:bg-gold group-hover:text-[#07271d]">
                     <ArrowUpRight className="h-4 w-4" />
                   </span>
                   <span className="absolute right-5 bottom-4 left-5">
@@ -1196,6 +1196,7 @@ function FeaturedProducts() {
             </Link>
           </div>
         </div>
+        <div className={isPending || data?.length ? "min-h-[1420px] sm:min-h-[1880px] lg:min-h-[1040px] xl:min-h-[700px]" : ""}>
         {isPending ? (
           <ProductGridSkeleton count={8} />
         ) : isError ? (
@@ -1213,6 +1214,7 @@ function FeaturedProducts() {
             ))}
           </div>
         )}
+        </div>
         <div className="mt-10 text-center sm:hidden">
           <LinkButton href="/shop" variant="outline" className="min-h-11 px-7 py-3">
             View All Products <ArrowRight className="h-4 w-4" />
@@ -1342,7 +1344,7 @@ function SpecialOffers() {
         <div className="mt-12 text-center">
           <Link
             href="/shop?offers=true"
-            className="group relative inline-flex min-h-11 items-center gap-2 overflow-hidden rounded-full border border-gold/70 bg-[#0d4a34]/85 px-7 py-3 text-sm font-bold text-[#f2f5dc] shadow-card backdrop-blur transition duration-300 outline-none hover:-translate-y-0.5 hover:scale-[1.04] hover:border-gold hover:bg-gold hover:text-[#07271d] hover:glow-lime focus-visible:ring-4 focus-visible:ring-[#f2c230]/60 active:scale-95"
+            className="group relative inline-flex min-h-11 items-center gap-2 overflow-hidden rounded-full border border-gold/70 bg-[#0d4a34]/85 px-7 py-3 text-sm font-bold text-[#f2f5dc] shadow-card transition duration-300 outline-none hover:-translate-y-0.5 hover:scale-[1.04] hover:border-gold hover:bg-gold hover:text-[#07271d] hover:glow-lime focus-visible:ring-4 focus-visible:ring-[#f2c230]/60 active:scale-95"
           >
             See All Offers
             <ArrowRight className="h-4 w-4 transition duration-300 group-hover:translate-x-1" />

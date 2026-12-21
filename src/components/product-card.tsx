@@ -121,18 +121,18 @@ function ProductCard({ product, index = 0, headingLevel = 3, lite = false }: { p
             <span className="absolute top-5 -left-11 z-10 w-36 -rotate-45 bg-gradient-to-r from-[#9A7B14] via-[#E3B341] to-[#A3E635] py-1.5 text-center text-[11px] font-black tracking-[0.16em] text-[#06231B] uppercase shadow-[0_14px_28px_-12px_rgba(201,162,39,0.95)]">
               -{discountPct}% OFF
             </span>
-            <span className="glass-dark absolute right-3 bottom-3 z-10 inline-flex sm:right-4 sm:bottom-4 items-center gap-1 rounded-full px-2.5 py-1 text-[10px] font-black tracking-[0.1em] text-[#D9F99D] uppercase">
+            <span className="glass-dark absolute right-3 bottom-12 z-10 inline-flex items-center gap-1 rounded-full px-2.5 py-1 text-[10px] font-black tracking-[0.1em] text-[#D9F99D] uppercase sm:right-4 sm:bottom-14">
               <Sparkles className="h-3 w-3 text-[#E3B341]" /> Deal
             </span>
           </>
         )}
-        <span className="glass-dark absolute bottom-3 left-3 z-10 inline-flex items-center gap-1.5 rounded-full px-2.5 sm:bottom-4 sm:left-4 sm:px-3 py-1.5 text-xs font-black text-[#FAF6EE]">
+        <span className="glass-dark absolute bottom-3 left-3 z-10 inline-flex max-w-[calc(100%-1.5rem)] items-center gap-1.5 rounded-full px-2.5 py-1.5 text-xs font-black whitespace-nowrap text-[#FAF6EE] sm:bottom-4 sm:left-4 sm:px-3">
           <Star className="h-3.5 w-3.5 fill-[#E3B341] text-[#E3B341]" />
           {product.ratingAvg ? product.ratingAvg.toFixed(1) : "New"}
           {product.ratingCount ? <span className="font-semibold text-[#D9F99D]">({product.ratingCount})</span> : null}
         </span>
         {out && (
-          <span className="absolute inset-0 z-10 flex items-center justify-center bg-[#04170F]/65 font-display text-lg tracking-[0.2em] text-[#FAF6EE] uppercase italic backdrop-blur-[2px]">
+          <span className="absolute inset-0 z-10 flex items-center justify-center bg-[#04170F]/65 font-display text-lg tracking-[0.2em] text-[#FAF6EE] uppercase italic">
             Out of stock
           </span>
         )}

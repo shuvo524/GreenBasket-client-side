@@ -98,7 +98,7 @@ export default function Footer() {
             ].map((chip) => (
               <span
                 key={chip.label}
-                className="inline-flex items-center gap-1.5 rounded-full border border-gold/40 bg-leaf-950/30 px-3 py-1.5 text-[11px] font-bold tracking-wide text-cream/90 uppercase backdrop-blur transition duration-300 hover:-translate-y-0.5 hover:border-gold hover:bg-gold/15 hover:text-gold-light"
+                className="inline-flex items-center gap-1.5 rounded-full border border-gold/40 bg-leaf-950/30 px-3 py-1.5 text-[11px] font-bold tracking-wide text-cream/90 uppercase transition duration-300 hover:-translate-y-0.5 hover:border-gold hover:bg-gold/15 hover:text-gold-light"
               >
                 <chip.icon className="h-3.5 w-3.5 text-gold-light" />
                 {chip.label}
@@ -209,7 +209,7 @@ export default function Footer() {
           <button type="button"
             onClick={() => window.scrollTo({ top: 0, behavior: "smooth" })}
             aria-label="Back to top"
-            className="btn-shine group relative inline-flex min-h-11 items-center gap-2 overflow-hidden rounded-full border border-gold/45 bg-gradient-to-r from-leaf-950/35 to-gold/15 py-1.5 pr-4 pl-1.5 font-bold tracking-wide text-cream/85 uppercase shadow-card backdrop-blur transition duration-300 outline-none hover:-translate-y-0.5 hover:scale-[1.03] hover:border-gold hover:text-gold-light hover:glow-lime focus-visible:ring-4 focus-visible:ring-[#f2c230]/60 active:scale-95"
+            className="btn-shine group relative inline-flex min-h-11 items-center gap-2 overflow-hidden rounded-full border border-gold/45 bg-gradient-to-r from-leaf-950/35 to-gold/15 py-1.5 pr-4 pl-1.5 font-bold tracking-wide text-cream/85 uppercase shadow-card transition duration-300 outline-none hover:-translate-y-0.5 hover:scale-[1.03] hover:border-gold hover:text-gold-light hover:glow-lime focus-visible:ring-4 focus-visible:ring-[#f2c230]/60 active:scale-95"
           >
             <span className="animate-bounce-soft flex h-7 w-7 items-center justify-center rounded-full bg-gradient-to-br from-gold-light to-gold text-[#07271d] shadow-gold">
               <ArrowUp className="h-4 w-4" />

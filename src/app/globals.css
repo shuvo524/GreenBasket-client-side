@@ -43,9 +43,9 @@
   --color-lime-soft: #d9f99d;
   --color-emerald-glow: #10b981;
 
-  --shadow-luxe: 0 16px 34px -20px rgb(7 48 35 / 0.38);
-  --shadow-card: 0 10px 24px -16px rgb(7 48 35 / 0.32);
-  --shadow-gold: 0 10px 24px -14px rgb(224 170 18 / 0.6);
+  --shadow-luxe: 0 10px 22px -16px rgb(7 48 35 / 0.38);
+  --shadow-card: 0 6px 14px -10px rgb(7 48 35 / 0.32);
+  --shadow-gold: 0 6px 14px -10px rgb(224 170 18 / 0.55);
 
   --animate-marquee: marquee 34s linear infinite;
   --animate-spin-slow: rotate-360 18s linear infinite;
@@ -202,11 +202,11 @@
   box-shadow: var(--shadow-card);
 }
 
-@utility glass-dark { background: rgb(7 48 35 / 0.88); border: 1px solid rgb(255 255 255 / 0.28); box-shadow: 0 24px 60px -24px rgb(5 36 25 / 0.55), inset 0 1px 0 rgb(242 194 48 / 0.25); }
-@utility glass-light { background: rgb(10 61 44 / 0.94); border: 1px solid rgb(224 170 18 / 0.45); box-shadow: 0 24px 55px -28px rgb(5 36 25 / 0.65), inset 0 1px 0 rgb(242 194 48 / 0.25); }
+@utility glass-dark { background: rgb(7 48 35 / 0.92); border: 1px solid rgb(255 255 255 / 0.28); box-shadow: 0 8px 20px -14px rgb(5 36 25 / 0.55), inset 0 1px 0 rgb(242 194 48 / 0.25); }
+@utility glass-light { background: rgb(10 61 44 / 0.96); border: 1px solid rgb(224 170 18 / 0.45); box-shadow: 0 8px 20px -14px rgb(5 36 25 / 0.6), inset 0 1px 0 rgb(242 194 48 / 0.25); }
 @utility text-gradient-gold { background: linear-gradient(100deg,#f7d154,#e0aa12 35%,#84cc16 70%,#f2c230); background-size: 200% auto; -webkit-background-clip: text; background-clip: text; color: transparent; }
 @utility gradient-border { position: relative; background: linear-gradient(160deg,#14503a,#0d4a34) padding-box, linear-gradient(135deg,#a3e635,#e0aa12,#0d4a34) border-box; border: 1.5px solid transparent; }
-@utility glow-lime { box-shadow: 0 20px 50px -18px rgb(163 230 53 / 0.5), 0 12px 34px -16px rgb(13 74 52 / 0.45); }
+@utility glow-lime { box-shadow: 0 10px 24px -14px rgb(163 230 53 / 0.45), 0 6px 16px -10px rgb(13 74 52 / 0.4); }
 @utility tilt-card { transition: transform .45s cubic-bezier(.2,.8,.2,1), box-shadow .45s; transform-style: preserve-3d; }
 @utility no-scrollbar { scrollbar-width: none; &::-webkit-scrollbar { display: none; } }
 
@@ -508,4 +508,20 @@ section[id], [id="main-content"] { scroll-margin-top: 8.5rem; }
 [data-dragging="true"] *, [data-dragging="true"] *::before, [data-dragging="true"] *::after {
   animation-play-state: paused !important;
   transition: none !important;
+}
+
+/* ---- Perf round 3: home scroll smoothness ---- */
+/* Infinite decorative motion is the main scroll-jank source on phones:
+   float/bounce/spin/marquee/ping only run on large screens. */
+@media (max-width: 1023.98px) {
+  .animate-marquee, .animate-ping { animation: none !important; }
+  .animate-float-y, .animate-float-slow, .animate-bounce-soft, .animate-spin-slow { animation: none !important; }
+}
+/* Cheaper shadows while scrolling on small screens (look kept, blur radius cut). */
+@media (max-width: 767.98px) {
+  .shadow-luxe, .shadow-card, .shadow-gold, .glow-lime, .glass-dark, .glass-light, .card-luxe {
+    box-shadow: 0 6px 14px -10px rgb(5 36 25 / 0.5) !important;
+  }
+  .blur-3xl { filter: blur(10px) !important; }
+  .blur-2xl { filter: blur(8px) !important; }
 }

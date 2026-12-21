@@ -326,12 +326,12 @@ function ProductDetails({ id }: { id: string }) {
               <Sparkles className="h-3.5 w-3.5 text-[#E3B341]" /> {product.category}
             </span>
             {outOfStock && (
-              <span className="absolute inset-0 z-10 flex items-center justify-center bg-[#04170F]/65 font-display text-2xl tracking-[0.18em] text-[#FAF6EE] uppercase italic backdrop-blur-[2px]">
+              <span className="absolute inset-0 z-10 flex items-center justify-center bg-[#04170F]/65 font-display text-2xl tracking-[0.18em] text-[#FAF6EE] uppercase italic">
                 Out of stock
               </span>
             )}
           </div>
-          <div className="relative mt-4 flex gap-3" role="group" aria-label="Product photo views">
+          <div className="relative mt-4 flex flex-wrap gap-3" role="group" aria-label="Product photo views">
             {["Full view", "Close-up", "Detail"].map((label, i) => (
               <button
                 key={label}
@@ -339,7 +339,7 @@ function ProductDetails({ id }: { id: string }) {
                 onClick={() => setGalleryView(i)}
                 aria-pressed={galleryView === i}
                 aria-label={label}
-                className={`relative h-16 min-h-11 min-w-0 flex-1 overflow-hidden rounded-2xl transition duration-300 hover:-translate-y-1 hover:glow-lime active:scale-95 sm:h-20 ${
+                className={`relative h-16 min-h-11 min-w-[92px] flex-1 basis-[calc(33.333%-0.5rem)] overflow-hidden rounded-2xl transition duration-300 hover:-translate-y-1 active:scale-95 sm:h-20 ${
                   galleryView === i ? "glow-lime ring-3 ring-[#A3E635]" : "opacity-80 ring-1 ring-[#C9A227]/50 hover:opacity-100"
                 }`}
               >
@@ -350,7 +350,7 @@ function ProductDetails({ id }: { id: string }) {
                   sizes="160px"
                   className={`object-cover ${i === 1 ? "scale-150 object-[50%_30%]" : i === 2 ? "scale-125 object-[50%_75%]" : ""}`}
                 />
-                <span className="absolute inset-x-0 bottom-0 bg-[#04170F]/70 py-1 text-[10px] font-black tracking-[0.12em] text-[#FAF6EE] uppercase backdrop-blur-sm">
+                <span className="absolute inset-x-0 bottom-0 truncate bg-[#04170F]/70 px-1 py-1 text-center text-[10px] font-black tracking-[0.12em] text-[#FAF6EE] uppercase">
                   {label}
                 </span>
               </button>
@@ -425,7 +425,7 @@ function ProductDetails({ id }: { id: string }) {
           </p>
 
           {/* Store info */}
-          <div className="mt-7 rounded-[1.5rem] border border-[#C9A227]/40 bg-gradient-to-br from-[#0d4a34]/90 via-leaf-50/95 to-[#1a6b4a]/90 p-5 shadow-inner backdrop-blur-md">
+          <div className="mt-7 rounded-[1.5rem] border border-[#C9A227]/40 bg-gradient-to-br from-[#0d4a34]/90 via-leaf-50/95 to-[#1a6b4a]/90 p-5 shadow-inner">
             <p className="font-display flex items-center gap-2.5 text-lg font-semibold text-[#f2f5dc]">
               <StoreIcon className="h-5 w-5 text-[#C9A227]" /> {product.storeName}
             </p>
@@ -497,8 +497,8 @@ function ProductDetails({ id }: { id: string }) {
               aria-pressed={wishlisted}
               className={`btn-shine relative inline-flex min-h-12 flex-1 items-center justify-center gap-2 overflow-hidden rounded-full border px-6 py-3.5 text-sm font-bold shadow-card outline-none hover:-translate-y-0.5 hover:scale-[1.02] hover:glow-lime focus-visible:ring-4 focus-visible:ring-[#e3b341]/60 active:scale-95 min-[560px]:flex-none tracking-[0.04em] transition duration-300 disabled:opacity-60 ${
                 wishlisted
-                  ? "border-[#FDA4AF]/70 bg-gradient-to-r from-[#0d4a34] to-[#1a6b4a] text-[#fca5a5] backdrop-blur-md"
-                  : "border-[#C9A227]/50 bg-gradient-to-r from-leaf-50 via-[#14503a] to-[#1a6b4a] text-[#cfe3b8] backdrop-blur-md hover:border-[#C9A227] hover:text-[#fca5a5]"
+                  ? "border-[#FDA4AF]/70 bg-gradient-to-r from-[#0d4a34] to-[#1a6b4a] text-[#fca5a5]"
+                  : "border-[#C9A227]/50 bg-gradient-to-r from-leaf-50 via-[#14503a] to-[#1a6b4a] text-[#cfe3b8] hover:border-[#C9A227] hover:text-[#fca5a5]"
               }`}
             >
               <Heart className={`h-4.5 w-4.5 ${wishlisted ? "fill-[#9B2C2C] text-[#fca5a5]" : ""}`} />

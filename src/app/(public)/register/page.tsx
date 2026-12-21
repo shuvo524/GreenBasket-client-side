@@ -181,21 +181,21 @@ function RegisterForm() {
             <Field label="Full name" error={errors.name?.message}>
               <div className="group/field relative">
                 <User className="pointer-events-none absolute top-1/2 left-4 h-4.5 w-4.5 -translate-y-1/2 text-[#f2c230] transition duration-300 group-focus-within/field:scale-110 group-focus-within/field:text-[#65A30D]" />
-                <input {...register("name")} autoComplete="name" placeholder="Your full name" className={`${inputClass} bg-[#0d4a34]/85 min-h-[52px] pl-11 backdrop-blur-md transition hover:-translate-y-px focus:-translate-y-px focus:ring-[#A3E635]/40`} />
+                <input {...register("name")} autoComplete="name" placeholder="Your full name" className={`${inputClass} bg-[#0d4a34]/85 min-h-[52px] pl-11 transition hover:-translate-y-px focus:-translate-y-px focus:ring-[#A3E635]/40`} />
               </div>
             </Field>
 
             <Field label="Email address" error={errors.email?.message}>
               <div className="group/field relative">
                 <Mail className="pointer-events-none absolute top-1/2 left-4 h-4.5 w-4.5 -translate-y-1/2 text-[#f2c230] transition duration-300 group-focus-within/field:scale-110 group-focus-within/field:text-[#65A30D]" />
-                <input {...register("email")} type="email" autoComplete="email" placeholder="name@email.com" className={`${inputClass} bg-[#0d4a34]/85 min-h-[52px] pl-11 backdrop-blur-md transition hover:-translate-y-px focus:-translate-y-px focus:ring-[#A3E635]/40`} />
+                <input {...register("email")} type="email" autoComplete="email" placeholder="name@email.com" className={`${inputClass} bg-[#0d4a34]/85 min-h-[52px] pl-11 transition hover:-translate-y-px focus:-translate-y-px focus:ring-[#A3E635]/40`} />
               </div>
             </Field>
 
             <Field label="Photo URL (optional)" error={errors.image?.message}>
               <div className="group/field relative">
                 <ImageIcon className="pointer-events-none absolute top-1/2 left-4 h-4.5 w-4.5 -translate-y-1/2 text-[#f2c230] transition duration-300 group-focus-within/field:scale-110 group-focus-within/field:text-[#65A30D]" />
-                <input {...register("image")} type="url" placeholder="https://your-photo-link.jpg" className={`${inputClass} bg-[#0d4a34]/85 min-h-[52px] pl-11 backdrop-blur-md transition hover:-translate-y-px focus:-translate-y-px focus:ring-[#A3E635]/40`} />
+                <input {...register("image")} type="url" placeholder="https://your-photo-link.jpg" className={`${inputClass} bg-[#0d4a34]/85 min-h-[52px] pl-11 transition hover:-translate-y-px focus:-translate-y-px focus:ring-[#A3E635]/40`} />
               </div>
             </Field>
 
@@ -208,7 +208,7 @@ function RegisterForm() {
                     type={showPassword ? "text" : "password"}
                     autoComplete="new-password"
                     placeholder="Create a strong password"
-                    className={`${inputClass} bg-[#0d4a34]/85 min-h-[52px] pr-14 pl-11 backdrop-blur-md transition hover:-translate-y-px focus:-translate-y-px focus:ring-[#A3E635]/40`}
+                    className={`${inputClass} bg-[#0d4a34]/85 min-h-[52px] pr-14 pl-11 transition hover:-translate-y-px focus:-translate-y-px focus:ring-[#A3E635]/40`}
                   />
                   <button
                     type="button"
@@ -220,7 +220,7 @@ function RegisterForm() {
                   </button>
                 </div>
               </Field>
-              <ul className="mt-3 grid gap-1.5 rounded-2xl min-[520px]:grid-cols-2 border border-[#C9A227]/40 bg-[#0d4a34]/70 px-4 py-3.5 text-xs font-semibold backdrop-blur-md">
+              <ul className="mt-3 grid gap-1.5 rounded-2xl min-[520px]:grid-cols-2 border border-[#C9A227]/40 bg-[#0d4a34]/70 px-4 py-3.5 text-xs font-semibold">
                 {checks.map((check) => (
                   <li
                     key={check.label}
@@ -247,8 +247,8 @@ function RegisterForm() {
                     key={option.value}
                     className={`flex min-h-11 cursor-pointer items-start gap-3 rounded-[1.35rem] border p-4 transition duration-300 focus-within:ring-4 focus-within:ring-[#A3E635]/40 hover:-translate-y-0.5 hover:glow-lime active:scale-[0.98] ${
                       role === option.value
-                        ? "glow-lime border-[#A3E635] bg-gradient-to-br from-[#0d4a34]/95 to-[#1a6b4a]/95 ring-2 ring-[#E3B341]/70 backdrop-blur-md"
-                        : "border-[#C9A227]/40 bg-[#0d4a34]/70 backdrop-blur-md hover:border-[#C9A227]"
+                        ? "glow-lime border-[#A3E635] bg-gradient-to-br from-[#0d4a34]/95 to-[#1a6b4a]/95 ring-2 ring-[#E3B341]/70"
+                        : "border-[#C9A227]/40 bg-[#0d4a34]/70 hover:border-[#C9A227]"
                     }`}
                   >
                     <input
@@ -308,7 +308,7 @@ function RegisterForm() {
             type="button"
             onClick={onGoogle}
             disabled={googleBusy}
-            className="btn-shine relative flex min-h-[52px] w-full items-center justify-center gap-3 overflow-hidden rounded-full border border-[#C9A227]/60 bg-gradient-to-r from-leaf-50 via-[#14503a] to-[#1a6b4a] px-5 py-3.5 backdrop-blur-md text-sm font-bold tracking-[0.03em] text-[#d9f99d] shadow-[0_14px_30px_-16px_rgba(20,80,58,0.45),inset_0_1px_0_rgba(255,255,255,0.8)] transition duration-300 outline-none hover:-translate-y-0.5 hover:scale-[1.01] hover:border-[#C9A227] hover:glow-lime focus-visible:ring-4 focus-visible:ring-[#E3B341]/60 active:scale-[0.98] disabled:cursor-not-allowed disabled:opacity-60 disabled:hover:translate-y-0 disabled:hover:scale-100"
+            className="btn-shine relative flex min-h-[52px] w-full items-center justify-center gap-3 overflow-hidden rounded-full border border-[#C9A227]/60 bg-gradient-to-r from-leaf-50 via-[#14503a] to-[#1a6b4a] px-5 py-3.5 text-sm font-bold tracking-[0.03em] text-[#d9f99d] shadow-[0_14px_30px_-16px_rgba(20,80,58,0.45),inset_0_1px_0_rgba(255,255,255,0.8)] transition duration-300 outline-none hover:-translate-y-0.5 hover:scale-[1.01] hover:border-[#C9A227] hover:glow-lime focus-visible:ring-4 focus-visible:ring-[#E3B341]/60 active:scale-[0.98] disabled:cursor-not-allowed disabled:opacity-60 disabled:hover:translate-y-0 disabled:hover:scale-100"
           >
             {googleBusy ? <Loader2 className="h-5 w-5 animate-spin" /> : <GoogleIcon />}
             Continue with Google

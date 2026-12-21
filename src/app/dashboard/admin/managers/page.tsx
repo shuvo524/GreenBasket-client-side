@@ -68,7 +68,7 @@ export default function AdminManagersPage() {
           value={search}
           onChange={(e) => setSearch(e.target.value)}
           placeholder="Search by name, email or store…"
-          className="min-h-12 w-full rounded-full border border-[#c9a227]/40 bg-[#0d4a34]/85 backdrop-blur py-3 pr-4 pl-11 transition duration-300 hover:border-[#a3e635] focus:-translate-y-px text-sm outline-none transition focus:border-[#a3e635] focus:ring-4 focus:ring-[#a3e635]/30"
+          className="min-h-12 w-full rounded-full border border-[#c9a227]/40 bg-[#0d4a34]/85 py-3 pr-4 pl-11 transition duration-300 hover:border-[#a3e635] focus:-translate-y-px text-sm outline-none transition focus:border-[#a3e635] focus:ring-4 focus:ring-[#a3e635]/30"
         />
       </div>
 

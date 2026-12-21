@@ -57,6 +57,16 @@ function ShopContent() {
   const [page, setPage] = useState(Math.max(1, Number(searchParams.get("page")) || 1));
   const [filtersOpen, setFiltersOpen] = useState(false);
 
+  // Escape closes the mobile filter panel.
+  useEffect(() => {
+    if (!filtersOpen) return;
+    const onKey = (e: KeyboardEvent) => {
+      if (e.key === "Escape") setFiltersOpen(false);
+    };
+    document.addEventListener("keydown", onKey);
+    return () => document.removeEventListener("keydown", onKey);
+  }, [filtersOpen]);
+
   // URL -> filters: footer/navbar/home links (and back/forward) update the
   // shop even when it is already mounted. Render-adjust pattern, keyed on
   // the raw query string so it runs exactly once per URL change.
@@ -236,7 +246,7 @@ function ShopContent() {
           <Leaf className="h-4 w-4 text-[#A3E635]" /> Local stores · Daily fresh
         </span>
         <div className="relative">
-          <p className="mb-5 inline-flex items-center gap-2 rounded-full bg-[#14503a]/55 px-4 py-1.5 text-[11px] font-black tracking-[0.3em] text-[#E3B341] uppercase ring-1 ring-[#E3B341]/50 backdrop-blur-md">
+          <p className="mb-5 inline-flex items-center gap-2 rounded-full bg-[#14503a]/55 px-4 py-1.5 text-[11px] font-black tracking-[0.3em] text-[#E3B341] uppercase ring-1 ring-[#E3B341]/50">
             <Sparkles className="h-3.5 w-3.5" /> The GreenBasket shop
           </p>
           <h1 className="font-display max-w-3xl text-[2.55rem] break-words sm:text-6xl leading-[1.0] font-medium tracking-tight text-[#FAF6EE] sm:text-6xl lg:text-7xl">
@@ -266,9 +276,9 @@ function ShopContent() {
             <input
               value={searchInput}
               onChange={(e) => setSearchInput(e.target.value)}
-              placeholder="Search rice, eggs, mangoes, a store name…"
+              placeholder="Search products…"
               aria-label="Search products"
-              className={`${inputClass} min-h-[52px] rounded-full bg-[#0d4a34]/85 py-3 pr-14 pl-11 backdrop-blur-md transition hover:-translate-y-px focus:-translate-y-px focus:ring-[#A3E635]/40`}
+              className={`${inputClass} min-h-[52px] rounded-full bg-[#0d4a34]/85 py-3 pr-14 pl-11 transition hover:-translate-y-px focus:-translate-y-px focus:ring-[#A3E635]/40`}
             />
             {searchInput && (
               <button type="button"
@@ -333,7 +343,7 @@ function ShopContent() {
         </div>
 
         {/* Category pills */}
-        <div className={`${filtersOpen ? "flex" : "hidden"} no-scrollbar mt-5 snap-x gap-2.5 overflow-x-auto overscroll-x-contain px-0.5 pt-1 pr-10 pb-2 [mask-image:linear-gradient(to_right,black_88%,transparent_100%)] lg:flex lg:pr-0.5 lg:[mask-image:none]`}>
+        <div className={`${filtersOpen ? "flex" : "hidden"} mt-5 flex-wrap gap-2.5 px-0.5 pt-1 pb-1 lg:flex`} role="group" aria-label="Filter by category">
           <button type="button"
             aria-pressed={category === "All"}
             className={pillClass(category === "All")}
