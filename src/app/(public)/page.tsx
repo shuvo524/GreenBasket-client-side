@@ -195,6 +195,25 @@ function useCarousel() {
   const ref = useRef<HTMLDivElement>(null);
   const [progress, setProgress] = useState(0);
   const drag = useRef({ down: false, startX: 0, startScroll: 0, moved: 0 });
+  // Vertical wheel over the rail must scroll the PAGE, not get trapped by
+  // the horizontal rail (trackpads/mice send small deltaX that made the
+  // rail creep sideways while the page stayed put). Horizontal-dominant
+  // wheel (shift+wheel / trackpad swipe) still scrolls the rail.
+  const wheelCleanup = useRef<(() => void) | null>(null);
+  const setRef = (el: HTMLDivElement | null) => {
+    wheelCleanup.current?.();
+    wheelCleanup.current = null;
+    ref.current = el;
+    if (!el) return;
+    const onWheel = (e: WheelEvent) => {
+      if (Math.abs(e.deltaY) < Math.abs(e.deltaX) || e.deltaY === 0) return;
+      e.preventDefault();
+      const unit = e.deltaMode === 1 ? 16 : e.deltaMode === 2 ? window.innerHeight : 1;
+      window.scrollBy({ top: e.deltaY * unit, behavior: "instant" as ScrollBehavior });
+    };
+    el.addEventListener("wheel", onWheel, { passive: false });
+    wheelCleanup.current = () => el.removeEventListener("wheel", onWheel);
+  };
   const update = () => {
     const el = ref.current;
     if (!el) return;
@@ -241,11 +260,11 @@ function useCarousel() {
       }
     },
   };
-  return [ref, progress, scroll, handlers] as const;
+  return [setRef, progress, scroll, handlers] as const;
 }
 
 const railClass =
-  "flex snap-x snap-proximity items-stretch gap-4 overflow-x-auto scroll-smooth px-1 py-3 -mx-1 cursor-grab active:cursor-grabbing [scrollbar-width:none] [&::-webkit-scrollbar]:hidden [touch-action:pan-x_pan-y] sm:gap-5";
+  "flex snap-x snap-proximity items-stretch gap-4 overflow-x-auto overflow-y-hidden overscroll-x-contain scroll-smooth px-1 py-3 -mx-1 cursor-grab active:cursor-grabbing [scrollbar-width:none] [&::-webkit-scrollbar]:hidden [touch-action:pan-x_pan-y] sm:gap-5";
 
 function CarouselArrows({
   onPrev,
