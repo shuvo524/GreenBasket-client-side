@@ -13,7 +13,7 @@ import { effectivePrice, type Product } from "@/lib/types";
 import { addToCartWithConfirm, useCurrentUser, useWishlist } from "@/hooks/use-shop";
 import SafeImage from "./safe-image";
 
-function ProductCard({ product, index = 0, headingLevel = 3 }: { product: Product; index?: number; headingLevel?: 2 | 3 }) {
+function ProductCard({ product, index = 0, headingLevel = 3, lite = false }: { product: Product; index?: number; headingLevel?: 2 | 3; lite?: boolean }) {
   const Heading = headingLevel === 2 ? "h2" : "h3";
   const router = useRouter();
   const qc = useQueryClient();
@@ -92,26 +92,29 @@ function ProductCard({ product, index = 0, headingLevel = 3 }: { product: Produc
 
   return (
     <motion.article
-      initial={{ y: 26, rotate: index % 2 ? 0.6 : -0.6 }}
-      whileInView={{ y: 0, rotate: 0 }}
-      whileHover={{ y: -6 }}
+      initial={lite ? false : { y: 26, rotate: index % 2 ? 0.6 : -0.6 }}
+      whileInView={lite ? undefined : { y: 0, rotate: 0 }}
+      whileHover={lite ? undefined : { y: -6 }}
       viewport={{ once: true, margin: "-40px" }}
       transition={{ duration: 0.45, delay: (index % 8) * 0.06, ease: [0.2, 0.8, 0.2, 1] }}
-      className="tilt-card card-luxe group flex h-full flex-col overflow-hidden rounded-[1.9rem] shadow-[0_14px_30px_-16px_rgba(20,80,58,0.6),0_0_0_1px_rgba(201,162,39,0.35)] hover:glow-lime"
+      className={lite
+        ? "card-luxe group flex h-full flex-col overflow-hidden rounded-[1.5rem] shadow-[0_6px_16px_-10px_rgba(7,48,35,0.7)] [content-visibility:auto] [contain-intrinsic-size:auto_520px]"
+        : "tilt-card card-luxe group flex h-full flex-col overflow-hidden rounded-[1.9rem] shadow-[0_14px_30px_-16px_rgba(20,80,58,0.6),0_0_0_1px_rgba(201,162,39,0.35)] hover:glow-lime"}
     >
-      <div className="relative aspect-[4/5] overflow-hidden bg-leaf-100">
+      <div className={`relative overflow-hidden bg-leaf-100 ${lite ? "aspect-[4/3]" : "aspect-[4/5]"}`}>
         <Link href={`/products/${product._id}`} className="block h-full">
           <span className="sr-only">{product.name}</span>
           <SafeImage
             src={product.image}
             alt=""
             fill
-            sizes="(max-width: 768px) 50vw, (max-width: 1280px) 33vw, 25vw"
-            className="object-cover transition-transform duration-500 ease-out will-change-transform group-hover:scale-105"
+            sizes={lite ? "(max-width: 640px) 46vw, (max-width: 1024px) 30vw, 290px" : "(max-width: 768px) 50vw, (max-width: 1280px) 33vw, 25vw"}
+            quality={lite ? 50 : 65}
+            className={lite ? "object-cover" : "object-cover transition-transform duration-500 ease-out will-change-transform group-hover:scale-105"}
           />
           <span className="absolute inset-0 bg-gradient-to-t from-[#0a3527]/55 via-transparent to-transparent transition duration-500 group-hover:via-[#14503a]/10" />
-          <span className="pointer-events-none absolute inset-0 -translate-x-[120%] skew-x-[-14deg] bg-gradient-to-r from-transparent via-[#14503a]/40 to-transparent transition-transform duration-700 ease-out group-hover:translate-x-[160%]" />
-          <span className="tilt-glare pointer-events-none absolute inset-0" aria-hidden />
+          {!lite && <span className="pointer-events-none absolute inset-0 -translate-x-[120%] skew-x-[-14deg] bg-gradient-to-r from-transparent via-[#14503a]/40 to-transparent transition-transform duration-700 ease-out group-hover:translate-x-[160%]" />}
+          {!lite && <span className="tilt-glare pointer-events-none absolute inset-0" aria-hidden />}
         </Link>
         {hasDiscount && (
           <>
@@ -157,7 +160,7 @@ function ProductCard({ product, index = 0, headingLevel = 3 }: { product: Produc
         </div>
       </div>
       <div className="relative flex flex-1 flex-col bg-gradient-to-b from-leaf-50 to-leaf-100 p-5 sm:p-6">
-        <span className="pointer-events-none absolute -top-10 -right-10 h-28 w-28 rounded-full bg-[#A3E635]/20 blur-2xl" />
+        {!lite && <span className="pointer-events-none absolute -top-10 -right-10 h-28 w-28 rounded-full bg-[#A3E635]/20 blur-2xl" />}
         <p className="relative flex items-center gap-2 text-[10px] font-black tracking-[0.28em] text-[#f2c230] uppercase after:h-px after:flex-1 after:bg-gradient-to-r after:from-[#C9A227]/70 after:to-transparent">
           {product.category}
         </p>

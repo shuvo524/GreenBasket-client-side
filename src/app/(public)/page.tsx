@@ -1150,7 +1150,9 @@ function Categories() {
 }
 
 function FeaturedProducts() {
-  const [carouselRef, carouselProgress, carouselScroll, carouselHandlers] = useCarousel();
+  // Grid, not a drag rail: the rail + tilt/shine repaint made scrolling
+  // visibly laggy on the user's PC even after removing re-renders.
+  // A static grid scrolls with the page at full speed.
   const { data, isPending, isError, refetch } = useQuery({
     queryKey: ["products", "featured"],
     queryFn: () => apiGet<Product[]>("/api/products?featured=true&limit=8"),
@@ -1178,12 +1180,6 @@ function FeaturedProducts() {
             subtitle="Our store managers' favourite picks this week — fresh, fairly priced and ready to deliver."
           />
           <div className="mb-12 flex items-center gap-3">
-            <CarouselArrows
-              dark
-              label="featured products"
-              onPrev={() => carouselScroll(-1)}
-              onNext={() => carouselScroll(1)}
-            />
             <Link
               href="/shop"
               className="glass-dark group hidden min-h-11 items-center gap-2 rounded-full px-5 py-2.5 text-sm font-bold tracking-wide text-cream uppercase transition duration-300 hover:-translate-y-0.5 hover:scale-[1.03] hover:border-gold hover:bg-gold hover:text-[#07271d] active:scale-95 sm:inline-flex"
@@ -1204,20 +1200,11 @@ function FeaturedProducts() {
             action={<LinkButton href="/shop">Browse the Shop</LinkButton>}
           />
         ) : (
-          <>
-            <div ref={carouselRef} {...carouselHandlers} className={railClass}>
-              {data.map((p, i) => (
-                <Tilt
-                  key={p._id}
-                  delay={(i % 4) * 0.09}
-                  className="group w-[72%] shrink-0 sm:w-[46%] lg:w-[31.8%] xl:w-[23.9%] [&>*]:h-full"
-                >
-                  <ProductCard product={p} />
-                </Tilt>
-              ))}
-            </div>
-            <CarouselProgress dark progressRef={carouselProgress} />
-          </>
+          <div className="grid grid-cols-2 gap-3 sm:gap-5 lg:grid-cols-3 xl:grid-cols-4">
+            {data.map((p) => (
+              <ProductCard key={p._id} product={p} lite />
+            ))}
+          </div>
         )}
         <div className="mt-10 text-center sm:hidden">
           <LinkButton href="/shop" variant="outline" className="min-h-11 px-7 py-3">
