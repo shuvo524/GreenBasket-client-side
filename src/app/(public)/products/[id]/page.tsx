@@ -345,7 +345,7 @@ function ProductDetails({ id }: { id: string }) {
               >
                 <SafeImage
                   src={product.image}
-                  alt=""
+                  alt={product.name}
                   fill
                   sizes="160px"
                   className={`object-cover ${i === 1 ? "scale-150 object-[50%_30%]" : i === 2 ? "scale-125 object-[50%_75%]" : ""}`}
@@ -456,7 +456,7 @@ function ProductDetails({ id }: { id: string }) {
           {/* Quantity + actions */}
           <div className="mt-7 flex flex-wrap items-center gap-3">
             <div className="glass-light inline-flex items-center rounded-full">
-              <button
+              <button type="button"
                 onClick={() => setQty(Math.max(1, effectiveQty - 1))}
                 disabled={effectiveQty <= 1 || outOfStock}
                 aria-label="Decrease quantity"
@@ -467,7 +467,7 @@ function ProductDetails({ id }: { id: string }) {
               <span className="font-display min-w-10 text-center text-xl font-semibold text-[#f2f5dc]" aria-live="polite">
                 {effectiveQty}
               </span>
-              <button
+              <button type="button"
                 onClick={() => setQty(Math.min(product.stock, effectiveQty + 1))}
                 disabled={effectiveQty >= product.stock || outOfStock}
                 aria-label="Increase quantity"
@@ -491,7 +491,7 @@ function ProductDetails({ id }: { id: string }) {
                   : `Add to Cart · ${money(price * effectiveQty)}`}
             </Button>
 
-            <button
+            <button type="button"
               onClick={toggleWishlist}
               disabled={wishlistBusy}
               aria-pressed={wishlisted}
@@ -542,7 +542,7 @@ function ProductDetails({ id }: { id: string }) {
                       {review.userImage ? (
                         <SafeImage
                           src={review.userImage}
-                          alt=""
+                          alt={review.userName}
                           width={40}
                           height={40}
                           className="h-11 w-11 rounded-full object-cover ring-2 ring-[#E3B341]"
@@ -676,7 +676,7 @@ function ProductDetails({ id }: { id: string }) {
           <div className="no-scrollbar -mx-4 flex snap-x snap-mandatory gap-4 overflow-x-auto overscroll-x-contain px-4 pt-2 pb-6 min-[420px]:gap-5 sm:-mx-6 sm:px-6 lg:mx-0 lg:grid lg:grid-cols-4 lg:gap-7 lg:overflow-visible lg:px-0">
             {related.map((p, i) => (
               <motion.div key={p._id} initial={{ y: 24 }} whileInView={{ y: 0 }} viewport={{ once: true, margin: "-30px" }} transition={{ duration: 0.4, delay: (i % 4) * 0.06 }} className="w-[82%] max-w-80 shrink-0 snap-start min-[420px]:w-[68%] sm:w-[46%] lg:w-auto lg:max-w-none">
-                <ProductCard product={p} index={i} />
+                <ProductCard product={p} index={i} lite />
               </motion.div>
             ))}
           </div>

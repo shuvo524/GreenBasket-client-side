@@ -98,7 +98,7 @@ function ProductCard({ product, index = 0, headingLevel = 3, lite = false }: { p
       viewport={{ once: true, margin: "-40px" }}
       transition={{ duration: 0.45, delay: (index % 8) * 0.06, ease: [0.2, 0.8, 0.2, 1] }}
       className={lite
-        ? "card-luxe group flex h-full flex-col overflow-hidden rounded-[1.5rem] shadow-[0_6px_16px_-10px_rgba(7,48,35,0.7)] [content-visibility:auto] [contain-intrinsic-size:auto_520px]"
+        ? "card-luxe group flex h-full flex-col overflow-hidden rounded-[1.5rem] shadow-[0_6px_16px_-10px_rgba(7,48,35,0.7)] [content-visibility:auto] [contain-intrinsic-size:auto_460px] sm:[contain-intrinsic-size:auto_560px]"
         : "tilt-card card-luxe group flex h-full flex-col overflow-hidden rounded-[1.9rem] shadow-[0_14px_30px_-16px_rgba(20,80,58,0.6),0_0_0_1px_rgba(201,162,39,0.35)] hover:glow-lime"}
     >
       <div className={`relative overflow-hidden bg-leaf-100 ${lite ? "aspect-[4/3]" : "aspect-[4/5]"}`}>
@@ -106,7 +106,7 @@ function ProductCard({ product, index = 0, headingLevel = 3, lite = false }: { p
           <span className="sr-only">{product.name}</span>
           <SafeImage
             src={product.image}
-            alt=""
+            alt={product.name}
             fill
             sizes={lite ? "(max-width: 640px) 46vw, (max-width: 1024px) 30vw, 290px" : "(max-width: 768px) 50vw, (max-width: 1280px) 33vw, 25vw"}
             quality={lite ? 50 : 65}
@@ -121,7 +121,7 @@ function ProductCard({ product, index = 0, headingLevel = 3, lite = false }: { p
             <span className="absolute top-5 -left-11 z-10 w-36 -rotate-45 bg-gradient-to-r from-[#9A7B14] via-[#E3B341] to-[#A3E635] py-1.5 text-center text-[11px] font-black tracking-[0.16em] text-[#06231B] uppercase shadow-[0_14px_28px_-12px_rgba(201,162,39,0.95)]">
               -{discountPct}% OFF
             </span>
-            <span className="glass-dark animate-badge-pulse absolute right-3 bottom-14 z-10 inline-flex sm:right-4 sm:bottom-4 items-center gap-1 rounded-full px-2.5 py-1 text-[10px] font-black tracking-[0.1em] text-[#D9F99D] uppercase">
+            <span className="glass-dark absolute right-3 bottom-3 z-10 inline-flex sm:right-4 sm:bottom-4 items-center gap-1 rounded-full px-2.5 py-1 text-[10px] font-black tracking-[0.1em] text-[#D9F99D] uppercase">
               <Sparkles className="h-3 w-3 text-[#E3B341]" /> Deal
             </span>
           </>
@@ -136,8 +136,8 @@ function ProductCard({ product, index = 0, headingLevel = 3, lite = false }: { p
             Out of stock
           </span>
         )}
-        <div className="absolute top-4 right-4 z-20 flex flex-col gap-2 transition-transform duration-500 ease-out lg:translate-y-3 lg:group-hover:translate-y-0 lg:group-focus-within:translate-y-0">
-          <button
+        <div className="absolute top-3 right-3 z-20 sm:top-4 sm:right-4 flex flex-col gap-2 transition-transform duration-500 ease-out lg:translate-y-3 lg:group-hover:translate-y-0 lg:group-focus-within:translate-y-0">
+          <button type="button"
             onClick={toggleWishlist}
             disabled={wishlistBusy}
             aria-label={wishlisted ? "Remove from wishlist" : "Add to wishlist"}
@@ -190,7 +190,7 @@ function ProductCard({ product, index = 0, headingLevel = 3, lite = false }: { p
             )}
             <span className="text-[11px] font-semibold tracking-[0.08em] text-[#b9d99a] uppercase">/ {product.unit}</span>
           </p>
-          <button
+          <button type="button"
             onClick={handleAdd}
             disabled={out || busy}
             aria-live="polite"

@@ -271,7 +271,7 @@ function ShopContent() {
               className={`${inputClass} min-h-[52px] rounded-full bg-[#0d4a34]/85 py-3 pr-14 pl-11 backdrop-blur-md transition hover:-translate-y-px focus:-translate-y-px focus:ring-[#A3E635]/40`}
             />
             {searchInput && (
-              <button
+              <button type="button"
                 onClick={() => setSearchInput("")}
                 aria-label="Clear search"
                 className="absolute top-1/2 right-1.5 flex h-11 w-11 -translate-y-1/2 items-center justify-center rounded-full text-[#b9d99a] transition hover:rotate-90 hover:bg-leaf-100 hover:text-[#f2f5dc] active:scale-90"
@@ -315,7 +315,7 @@ function ShopContent() {
               </select>
             </label>
 
-            <button
+            <button type="button"
               onClick={() => {
                 setOffers((v) => !v);
                 setPage(1);
@@ -333,8 +333,8 @@ function ShopContent() {
         </div>
 
         {/* Category pills */}
-        <div className={`${filtersOpen ? "flex" : "hidden"} no-scrollbar mt-5 snap-x gap-2.5 overflow-x-auto overscroll-x-contain px-0.5 pt-1 pb-2 lg:flex`}>
-          <button
+        <div className={`${filtersOpen ? "flex" : "hidden"} no-scrollbar mt-5 snap-x gap-2.5 overflow-x-auto overscroll-x-contain px-0.5 pt-1 pr-10 pb-2 [mask-image:linear-gradient(to_right,black_88%,transparent_100%)] lg:flex lg:pr-0.5 lg:[mask-image:none]`}>
+          <button type="button"
             aria-pressed={category === "All"}
             className={pillClass(category === "All")}
             onClick={() => {
@@ -347,7 +347,7 @@ function ShopContent() {
           {categoriesQuery.isError ? (
             <span className="inline-flex min-h-11 shrink-0 items-center gap-2 rounded-full border border-[#1e7a52] bg-[#0d4a34] px-4 py-2 text-sm font-medium text-[#fca5a5]">
               Categories could not be loaded.
-              <button onClick={() => categoriesQuery.refetch()} className="inline-flex min-h-11 items-center px-1 font-bold underline underline-offset-2">
+              <button type="button" onClick={() => categoriesQuery.refetch()} className="inline-flex min-h-11 items-center px-1 font-bold underline underline-offset-2">
                 Retry
               </button>
             </span>
@@ -359,7 +359,7 @@ function ShopContent() {
             </>
           ) : (
             (categoriesQuery.data ?? []).map((cat, i) => (
-              <button
+              <button type="button"
                 key={cat._id}
                 aria-pressed={category === cat.name}
                 className={pillClass(category === cat.name, i + 1)}
@@ -407,7 +407,7 @@ function ShopContent() {
           {store && (
             <span className="inline-flex min-h-11 items-center gap-1 rounded-full bg-gradient-to-r from-[#14503A] to-[#1A6B4A] py-1 pr-1 pl-3.5 text-xs font-bold text-[#FDFAF2] shadow-card ring-1 ring-[#C9A227]/50">
               <StoreIcon className="h-3.5 w-3.5" /> One store only
-              <button
+              <button type="button"
                 onClick={() => {
                   setStore("");
                   setPage(1);
@@ -421,7 +421,7 @@ function ShopContent() {
           )}
 
           {hasFilters && (
-            <button
+            <button type="button"
               onClick={clearFilters}
               className="inline-flex min-h-11 items-center gap-1.5 rounded-full px-2 text-sm font-bold text-[#f2f5dc] underline decoration-[#C9A227] decoration-2 underline-offset-4 transition hover:text-[#f2c230]"
             >
@@ -475,9 +475,9 @@ function ShopContent() {
           }`}
         >
           {products.map((p, i) => (
-            <motion.div key={p._id} initial={{ y: 26 }} whileInView={{ y: 0 }} viewport={{ once: true, margin: "-30px" }} transition={{ duration: 0.4, delay: (i % 4) * 0.06 }} className="min-w-0">
-              <ProductCard product={p} index={i} headingLevel={2} />
-            </motion.div>
+            <div key={p._id} className="min-w-0">
+              <ProductCard product={p} index={i} headingLevel={2} lite />
+            </div>
           ))}
         </div>
       )}
@@ -488,7 +488,7 @@ function ShopContent() {
           className="mt-14 flex flex-wrap items-center justify-center gap-2.5"
           aria-label="Product pages"
         >
-          <button
+          <button type="button"
             onClick={() => setPage((p) => Math.max(1, p - 1))}
             disabled={page <= 1}
             className="btn-shine relative inline-flex min-h-11 items-center gap-1 overflow-hidden rounded-full border border-[#C9A227]/50 bg-gradient-to-r from-leaf-50 via-[#14503a] to-[#1a6b4a] px-4 py-2.5 text-sm font-bold shadow-card outline-none active:scale-95 sm:px-5 text-[#d9f99d] transition duration-300 hover:-translate-y-0.5 hover:scale-[1.02] hover:border-[#C9A227] hover:glow-lime focus-visible:ring-4 focus-visible:ring-[#E3B341]/60 disabled:cursor-not-allowed disabled:opacity-40 disabled:hover:translate-y-0 disabled:hover:scale-100"
@@ -496,7 +496,7 @@ function ShopContent() {
             <ChevronLeft className="h-4 w-4" /> Previous
           </button>
           {pageNumbers.map((p) => (
-            <button
+            <button type="button"
               key={p}
               onClick={() => setPage(p)}
               aria-current={p === page ? "page" : undefined}
@@ -509,7 +509,7 @@ function ShopContent() {
               {p}
             </button>
           ))}
-          <button
+          <button type="button"
             onClick={() => setPage((p) => Math.min(totalPages, p + 1))}
             disabled={page >= totalPages}
             className="btn-shine relative inline-flex min-h-11 items-center gap-1 overflow-hidden rounded-full border border-[#C9A227]/50 bg-gradient-to-r from-leaf-50 via-[#14503a] to-[#1a6b4a] px-4 py-2.5 text-sm font-bold shadow-card outline-none active:scale-95 sm:px-5 text-[#d9f99d] transition duration-300 hover:-translate-y-0.5 hover:scale-[1.02] hover:border-[#C9A227] hover:glow-lime focus-visible:ring-4 focus-visible:ring-[#E3B341]/60 disabled:cursor-not-allowed disabled:opacity-40 disabled:hover:translate-y-0 disabled:hover:scale-100"

@@ -111,7 +111,7 @@ export default function AdminManagersPage() {
                       <td className="px-5 py-3">
                         <div className="flex items-center gap-3">
                           {manager.image ? (
-                            <SafeImage src={manager.image} alt="" width={44} height={44} unoptimized
+                            <SafeImage src={manager.image} alt={manager.name} width={44} height={44} unoptimized
                               className="h-11 w-11 shrink-0 rounded-full object-cover" />
                           ) : (
                             <span className="flex h-11 w-11 shrink-0 items-center justify-center rounded-full bg-gradient-to-br from-[#14503A] to-[#65A30D] font-bold text-white shadow-card ring-1 ring-[#E3B341]/60">

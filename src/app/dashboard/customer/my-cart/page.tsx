@@ -82,7 +82,7 @@ export default function MyCartPage() {
                 >
                   <SafeImage
                     src={item.image}
-                    alt=""
+                    alt={item.name}
                     fill
                     sizes="112px"
                     className="object-cover"

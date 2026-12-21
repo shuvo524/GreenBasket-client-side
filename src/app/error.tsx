@@ -32,7 +32,7 @@ export default function ErrorPage({
           {error.message || "An unexpected error occurred. Please try again."}
         </p>
         <div className="mt-9 flex w-full flex-col flex-wrap justify-center gap-3 min-[520px]:w-auto min-[520px]:flex-row [&>*]:min-h-12 [&>*]:justify-center">
-          <button
+          <button type="button"
             onClick={reset}
             className="btn-shine relative glow-lime inline-flex items-center gap-2 overflow-hidden rounded-full bg-gradient-to-r from-[#c9a227] via-[#e3b341] to-[#a3e635] bg-[length:180%_auto] px-7 py-3.5 text-sm font-bold text-[#07271d] shadow-[0_16px_34px_-14px_rgba(201,162,39,0.65),inset_0_1px_0_rgba(255,255,255,0.5)] ring-1 ring-[#f6d365] transition duration-300 outline-none hover:-translate-y-0.5 hover:scale-[1.03] hover:bg-right focus-visible:ring-4 focus-visible:ring-[#e3b341]/70 active:scale-95"
           >

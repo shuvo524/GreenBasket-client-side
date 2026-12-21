@@ -52,10 +52,12 @@ export default function AddProductPage() {
   const [preview, setPreview] = useState("");
 
   const storeQuery = useQuery({
-    queryKey: ["manager-store"],
-    queryFn: () => apiGet<StoreType | null>("/api/manager/store"),
+    queryKey: ["manager-stores"],
+    queryFn: () => apiGet<StoreType[]>("/api/manager/stores"),
   });
-  const store = storeQuery.data ?? null;
+  const stores = storeQuery.data ?? [];
+  const [selectedStoreId, setSelectedStoreId] = useState("");
+  const store = stores.find((item) => item._id === selectedStoreId) ?? stores[0] ?? null;
 
   const categoriesQuery = useQuery({
     queryKey: ["categories"],
@@ -135,6 +137,7 @@ export default function AddProductPage() {
         discountedPrice: values.discountedPrice ? Number(values.discountedPrice) : 0,
         stock: Number(values.stock),
         isFeatured: values.isFeatured,
+        storeId: store?._id,
       }),
     onSuccess: (product) => {
       toast.success(`${product.name} added to your store`);
@@ -198,10 +201,28 @@ export default function AddProductPage() {
           </Link>
         </div>
       ) : (
-        <p className="glass-light mb-6 flex items-center gap-2 rounded-2xl px-4 py-3 text-sm text-[#f2f5dc]">
-          <Store className="h-4 w-4 shrink-0" />
-          This product will be sold from <strong>{store.name}</strong>.
-        </p>
+        <div className="glass-light mb-6 flex flex-wrap items-center gap-3 rounded-2xl px-4 py-3 text-sm text-[#f2f5dc]">
+          <span className="flex items-center gap-2">
+            <Store className="h-4 w-4 shrink-0" />
+            This product will be sold from
+          </span>
+          {stores.length > 1 ? (
+            <select
+              aria-label="Store for this product"
+              value={store._id}
+              onChange={(e) => setSelectedStoreId(e.target.value)}
+              className="min-h-11 rounded-full border border-[#c9a227]/50 bg-[#0d4a34] px-4 py-2 font-bold text-[#f2f5dc] outline-none focus:border-[#a3e635]"
+            >
+              {stores.map((item) => (
+                <option key={item._id} value={item._id}>
+                  {item.name}
+                </option>
+              ))}
+            </select>
+          ) : (
+            <strong>{store.name}</strong>
+          )}
+        </div>
       )}
 
       <Card className="bg-gradient-to-br! from-[#0d4a34]! via-[#14503a]! to-[#1a6b4a]! border-[#c9a227]/40! tilt-card max-w-3xl transition duration-500 hover:-translate-y-0.5 hover:glow-lime focus-within:glow-lime">

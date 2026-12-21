@@ -115,13 +115,13 @@ export default function ManagerOverviewPage() {
         <StatCard label="Total orders" value={data.totalOrders} icon={<ShoppingBag className="h-5 w-5" />} />
         <StatCard label="Pending orders" value={data.pendingOrders} hint="Waiting for your action" icon={<Clock3 className="h-5 w-5" />} />
         <StatCard label="Completed orders" value={data.completedOrders} hint="Delivered to customers" icon={<BadgeCheck className="h-5 w-5" />} />
-        <StatCard label="Total sales" value={money(data.totalSales)} hint="Paid or delivered orders" icon={<Banknote className="h-5 w-5" />} />
+        <StatCard label="Total sales" value={money(data.totalSales)} hint="From paid orders" icon={<Banknote className="h-5 w-5" />} />
       </div>
 
       <div className="mt-4 grid gap-4 xl:grid-cols-5">
         <Card className="bg-gradient-to-br! from-[#0d4a34]! via-[#14503a]! to-[#1a6b4a]! border-[#c9a227]/40! tilt-card min-w-0 overflow-hidden transition duration-500 hover:-translate-y-1 hover:glow-lime xl:col-span-3">
           <h2 className="font-display text-xl font-semibold tracking-tight text-[#f2f5dc]">Sales by day</h2>
-          <p className="mb-4 text-sm text-[#cfe3b8]">Daily sales value from your store orders.</p>
+          <p className="mb-4 text-sm text-[#cfe3b8]">Daily paid sales from your stores (Asia/Dhaka days).</p>
           {salesData.length === 0 ? (
             <p className="flex h-[280px] items-center justify-center text-center text-sm text-[#b9d99a]">
               No sales yet — your daily sales chart will appear after your first orders.
@@ -218,7 +218,7 @@ export default function ManagerOverviewPage() {
 
       {salesData.length > 0 && (
         <Card className="bg-gradient-to-br! from-[#0d4a34]! via-[#14503a]! to-[#1a6b4a]! border-[#c9a227]/40! tilt-card mt-4 min-w-0 overflow-hidden transition duration-500 hover:-translate-y-1 hover:glow-lime">
-          <h2 className="font-display text-xl font-semibold tracking-tight text-[#f2f5dc]">Orders per day</h2>
+          <h2 className="font-display text-xl font-semibold tracking-tight text-[#f2f5dc]">Paid orders per day</h2>
           <p className="mb-4 text-sm text-[#cfe3b8]">How many orders came in each day.</p>
           <ResponsiveContainer width="100%" height={220}>
             <BarChart data={salesData} margin={{ top: 8, right: 12, left: 0, bottom: 0 }}>

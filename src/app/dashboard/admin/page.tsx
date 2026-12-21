@@ -98,7 +98,7 @@ export default function AdminOverviewPage() {
       <div className="mt-4 grid gap-4 xl:grid-cols-5">
         <Card className="bg-gradient-to-br! from-[#0d4a34]! via-[#14503a]! to-[#1a6b4a]! border-[#c9a227]/40! tilt-card min-w-0 overflow-hidden transition duration-500 hover:-translate-y-1 hover:glow-lime xl:col-span-3">
           <h2 className="font-display text-xl font-semibold tracking-tight text-[#f2f5dc]">Sales by day</h2>
-          <p className="mb-4 text-sm text-[#cfe3b8]">Daily sales value across all stores.</p>
+          <p className="mb-4 text-sm text-[#cfe3b8]">Daily paid sales across all stores (Asia/Dhaka days), matching total revenue.</p>
           {salesData.length === 0 ? (
             <p className="flex h-[280px] items-center justify-center text-center text-sm text-[#b9d99a]">
               No sales yet — the chart will appear after the first orders.
@@ -154,8 +154,8 @@ export default function AdminOverviewPage() {
 
       {salesData.length > 0 && (
         <Card className="bg-gradient-to-br! from-[#0d4a34]! via-[#14503a]! to-[#1a6b4a]! border-[#c9a227]/40! tilt-card mt-4 min-w-0 overflow-hidden transition duration-500 hover:-translate-y-1 hover:glow-lime">
-          <h2 className="font-display text-xl font-semibold tracking-tight text-[#f2f5dc]">Orders per day</h2>
-          <p className="mb-4 text-sm text-[#cfe3b8]">How many orders were placed each day.</p>
+          <h2 className="font-display text-xl font-semibold tracking-tight text-[#f2f5dc]">Paid orders per day</h2>
+          <p className="mb-4 text-sm text-[#cfe3b8]">How many paid orders landed each day.</p>
           <ResponsiveContainer width="100%" height={220}>
             <BarChart data={salesData} margin={{ top: 8, right: 12, left: 0, bottom: 0 }}>
               <CartesianGrid strokeDasharray="3 3" stroke="#c9a227" strokeOpacity={0.25} />

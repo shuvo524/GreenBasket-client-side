@@ -49,7 +49,7 @@ export default function ManageOrdersPage() {
 
       <div className="mb-5 flex flex-wrap gap-2">
         {["All", ...ORDER_STATUSES].map((status) => (
-          <button
+          <button type="button"
             key={status}
             aria-pressed={filter === status}
             onClick={() => setFilter(status)}
@@ -96,6 +96,9 @@ export default function ManageOrdersPage() {
                     <p className="text-sm text-[#cfe3b8]">
                       {order.customerName} · {order.phone}
                     </p>
+                    {order.storeName && (
+                      <p className="text-xs font-semibold text-[#a3e635]">{order.storeName}</p>
+                    )}
                     <p className="text-xs text-[#b9d99a]">{formatDateTime(order.createdAt)}</p>
                   </div>
                   <div className="flex flex-wrap items-center gap-2">

@@ -468,14 +468,31 @@ tbody tr:hover {
 *, *::before, *::after { backdrop-filter: none !important; -webkit-backdrop-filter: none !important; }
 /* Huge blur-3xl glow blobs are repainted on scroll; a radial gradient
    already looks soft, so cap the actual filter radius. */
-.blur-3xl { filter: blur(28px) !important; }
-@media (max-width: 1023.98px) {
-  .blur-3xl { filter: blur(18px) !important; }
+.blur-3xl { filter: blur(20px) !important; }
+.blur-2xl { filter: blur(14px) !important; }
+/* Animated glow blobs repaint on every scroll frame; keep the soft
+   static glow, drop the motion. Grain only on large screens. */
+.animate-blob { animation: none !important; }
+@media (max-width: 1279.98px) {
   .grain-overlay { display: none; }
+}
+@media (max-width: 1023.98px) {
+  .blur-3xl { filter: blur(14px) !important; }
   .animate-float-y, .animate-float-slow, .animate-bounce-soft, .animate-spin-slow { animation: none !important; }
 }
-/* Skip rendering off-screen home sections until they approach. */
-main > section:not(:first-of-type) { content-visibility: auto; contain-intrinsic-size: auto 640px; }
+/* Skip rendering off-screen home sections until they approach. The
+   intrinsic estimate must be close to the real section height or the
+   scrollbar jumps as sections render; sections are ~1000px on desktop
+   and taller stacked on phones. */
+main > section:not(:first-of-type) { content-visibility: auto; contain-intrinsic-size: auto 1000px; }
+@media (max-width: 767.98px) {
+  main > section:not(:first-of-type) { contain-intrinsic-size: auto 1500px; }
+}
+/* Anchored sections must clear the sticky floating header. */
+section[id], [id="main-content"] { scroll-margin-top: 8.5rem; }
+@media (max-width: 639.98px) {
+  section[id] { scroll-margin-top: 10rem; }
+}
 
 /* ---- Performance round 2: mobile stutter ---- */
 @media (max-width: 767.98px) {

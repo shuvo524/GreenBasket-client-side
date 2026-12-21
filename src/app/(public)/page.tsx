@@ -50,7 +50,7 @@ import {
   ProductGridSkeleton,
   Skeleton,
 } from "@/components/ui";
-import { apiGet, apiPost } from "@/lib/api";
+import { apiGet, apiGetWithMeta, apiPost } from "@/lib/api";
 import SafeImage from "@/components/safe-image";
 import { money } from "@/lib/format";
 import { effectivePrice, type Category, type Product, type Store } from "@/lib/types";
@@ -295,7 +295,7 @@ function CarouselArrows({
         type="button"
         onClick={onPrev}
         aria-label={`Scroll ${label} left`}
-        className={`btn-shine relative flex h-11 w-11 items-center justify-center overflow-hidden rounded-full shadow-card transition duration-300 outline-none hover:-translate-y-0.5 hover:scale-105 hover:glow-lime focus-visible:ring-4 focus-visible:ring-[#f2c230]/60 active:scale-95 ${btn}`}
+        className={`relative flex h-11 w-11 items-center justify-center overflow-hidden rounded-full shadow-card transition duration-300 outline-none hover:-translate-y-0.5 hover:scale-105 hover:glow-lime focus-visible:ring-4 focus-visible:ring-[#f2c230]/60 active:scale-95 ${btn}`}
       >
         <ChevronLeft className="h-5 w-5" />
       </button>
@@ -303,7 +303,7 @@ function CarouselArrows({
         type="button"
         onClick={onNext}
         aria-label={`Scroll ${label} right`}
-        className={`btn-shine relative flex h-11 w-11 items-center justify-center overflow-hidden rounded-full shadow-card transition duration-300 outline-none hover:-translate-y-0.5 hover:scale-105 hover:glow-lime focus-visible:ring-4 focus-visible:ring-[#f2c230]/60 active:scale-95 ${btn}`}
+        className={`relative flex h-11 w-11 items-center justify-center overflow-hidden rounded-full shadow-card transition duration-300 outline-none hover:-translate-y-0.5 hover:scale-105 hover:glow-lime focus-visible:ring-4 focus-visible:ring-[#f2c230]/60 active:scale-95 ${btn}`}
       >
         <ChevronRight className="h-5 w-5" />
       </button>
@@ -500,13 +500,20 @@ const SLIDES = [
 
 const SLIDE_MS = 6000;
 
-/** Live catalogue size so the stats never disagree with the shop (27 today). */
+/**
+ * Live catalogue size so the stats never disagree with the shop.
+ * Reads only the pagination total (limit=1) instead of downloading the
+ * whole catalogue just to count it.
+ */
 function useProductCount() {
   const { data } = useQuery({
     queryKey: ["product-count"],
-    queryFn: () => apiGet<Product[]>("/api/products?limit=50"),
+    queryFn: async () => {
+      const { meta } = await apiGetWithMeta<Product[]>("/api/products?limit=1");
+      return (meta as { total?: number } | undefined)?.total ?? 27;
+    },
   });
-  return data?.length ?? 27;
+  return data ?? 27;
 }
 
 const HERO_STATS = [
@@ -646,7 +653,7 @@ function Hero() {
             >
               <Image
                 src={s.image}
-                alt=""
+                alt={s.alt}
                 fill
                 priority={i === 0}
                 sizes="100vw"
@@ -771,11 +778,11 @@ function Hero() {
                   name="q"
                   placeholder="Search fresh vegetables, rice, eggs, fish…"
                   aria-label="Search groceries"
-                  className="w-full rounded-full bg-transparent py-3 pr-28 pl-12 text-sm text-[#f2f5dc] outline-none placeholder:text-[#f2f5dc]/60 sm:pr-32"
+                  className="min-h-12 w-full rounded-full bg-transparent py-3 pr-28 pl-12 text-sm text-[#f2f5dc] outline-none placeholder:text-[#f2f5dc]/60 sm:pr-32"
                 />
                 <button
                   type="submit"
-                  className="btn-shine absolute top-1/2 right-0 flex min-h-11 -translate-y-1/2 items-center overflow-hidden rounded-full bg-gradient-to-r from-gold-light via-gold to-gold-light bg-[length:180%_auto] px-5 py-2.5 text-sm font-bold text-[#07271d] shadow-[0_14px_30px_-12px_rgba(13,74,52,0.65),inset_0_1px_0_rgba(255,255,255,0.3)] ring-1 ring-lime-pop/40 transition duration-300 outline-none hover:scale-[1.04] hover:bg-right hover:glow-lime focus-visible:ring-4 focus-visible:ring-[#f2c230]/70 active:scale-95 sm:px-6"
+                  className="btn-shine absolute top-1/2 right-1 flex h-11 -translate-y-1/2 items-center overflow-hidden rounded-full bg-gradient-to-r from-gold-light via-gold to-gold-light bg-[length:180%_auto] px-5 py-2.5 text-sm font-bold text-[#07271d] shadow-[0_14px_30px_-12px_rgba(13,74,52,0.65),inset_0_1px_0_rgba(255,255,255,0.3)] ring-1 ring-lime-pop/40 transition duration-300 outline-none hover:scale-[1.04] hover:bg-right hover:glow-lime focus-visible:ring-4 focus-visible:ring-[#f2c230]/70 active:scale-95 sm:px-6"
                 >
                   Search
                 </button>
@@ -906,7 +913,7 @@ function Hero() {
           </div>
 
           <div className="mt-8 flex flex-wrap items-center gap-4 sm:max-lg:pr-44">
-            <button
+            <button type="button"
               onClick={() => go(-1)}
               aria-label="Previous slide"
               className="glass-dark flex h-11 w-11 items-center justify-center rounded-full text-cream transition duration-300 hover:-translate-y-0.5 hover:scale-110 hover:border-gold/70 hover:text-gold-light active:scale-95"
@@ -919,7 +926,7 @@ function Hero() {
             </span>
             <div className="flex items-center gap-2">
               {SLIDES.map((s, i) => (i === index || i === (index + 1) % SLIDES.length) && (
-                <button
+                <button type="button"
                   key={s.titleLead}
                   onClick={() => goTo(i)}
                   aria-label={`Go to slide ${i + 1}`}
@@ -941,7 +948,7 @@ function Hero() {
                 </button>
               ))}
             </div>
-            <button
+            <button type="button"
               onClick={() => go(1)}
               aria-label="Next slide"
               className="glass-dark flex h-11 w-11 items-center justify-center rounded-full text-cream transition duration-300 hover:-translate-y-0.5 hover:scale-110 hover:border-gold/70 hover:text-gold-light active:scale-95"
@@ -1225,16 +1232,6 @@ function SpecialOffers() {
 
   return (
     <section className="aurora-ivory relative overflow-hidden text-[#f2f5dc]">
-      <div className="grain-overlay pointer-events-none absolute inset-0 opacity-25" aria-hidden />
-      <div
-        className="animate-blob pointer-events-none absolute -top-28 left-[10%] h-80 w-80 bg-gold/25 blur-3xl"
-        aria-hidden
-      />
-      <div
-        className="animate-blob pointer-events-none absolute right-[6%] -bottom-24 h-72 w-72 bg-lime-pop/20 blur-3xl"
-        style={{ animationDelay: "6s" }}
-        aria-hidden
-      />
       <p
         className="font-display text-outline pointer-events-none absolute -bottom-8 left-0 hidden text-[10rem] leading-none font-semibold italic select-none lg:block"
         aria-hidden
@@ -1275,31 +1272,30 @@ function SpecialOffers() {
               const price = effectivePrice(p);
               const pct = Math.round(((p.price - price) / p.price) * 100);
               return (
-                <Tilt
+                <motion.div
                   key={p._id}
-                  delay={i * 0.09}
-                  className="gradient-border group flex w-[86%] shrink-0 flex-col overflow-hidden rounded-[1.75rem] shadow-card transition-shadow duration-300 hover:shadow-[0_30px_60px_-20px_rgb(163_230_53/0.45)] sm:w-[48%] lg:w-[32%] xl:w-[23.9%]"
+                  {...fadeUp}
+                  transition={{ duration: 0.45, delay: i * 0.06, ease: "easeOut" }}
+                  className="gradient-border group relative flex w-[86%] shrink-0 flex-col overflow-hidden rounded-[1.75rem] shadow-[0_8px_20px_-12px_rgba(7,48,35,0.6)] sm:w-[48%] lg:w-[32%] xl:w-[23.9%]"
                 >
                   <span
-                    className="animate-gradient-pan absolute inset-x-0 top-0 z-10 h-1 bg-gradient-to-r from-lime-pop via-gold-light to-gold bg-[length:200%_auto]"
+                    className="absolute inset-x-0 top-0 z-10 h-1 bg-gradient-to-r from-lime-pop via-gold-light to-gold"
                     aria-hidden
                   />
                   <div className="relative aspect-[4/3] overflow-hidden bg-[#0d4a34]">
                     <Link href={`/products/${p._id}`}>
                       <span className="sr-only">{p.name}</span>
-                      <ParallaxImage
+                      <SafeImage
                         src={p.image}
-                        alt=""
-                        sizes="(max-width: 640px) 100vw, (max-width: 1280px) 50vw, 25vw"
-                        className="transition duration-700 group-hover:scale-110"
+                        alt={p.name}
+                        fill
+                        sizes="(max-width: 640px) 86vw, (max-width: 1280px) 48vw, 320px"
+                        quality={55}
+                        className="object-cover"
                       />
                     </Link>
                     <span className="absolute inset-0 bg-gradient-to-t from-leaf-950/45 via-transparent to-transparent" aria-hidden />
-                    <span
-                      className="pointer-events-none absolute inset-0 -translate-x-[130%] bg-gradient-to-r from-transparent via-[#14503a]/25 to-transparent transition-transform duration-700 group-hover:translate-x-[130%]"
-                      aria-hidden
-                    />
-                    <span className="animate-bounce-soft absolute top-3 left-3 -rotate-3 rounded-full bg-gradient-to-r from-lime-pop to-gold-light px-3 py-1 text-xs font-extrabold text-[#07271d] shadow-lg shadow-lime-pop/40">
+                    <span className="absolute top-3 left-3 -rotate-3 rounded-full bg-gradient-to-r from-lime-pop to-gold-light px-3 py-1 text-xs font-extrabold text-[#07271d] shadow-lg shadow-lime-pop/40">
                       Save {pct}%
                     </span>
                     <span className="glass-dark absolute right-3 bottom-3 inline-flex items-center gap-1.5 rounded-full px-2.5 py-1 text-[10px] font-bold tracking-[0.14em] text-gold-light uppercase">
@@ -1330,13 +1326,13 @@ function SpecialOffers() {
                       </p>
                       <Link
                         href={`/products/${p._id}`}
-                        className="btn-shine relative mt-4 flex min-h-11 w-full items-center justify-center gap-2 overflow-hidden rounded-full bg-gradient-to-r from-gold-light via-gold to-gold-light bg-[length:200%_auto] px-5 py-2.5 text-sm font-bold text-[#07271d] shadow-[0_16px_34px_-14px_rgba(224,170,18,0.65),inset_0_1px_0_rgba(255,255,255,0.5)] ring-1 ring-[#f7d154]/70 transition duration-500 outline-none hover:-translate-y-0.5 hover:scale-[1.03] hover:bg-right hover:glow-lime focus-visible:ring-4 focus-visible:ring-[#f2c230]/70 active:scale-95"
+                        className="relative mt-4 flex min-h-11 w-full items-center justify-center gap-2 overflow-hidden rounded-full bg-gradient-to-r from-gold-light via-gold to-gold-light bg-[length:200%_auto] px-5 py-2.5 text-sm font-bold text-[#07271d] shadow-[0_16px_34px_-14px_rgba(224,170,18,0.65),inset_0_1px_0_rgba(255,255,255,0.5)] ring-1 ring-[#f7d154]/70 transition duration-500 outline-none hover:-translate-y-0.5 hover:scale-[1.03] hover:bg-right hover:glow-lime focus-visible:ring-4 focus-visible:ring-[#f2c230]/70 active:scale-95"
                       >
                         <ShoppingBasket className="h-4 w-4" /> Shop Now
                       </Link>
                     </div>
                   </div>
-                </Tilt>
+                </motion.div>
               );
             })}
           </div>
@@ -1346,7 +1342,7 @@ function SpecialOffers() {
         <div className="mt-12 text-center">
           <Link
             href="/shop?offers=true"
-            className="btn-shine group relative inline-flex min-h-11 items-center gap-2 overflow-hidden rounded-full border border-gold/70 bg-[#0d4a34]/85 px-7 py-3 text-sm font-bold text-[#f2f5dc] shadow-card backdrop-blur transition duration-300 outline-none hover:-translate-y-0.5 hover:scale-[1.04] hover:border-gold hover:bg-gold hover:text-[#07271d] hover:glow-lime focus-visible:ring-4 focus-visible:ring-[#f2c230]/60 active:scale-95"
+            className="group relative inline-flex min-h-11 items-center gap-2 overflow-hidden rounded-full border border-gold/70 bg-[#0d4a34]/85 px-7 py-3 text-sm font-bold text-[#f2f5dc] shadow-card backdrop-blur transition duration-300 outline-none hover:-translate-y-0.5 hover:scale-[1.04] hover:border-gold hover:bg-gold hover:text-[#07271d] hover:glow-lime focus-visible:ring-4 focus-visible:ring-[#f2c230]/60 active:scale-95"
           >
             See All Offers
             <ArrowRight className="h-4 w-4 transition duration-300 group-hover:translate-x-1" />
@@ -1695,18 +1691,8 @@ function StatsAndTestimonials() {
           transition={{ duration: 0.45, ease: "easeOut" }}
           className="mesh-emerald relative overflow-hidden rounded-[2.5rem] px-6 py-12 shadow-luxe ring-1 ring-gold/50 sm:px-10"
         >
-          <div className="grain-overlay pointer-events-none absolute inset-0 opacity-25" aria-hidden />
-          <div
-            className="animate-blob pointer-events-none absolute -top-20 right-[15%] h-64 w-64 bg-gold/30 blur-3xl"
-            aria-hidden
-          />
-          <div
-            className="animate-blob pointer-events-none absolute -bottom-20 left-[10%] h-64 w-64 bg-lime-pop/25 blur-3xl"
-            style={{ animationDelay: "4s" }}
-            aria-hidden
-          />
           <span
-            className="animate-gradient-pan absolute inset-x-0 top-0 h-1.5 bg-gradient-to-r from-lime-pop via-gold-light to-gold bg-[length:200%_auto]"
+            className="absolute inset-x-0 top-0 h-1.5 bg-gradient-to-r from-lime-pop via-gold-light to-gold"
             aria-hidden
           />
           <div className="relative grid grid-cols-2 gap-x-4 gap-y-10 text-center lg:grid-cols-4">
@@ -1750,10 +1736,11 @@ function StatsAndTestimonials() {
           </div>
           <div ref={carouselRef} {...carouselHandlers} className={railClass}>
             {TESTIMONIALS.map((t, i) => (
-              <Tilt
+              <motion.div
                 key={t.name}
-                delay={i * 0.1}
-                className="gradient-border group flex w-[88%] shrink-0 flex-col overflow-hidden rounded-[2rem] p-7 shadow-card transition-shadow duration-300 hover:shadow-luxe sm:w-[60%] md:w-[48%] lg:w-[32.2%]"
+                {...fadeUp}
+                transition={{ duration: 0.45, delay: i * 0.06, ease: "easeOut" }}
+                className="gradient-border group relative flex w-[88%] shrink-0 flex-col overflow-hidden rounded-[2rem] p-7 shadow-[0_8px_20px_-12px_rgba(7,48,35,0.6)] sm:w-[60%] md:w-[48%] lg:w-[32.2%]"
               >
                 <Quote
                   className="absolute -top-2 right-5 h-16 w-16 text-gold/15 transition duration-500 group-hover:scale-125 group-hover:text-gold/25"
@@ -1788,7 +1775,7 @@ function StatsAndTestimonials() {
                     </span>
                   </span>
                 </figcaption>
-              </Tilt>
+              </motion.div>
             ))}
           </div>
           <CarouselProgress progressRef={carouselProgress} />

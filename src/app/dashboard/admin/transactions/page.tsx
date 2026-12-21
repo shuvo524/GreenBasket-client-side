@@ -40,7 +40,7 @@ export default function AdminTransactionsPage() {
 
       <div className="mb-5 flex flex-wrap items-center gap-2">
         {TABS.map((value) => (
-          <button
+          <button type="button"
             key={value}
             aria-pressed={tab === value}
             onClick={() => setTab(value)}

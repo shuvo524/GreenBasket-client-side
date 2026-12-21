@@ -206,7 +206,7 @@ export default function Footer() {
           <p className="hidden tracking-[0.18em] uppercase md:block">
             Smart Grocery Marketplace &amp; Delivery System
           </p>
-          <button
+          <button type="button"
             onClick={() => window.scrollTo({ top: 0, behavior: "smooth" })}
             aria-label="Back to top"
             className="btn-shine group relative inline-flex min-h-11 items-center gap-2 overflow-hidden rounded-full border border-gold/45 bg-gradient-to-r from-leaf-950/35 to-gold/15 py-1.5 pr-4 pl-1.5 font-bold tracking-wide text-cream/85 uppercase shadow-card backdrop-blur transition duration-300 outline-none hover:-translate-y-0.5 hover:scale-[1.03] hover:border-gold hover:text-gold-light hover:glow-lime focus-visible:ring-4 focus-visible:ring-[#f2c230]/60 active:scale-95"

@@ -79,7 +79,7 @@ export default function DashboardShell({
             </p>
             <div className="mt-5 flex items-center gap-3.5">
               {user.image ? (
-                <SafeImage src={user.image} alt="" width={52} height={52} className="animate-float-y glow-lime h-[52px] w-[52px] shrink-0 rounded-full object-cover ring-2 ring-[#a3e635]" />
+                <SafeImage src={user.image} alt={user.name} width={52} height={52} className="animate-float-y glow-lime h-[52px] w-[52px] shrink-0 rounded-full object-cover ring-2 ring-[#a3e635]" />
               ) : (
                 <span className="animate-float-y glow-lime flex h-[52px] w-[52px] shrink-0 items-center justify-center rounded-full bg-gradient-to-br from-[#f6d365] via-[#e3b341] to-[#a3e635] text-[#04170f] ring-1 ring-[#f6d365]">
                   <Sprout className="h-6 w-6" />
@@ -88,7 +88,7 @@ export default function DashboardShell({
               <div className="min-w-0 flex-1">
                 <p className="text-gradient-gold font-display text-[1.35rem] leading-tight font-semibold tracking-tight break-words">{title}</p>
                 <p className="mt-0.5 text-xs font-semibold break-words text-[#EDE3CB]" title={user.name}>{user.name}</p>
-                <p className="truncate text-xs text-[#EDE3CB]/80" title={user.email}>{user.email}</p>
+                <p className="text-[11px] leading-snug break-all text-[#EDE3CB]/80" title={user.email}>{user.email}</p>
               </div>
             </div>
             <span aria-hidden className="mt-6 block h-px bg-gradient-to-r from-[#C6A15B] via-[#E8C87E]/60 to-transparent" />
@@ -136,7 +136,7 @@ export default function DashboardShell({
             >
               <Home className="h-4.5 w-4.5" /> Back to shop
             </Link>
-            <button
+            <button type="button"
               onClick={async () => {
                 if (loggingOut) return;
                 setLoggingOut(true);

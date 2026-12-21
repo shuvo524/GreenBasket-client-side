@@ -16,10 +16,10 @@ import SafeImage from "./safe-image";
 import Logo from "./logo";
 
 /** Badge that pops with a spring whenever its count changes. */
-function AnimatedBadge({ count, className }: { count: number; className: string }) {
+function AnimatedBadge({ count, className, showZero = false }: { count: number; className: string; showZero?: boolean }) {
   return (
     <AnimatePresence>
-      {count > 0 && (
+      {(count > 0 || showZero) && (
         <motion.span
           key={count}
           initial={{ scale: 0.3, rotate: -18 }}
@@ -128,11 +128,11 @@ export default function Navbar() {
           onChange={(e) => setQuery(e.target.value)}
           placeholder="Search rice, eggs, mangoes, a store…"
           aria-label={label}
-          className="min-h-11 w-full rounded-full border border-gold/30 bg-leaf-950/30 py-2.5 pr-24 pl-11 text-base text-cream sm:text-sm shadow-[inset_0_1px_3px_rgb(0_0_0/0.3)] backdrop-blur outline-none transition duration-300 placeholder:text-cream/50 focus:border-gold/80 focus:bg-leaf-950/45 focus:ring-4 focus:ring-gold/30"
+          className="min-h-12 w-full rounded-full border border-gold/30 bg-leaf-950/30 py-2.5 pr-24 pl-11 text-base text-cream sm:text-sm shadow-[inset_0_1px_3px_rgb(0_0_0/0.3)] backdrop-blur outline-none transition duration-300 placeholder:text-cream/50 focus:border-gold/80 focus:bg-leaf-950/45 focus:ring-4 focus:ring-gold/30"
         />
         <button
           type="submit"
-          className="btn-shine absolute top-1/2 right-1.5 min-h-11 -translate-y-1/2 overflow-hidden rounded-full bg-gradient-to-r from-gold-light via-gold to-lime-pop bg-[length:180%_auto] px-4 py-1.5 text-sm font-bold text-[#07271d] shadow-[0_12px_26px_-10px_rgba(224,170,18,0.7),inset_0_1px_0_rgba(255,255,255,0.5)] ring-1 ring-[#f7d154]/70 transition duration-300 outline-none hover:scale-[1.04] hover:bg-right hover:glow-lime focus-visible:ring-4 focus-visible:ring-[#f2c230]/70 active:scale-95"
+          className="btn-shine absolute top-1/2 right-1 flex h-11 -translate-y-1/2 items-center overflow-hidden rounded-full bg-gradient-to-r from-gold-light via-gold to-lime-pop bg-[length:180%_auto] px-4 py-1.5 text-sm font-bold text-[#07271d] shadow-[0_12px_26px_-10px_rgba(224,170,18,0.7),inset_0_1px_0_rgba(255,255,255,0.5)] ring-1 ring-[#f7d154]/70 transition duration-300 outline-none hover:scale-[1.04] hover:bg-right hover:glow-lime focus-visible:ring-4 focus-visible:ring-[#f2c230]/70 active:scale-95"
         >
           Search
         </button>
@@ -232,6 +232,7 @@ export default function Navbar() {
                   )}
                   <AnimatedBadge
                     count={count}
+                    showZero
                     className="bg-gradient-to-r from-lime-pop to-gold-light text-[#07271d] shadow-lime-pop/40"
                   />
                 </>
@@ -246,19 +247,19 @@ export default function Navbar() {
               <div className="h-11 w-11 animate-pulse sm:w-24 rounded-full bg-[#0d4a34]/15" />
             ) : user ? (
               <div className="relative" ref={menuRef}>
-                <button
+                <button type="button"
                   onClick={() => setOpen((v) => !v)}
                   aria-expanded={open}
                   className="flex min-h-11 items-center gap-1 rounded-full border border-gold/35 bg-leaf-950/25 py-1 pr-1.5 pl-1 sm:pr-3 backdrop-blur transition duration-300 hover:border-gold hover:bg-leaf-950/40 active:scale-95"
                 >
                   {user.image ? (
-                    <SafeImage src={user.image} alt="" width={36} height={36} className="h-9 w-9 rounded-full object-cover ring-2 ring-gold/60" />
+                    <SafeImage src={user.image} alt={user.name} width={36} height={36} className="h-9 w-9 rounded-full object-cover ring-2 ring-gold/60" />
                   ) : (
                     <span className="flex h-9 w-9 items-center justify-center rounded-full bg-gradient-to-br from-lime-pop to-leaf-600 text-sm font-bold text-[#f2f5dc] ring-2 ring-gold/60">
                       {user.name?.charAt(0).toUpperCase() || "G"}
                     </span>
                   )}
-                  <span className="hidden max-w-28 truncate text-sm font-semibold text-cream lg:block">
+                  <span className="hidden max-w-44 truncate text-sm font-semibold text-cream lg:block xl:max-w-56" title={user.name}>
                     {user.name}
                   </span>
                   <ChevronDown className={`h-4 w-4 text-cream/60 transition duration-300 ${open ? "rotate-180" : ""}`} />
@@ -290,7 +291,7 @@ export default function Navbar() {
                       >
                         <LayoutDashboard className="h-4 w-4 text-gold-light" /> Dashboard
                       </Link>
-                      <button
+                      <button type="button"
                         onClick={handleLogout}
                         disabled={loggingOut}
                         className="flex min-h-11 w-full items-center gap-2.5 px-4 py-3 text-left text-sm font-medium text-red-300 transition hover:bg-red-500/15 disabled:cursor-not-allowed disabled:opacity-60"
@@ -313,7 +314,7 @@ export default function Navbar() {
               </div>
             )}
 
-            <button
+            <button type="button"
               onClick={() => setMenuOpen((v) => !v)}
               aria-label="Toggle menu"
               aria-expanded={menuOpen}
@@ -375,7 +376,7 @@ export default function Navbar() {
                   </Link>
                   </motion.div>
                   <motion.div initial={{ x: -14 }} animate={{ x: 0 }} transition={{ duration: 0.25, delay: 0.18 }}>
-                  <button
+                  <button type="button"
                     onClick={handleLogout}
                     disabled={loggingOut}
                     className="flex min-h-12 w-full items-center gap-3 rounded-2xl px-4 py-3 text-left font-semibold text-red-300 transition hover:bg-red-500/15 disabled:opacity-60"

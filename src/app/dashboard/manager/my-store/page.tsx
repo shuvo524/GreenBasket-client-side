@@ -224,10 +224,12 @@ export default function MyStorePage() {
   const [editing, setEditing] = useState<Product | null>(null);
 
   const storeQuery = useQuery({
-    queryKey: ["manager-store"],
-    queryFn: () => apiGet<StoreType | null>("/api/manager/store"),
+    queryKey: ["manager-stores"],
+    queryFn: () => apiGet<StoreType[]>("/api/manager/stores"),
   });
-  const store = storeQuery.data ?? null;
+  const stores = storeQuery.data ?? [];
+  const [selectedStoreId, setSelectedStoreId] = useState("");
+  const store = stores.find((item) => item._id === selectedStoreId) ?? stores[0] ?? null;
 
   const productsQuery = useQuery({
     queryKey: ["manager-products"],
@@ -243,17 +245,18 @@ export default function MyStorePage() {
     mutationFn: (values: StoreForm) => apiPost<StoreType>("/api/manager/store", values),
     onSuccess: () => {
       toast.success("Your store is live. Now add your first product!");
-      qc.invalidateQueries({ queryKey: ["manager-store"] });
+      qc.invalidateQueries({ queryKey: ["manager-stores"] });
       qc.invalidateQueries({ queryKey: ["manager-stats"] });
     },
     onError: (e) => toast.error(e instanceof Error ? e.message : "Could not create store"),
   });
 
   const updateStore = useMutation({
-    mutationFn: (values: StoreForm) => apiPatch<StoreType>("/api/manager/store", values),
+    mutationFn: (values: StoreForm) =>
+      apiPatch<StoreType>("/api/manager/store", { ...values, storeId: store?._id }),
     onSuccess: () => {
       toast.success("Store details updated");
-      qc.invalidateQueries({ queryKey: ["manager-store"] });
+      qc.invalidateQueries({ queryKey: ["manager-stores"] });
     },
     onError: (e) => toast.error(e instanceof Error ? e.message : "Update failed"),
   });
@@ -288,7 +291,7 @@ export default function MyStorePage() {
       <div>
         <PageHeader
           title="Create your store"
-          subtitle="One store per manager. Fill this in and your shop goes live on GreenBasket."
+          subtitle="Fill this in and your shop goes live on GreenBasket."
         />
         <Card className="bg-gradient-to-br! from-[#0d4a34]! via-[#14503a]! to-[#1a6b4a]! border-[#c9a227]/40! tilt-card max-w-2xl transition duration-500 hover:-translate-y-0.5 hover:glow-lime focus-within:glow-lime">
           <div className="mb-5 flex items-center gap-3">
@@ -309,7 +312,10 @@ export default function MyStorePage() {
     );
   }
 
-  const products = productsQuery.data ?? [];
+  // Products API returns every assigned store; show the selected one.
+  const products = (productsQuery.data ?? []).filter(
+    (product) => product.storeId === store._id,
+  );
 
   return (
     <motion.div
@@ -319,14 +325,39 @@ export default function MyStorePage() {
       className="min-w-0"
     >
       <PageHeader
-        title="My Store"
-        subtitle="Your store details and the products you sell."
+        title={stores.length > 1 ? "My Stores" : "My Store"}
+        subtitle={
+          stores.length > 1
+            ? `You manage ${stores.length} stores. Pick one to edit its details and products.`
+            : "Your store details and the products you sell."
+        }
         action={
           <LinkButton href="/dashboard/manager/add-product">
             <Plus className="h-4 w-4" /> Add product
           </LinkButton>
         }
       />
+
+      {stores.length > 1 && (
+        <div className="mb-4 flex flex-wrap gap-2" role="tablist" aria-label="Your stores">
+          {stores.map((item) => (
+            <button
+              type="button"
+              key={item._id}
+              role="tab"
+              aria-selected={item._id === store._id}
+              onClick={() => setSelectedStoreId(item._id)}
+              className={`min-h-11 rounded-full px-4 py-2.5 text-sm font-bold transition active:scale-95 ${
+                item._id === store._id
+                  ? "bg-gradient-to-r from-[#c9a227] via-[#e3b341] to-[#a3e635] text-[#07271d]"
+                  : "border border-[#c9a227]/50 text-[#f2f5dc] hover:border-[#a3e635]"
+              }`}
+            >
+              {item.name}
+            </button>
+          ))}
+        </div>
+      )}
 
       <Card className="bg-gradient-to-br! from-[#0d4a34]! via-[#14503a]! to-[#1a6b4a]! border-[#c9a227]/40! tilt-card group mb-4 overflow-hidden p-0! transition duration-500 hover:-translate-y-1 hover:glow-lime [&_img]:transition [&_img]:duration-700 group-hover:[&_img]:scale-105">
         <div className="flex flex-col sm:flex-row">
@@ -357,6 +388,7 @@ export default function MyStorePage() {
       <Card className="bg-gradient-to-br! from-[#0d4a34]! via-[#14503a]! to-[#1a6b4a]! border-[#c9a227]/40! tilt-card mb-6 transition duration-500 hover:-translate-y-0.5 hover:glow-lime focus-within:glow-lime">
         <h2 className="mb-4 font-display text-xl font-semibold tracking-tight text-[#f2f5dc]">Edit store details</h2>
         <StoreFormFields
+          key={store._id}
           store={store}
           submitting={updateStore.isPending}
           submitLabel="Save store details"
@@ -410,7 +442,7 @@ export default function MyStorePage() {
                   <tr key={product._id} className="border-b border-[#c9a227]/20 transition-colors last:border-0 hover:bg-[#0d4a34]/80">
                     <td className="px-5 py-3">
                       <div className="flex items-center gap-3">
-                        <SafeImage src={product.image} alt="" width={52} height={52} unoptimized
+                        <SafeImage src={product.image} alt={product.name} width={52} height={52} unoptimized
                           className="h-13 w-13 shrink-0 rounded-2xl object-cover" />
                         <div>
                           <p className="font-semibold text-[#f2f5dc]">{product.name}</p>
