@@ -231,8 +231,11 @@ function useCarousel() {
   };
   const handlers = {
     onScroll: update,
+    // Native image drag would hijack mouse-drag scrolling of the rail.
+    onDragStart: (e: React.DragEvent) => e.preventDefault(),
     onPointerDown: (e: React.PointerEvent<HTMLDivElement>) => {
       if (e.pointerType !== "mouse" || !ref.current) return;
+      ref.current.style.scrollBehavior = "auto";
       drag.current = {
         down: true,
         startX: e.clientX,
@@ -248,9 +251,11 @@ function useCarousel() {
     },
     onPointerUp: () => {
       drag.current.down = false;
+      if (ref.current) ref.current.style.scrollBehavior = "";
     },
     onPointerLeave: () => {
       drag.current.down = false;
+      if (ref.current) ref.current.style.scrollBehavior = "";
     },
     onClickCapture: (e: React.MouseEvent) => {
       if (drag.current.moved > 8) {
