@@ -10,7 +10,6 @@ import {
   animate,
   motion,
   useInView,
-  useMotionTemplate,
   useMotionValue,
   useReducedMotion,
   useScroll,
@@ -119,9 +118,7 @@ function Tilt({
   const ref = useRef<HTMLDivElement>(null);
   const rx = useSpring(useMotionValue(0), { stiffness: 160, damping: 18, mass: 0.6 });
   const ry = useSpring(useMotionValue(0), { stiffness: 160, damping: 18, mass: 0.6 });
-  const shineX = useMotionValue(50);
-  const shineY = useMotionValue(50);
-  const shine = useMotionTemplate`radial-gradient(420px circle at ${shineX}% ${shineY}%, rgb(255 255 255 / 0.22), transparent 65%)`;
+  const rect = useRef<DOMRect | null>(null);
   return (
     <motion.div
       ref={ref}
@@ -131,27 +128,25 @@ function Tilt({
       whileTap={reduced ? undefined : { scale: 0.99 }}
       style={{ rotateX: rx, rotateY: ry, transformPerspective: 900 }}
       className={`relative ${className}`}
+      onMouseEnter={() => { rect.current = ref.current?.getBoundingClientRect() ?? null; }}
       onMouseMove={(e) => {
-        if (reduced || !ref.current || !window.matchMedia('(hover: hover) and (min-width: 1024px)').matches) return;
-        const r = ref.current.getBoundingClientRect();
+        // No tilt while the rail is being dragged: tilt + shine repaint on
+        // every mousemove was the main source of drag lag.
+        if (reduced || !rect.current || ref.current?.closest('[data-dragging="true"]')) return;
+        if (!window.matchMedia('(hover: hover) and (min-width: 1024px)').matches) return;
+        const r = rect.current;
         const px = (e.clientX - r.left) / r.width;
         const py = (e.clientY - r.top) / r.height;
         ry.set((px - 0.5) * max * 2);
         rx.set((0.5 - py) * max * 2);
-        shineX.set(px * 100);
-        shineY.set(py * 100);
       }}
       onMouseLeave={() => {
+        rect.current = null;
         rx.set(0);
         ry.set(0);
       }}
     >
       {children}
-      <motion.span
-        aria-hidden
-        style={{ background: shine }}
-        className="pointer-events-none absolute inset-0 rounded-[inherit] opacity-0 transition-opacity duration-300 group-hover:opacity-100"
-      />
     </motion.div>
   );
 }
@@ -193,7 +188,11 @@ function ParallaxImage({
 /** Drag / swipe / arrow carousel state shared by the home-page rails. */
 function useCarousel() {
   const ref = useRef<HTMLDivElement>(null);
-  const [progress, setProgress] = useState(0);
+  // Progress bar is updated by writing transform directly to its DOM node.
+  // setState here re-rendered the whole section (every card) on every
+  // scroll frame, which made dragging the rail visibly laggy.
+  const progressRef = useRef<HTMLSpanElement>(null);
+  const scrollRaf = useRef(0);
   const drag = useRef({ down: false, startX: 0, startScroll: 0, moved: 0 });
   // Vertical wheel over the rail must scroll the PAGE, not get trapped by
   // the horizontal rail (trackpads/mice send small deltaX that made the
@@ -215,10 +214,15 @@ function useCarousel() {
     wheelCleanup.current = () => el.removeEventListener("wheel", onWheel);
   };
   const update = () => {
-    const el = ref.current;
-    if (!el) return;
-    const max = el.scrollWidth - el.clientWidth;
-    setProgress(max > 0 ? Math.min(1, Math.max(0, el.scrollLeft / max)) : 0);
+    if (scrollRaf.current) return;
+    scrollRaf.current = requestAnimationFrame(() => {
+      scrollRaf.current = 0;
+      const el = ref.current, bar = progressRef.current;
+      if (!el || !bar) return;
+      const max = el.scrollWidth - el.clientWidth;
+      const p = max > 0 ? Math.min(1, Math.max(0, el.scrollLeft / max)) : 0;
+      bar.style.transform = `translateX(${p * 200}%)`;
+    });
   };
   const scroll = (dir: number) => {
     const el = ref.current;
@@ -235,7 +239,7 @@ function useCarousel() {
     onDragStart: (e: React.DragEvent) => e.preventDefault(),
     onPointerDown: (e: React.PointerEvent<HTMLDivElement>) => {
       if (e.pointerType !== "mouse" || !ref.current) return;
-      ref.current.style.scrollBehavior = "auto";
+      ref.current.dataset.dragging = "true";
       drag.current = {
         down: true,
         startX: e.clientX,
@@ -251,11 +255,11 @@ function useCarousel() {
     },
     onPointerUp: () => {
       drag.current.down = false;
-      if (ref.current) ref.current.style.scrollBehavior = "";
+      if (ref.current) delete ref.current.dataset.dragging;
     },
     onPointerLeave: () => {
       drag.current.down = false;
-      if (ref.current) ref.current.style.scrollBehavior = "";
+      if (ref.current) delete ref.current.dataset.dragging;
     },
     onClickCapture: (e: React.MouseEvent) => {
       if (drag.current.moved > 8) {
@@ -265,11 +269,11 @@ function useCarousel() {
       }
     },
   };
-  return [setRef, progress, scroll, handlers] as const;
+  return [setRef, progressRef, scroll, handlers] as const;
 }
 
 const railClass =
-  "flex snap-x snap-proximity items-stretch gap-4 overflow-x-auto overflow-y-hidden overscroll-x-contain scroll-smooth px-1 py-3 -mx-1 cursor-grab active:cursor-grabbing [scrollbar-width:none] [&::-webkit-scrollbar]:hidden [touch-action:pan-x_pan-y] sm:gap-5";
+  "flex items-stretch gap-4 overflow-x-auto overflow-y-hidden overscroll-x-contain px-1 py-3 -mx-1 cursor-grab active:cursor-grabbing [scrollbar-width:none] [&::-webkit-scrollbar]:hidden [touch-action:pan-x_pan-y] [will-change:scroll-position] sm:gap-5";
 
 function CarouselArrows({
   onPrev,
@@ -307,7 +311,7 @@ function CarouselArrows({
   );
 }
 
-function CarouselProgress({ progress, dark = false }: { progress: number; dark?: boolean }) {
+function CarouselProgress({ progressRef, dark = false }: { progressRef: React.RefObject<HTMLSpanElement | null>; dark?: boolean }) {
   return (
     <div
       className={`relative mx-auto mt-5 h-1.5 w-40 overflow-hidden rounded-full ${
@@ -316,8 +320,8 @@ function CarouselProgress({ progress, dark = false }: { progress: number; dark?:
       aria-hidden
     >
       <span
-        className="absolute inset-y-0 left-0 w-1/3 rounded-full bg-gradient-to-r from-lime-pop via-gold to-gold-light transition-transform duration-150 ease-out"
-        style={{ transform: `translateX(${progress * 200}%)` }}
+        ref={progressRef}
+        className="absolute inset-y-0 left-0 w-1/3 rounded-full bg-gradient-to-r from-lime-pop via-gold to-gold-light will-change-transform"
       />
     </div>
   );
@@ -1206,13 +1210,13 @@ function FeaturedProducts() {
                 <Tilt
                   key={p._id}
                   delay={(i % 4) * 0.09}
-                  className="group w-[72%] shrink-0 snap-start sm:w-[46%] lg:w-[31.8%] xl:w-[23.9%] [&>*]:h-full"
+                  className="group w-[72%] shrink-0 sm:w-[46%] lg:w-[31.8%] xl:w-[23.9%] [&>*]:h-full"
                 >
                   <ProductCard product={p} />
                 </Tilt>
               ))}
             </div>
-            <CarouselProgress dark progress={carouselProgress} />
+            <CarouselProgress dark progressRef={carouselProgress} />
           </>
         )}
         <div className="mt-10 text-center sm:hidden">
@@ -1287,7 +1291,7 @@ function SpecialOffers() {
                 <Tilt
                   key={p._id}
                   delay={i * 0.09}
-                  className="gradient-border group flex w-[86%] shrink-0 snap-start flex-col overflow-hidden rounded-[1.75rem] shadow-card transition-shadow duration-300 hover:shadow-[0_30px_60px_-20px_rgb(163_230_53/0.45)] sm:w-[48%] lg:w-[32%] xl:w-[23.9%]"
+                  className="gradient-border group flex w-[86%] shrink-0 flex-col overflow-hidden rounded-[1.75rem] shadow-card transition-shadow duration-300 hover:shadow-[0_30px_60px_-20px_rgb(163_230_53/0.45)] sm:w-[48%] lg:w-[32%] xl:w-[23.9%]"
                 >
                   <span
                     className="animate-gradient-pan absolute inset-x-0 top-0 z-10 h-1 bg-gradient-to-r from-lime-pop via-gold-light to-gold bg-[length:200%_auto]"
@@ -1349,7 +1353,7 @@ function SpecialOffers() {
               );
             })}
           </div>
-          <CarouselProgress progress={carouselProgress} />
+          <CarouselProgress progressRef={carouselProgress} />
           </>
         )}
         <div className="mt-12 text-center">
@@ -1762,7 +1766,7 @@ function StatsAndTestimonials() {
               <Tilt
                 key={t.name}
                 delay={i * 0.1}
-                className="gradient-border group flex w-[88%] shrink-0 snap-start flex-col overflow-hidden rounded-[2rem] p-7 shadow-card transition-shadow duration-300 hover:shadow-luxe sm:w-[60%] md:w-[48%] lg:w-[32.2%]"
+                className="gradient-border group flex w-[88%] shrink-0 flex-col overflow-hidden rounded-[2rem] p-7 shadow-card transition-shadow duration-300 hover:shadow-luxe sm:w-[60%] md:w-[48%] lg:w-[32.2%]"
               >
                 <Quote
                   className="absolute -top-2 right-5 h-16 w-16 text-gold/15 transition duration-500 group-hover:scale-125 group-hover:text-gold/25"
@@ -1800,7 +1804,7 @@ function StatsAndTestimonials() {
               </Tilt>
             ))}
           </div>
-          <CarouselProgress progress={carouselProgress} />
+          <CarouselProgress progressRef={carouselProgress} />
         </div>
       </div>
     </section>

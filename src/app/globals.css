@@ -485,3 +485,10 @@ main > section:not(:first-of-type) { content-visibility: auto; contain-intrinsic
   .animate-marquee { animation-duration: 60s !important; }
   * { -webkit-tap-highlight-color: transparent; }
 }
+
+/* While a home rail is being dragged, freeze card animations/transitions
+   so the compositor only has to move the rail (drag lag fix). */
+[data-dragging="true"] *, [data-dragging="true"] *::before, [data-dragging="true"] *::after {
+  animation-play-state: paused !important;
+  transition: none !important;
+}

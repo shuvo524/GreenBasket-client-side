@@ -94,10 +94,10 @@ function ProductCard({ product, index = 0, headingLevel = 3 }: { product: Produc
     <motion.article
       initial={{ y: 26, rotate: index % 2 ? 0.6 : -0.6 }}
       whileInView={{ y: 0, rotate: 0 }}
-      whileHover={{ y: -10, rotateX: 2.5, rotateY: -2.5 }}
+      whileHover={{ y: -6 }}
       viewport={{ once: true, margin: "-40px" }}
       transition={{ duration: 0.45, delay: (index % 8) * 0.06, ease: [0.2, 0.8, 0.2, 1] }}
-      className="tilt-card card-luxe group flex h-full flex-col overflow-hidden rounded-[1.9rem] shadow-[0_26px_55px_-28px_rgba(20,80,58,0.65),0_0_0_1px_rgba(201,162,39,0.35),0_18px_42px_-22px_rgba(201,162,39,0.55)] hover:glow-lime"
+      className="tilt-card card-luxe group flex h-full flex-col overflow-hidden rounded-[1.9rem] shadow-[0_14px_30px_-16px_rgba(20,80,58,0.6),0_0_0_1px_rgba(201,162,39,0.35)] hover:glow-lime"
     >
       <div className="relative aspect-[4/5] overflow-hidden bg-leaf-100">
         <Link href={`/products/${product._id}`} className="block h-full">
@@ -107,7 +107,7 @@ function ProductCard({ product, index = 0, headingLevel = 3 }: { product: Produc
             alt=""
             fill
             sizes="(max-width: 768px) 50vw, (max-width: 1280px) 33vw, 25vw"
-            className="object-cover transition duration-[1100ms] ease-out group-hover:scale-110 group-hover:rotate-1"
+            className="object-cover transition-transform duration-500 ease-out will-change-transform group-hover:scale-105"
           />
           <span className="absolute inset-0 bg-gradient-to-t from-[#0a3527]/55 via-transparent to-transparent transition duration-500 group-hover:via-[#14503a]/10" />
           <span className="pointer-events-none absolute inset-0 -translate-x-[120%] skew-x-[-14deg] bg-gradient-to-r from-transparent via-[#14503a]/40 to-transparent transition-transform duration-700 ease-out group-hover:translate-x-[160%]" />
@@ -157,7 +157,7 @@ function ProductCard({ product, index = 0, headingLevel = 3 }: { product: Produc
         </div>
       </div>
       <div className="relative flex flex-1 flex-col bg-gradient-to-b from-leaf-50 to-leaf-100 p-5 sm:p-6">
-        <span className="pointer-events-none absolute -top-10 -right-10 h-28 w-28 rounded-full bg-[#A3E635]/20 blur-2xl transition duration-700 group-hover:scale-150" />
+        <span className="pointer-events-none absolute -top-10 -right-10 h-28 w-28 rounded-full bg-[#A3E635]/20 blur-2xl" />
         <p className="relative flex items-center gap-2 text-[10px] font-black tracking-[0.28em] text-[#f2c230] uppercase after:h-px after:flex-1 after:bg-gradient-to-r after:from-[#C9A227]/70 after:to-transparent">
           {product.category}
         </p>
@@ -172,7 +172,7 @@ function ProductCard({ product, index = 0, headingLevel = 3 }: { product: Produc
         </p>
         <p className="relative mt-2.5 flex items-center gap-2 text-[11px] font-bold tracking-[0.06em] uppercase">
           <span className="relative flex h-2 w-2 shrink-0">
-            {!out && <span className="absolute inline-flex h-full w-full animate-ping rounded-full bg-[#A3E635] opacity-75" />}
+            
             <span className={`relative inline-flex h-2 w-2 rounded-full ${out ? "bg-[#9B2C2C]" : product.stock <= 5 ? "bg-[#E3B341]" : "bg-[#65A30D]"}`} />
           </span>
           <span className={out ? "text-[#fca5a5]" : product.stock <= 5 ? "text-[#f2c230]" : "text-[#a3e635]"}>
