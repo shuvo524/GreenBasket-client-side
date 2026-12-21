@@ -121,7 +121,7 @@ function ProductCard({ product, index = 0, headingLevel = 3, lite = false }: { p
             <span className="absolute top-5 -left-11 z-10 w-36 -rotate-45 bg-gradient-to-r from-[#9A7B14] via-[#E3B341] to-[#A3E635] py-1.5 text-center text-[11px] font-black tracking-[0.16em] text-[#06231B] uppercase shadow-[0_14px_28px_-12px_rgba(201,162,39,0.95)]">
               -{discountPct}% OFF
             </span>
-            <span className="glass-dark absolute right-3 bottom-12 z-10 inline-flex items-center gap-1 rounded-full px-2.5 py-1 text-[10px] font-black tracking-[0.1em] text-[#D9F99D] uppercase sm:right-4 sm:bottom-14">
+            <span className="glass-dark absolute right-4 bottom-14 z-10 hidden items-center gap-1 rounded-full px-2.5 py-1 text-[10px] font-black tracking-[0.1em] text-[#D9F99D] uppercase sm:inline-flex">
               <Sparkles className="h-3 w-3 text-[#E3B341]" /> Deal
             </span>
           </>

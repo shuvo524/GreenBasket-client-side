@@ -276,7 +276,7 @@ function ShopContent() {
             <input
               value={searchInput}
               onChange={(e) => setSearchInput(e.target.value)}
-              placeholder="Search products…"
+              placeholder="Search…"
               aria-label="Search products"
               className={`${inputClass} min-h-[52px] rounded-full bg-[#0d4a34]/85 py-3 pr-14 pl-11 transition hover:-translate-y-px focus:-translate-y-px focus:ring-[#A3E635]/40`}
             />
